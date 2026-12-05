@@ -22,7 +22,7 @@
   });
 
   const S = { t: 13.0, playing: false, speed: 1, moonOn: true, cinematic: true,
-              design: L.designs[0].name, season: "equinox", quality: 1 };
+              design: L.designs[0].name, season: "fullmoon", quality: 1 };
   const curD = () => L.designs.find(d => d.name === S.design);
   const curSeason = () => L.dates.find(d => d.key === S.season);
 
@@ -59,18 +59,35 @@
     return x > W[0] && x < W[2] && y > W[1] && y < W[3];
   }
 
+  const CANDLE_SCHEDULE = [[5.5, 8.75], [16.75, 21.5]];
+  function candlesOn(t) {
+    t = ((t % 24) + 24) % 24;
+    let on = 0;
+    for (const [a, b] of CANDLE_SCHEDULE)
+      on = Math.max(on, Math.min(Math.min(Math.max((t - a) / 0.15, 0), 1), 1 - Math.min(Math.max((t - b) / 0.15, 0), 1)));
+    return on;
+  }
   let fps = 0, lastMs = 0;
   function render() {
     setDate();
     const st = window.SunSky.state(S.t), d = curD();
-    const ev = S.cinematic ? st.ev : 0;
+    // candles burn during morning and evening prayer (render2.candles_on); the exposure meters them too
+    const cOn = candlesOn(S.t), W = L.scene;
+    const aWin = W.win_w * (W.win_h - W.win_w / 2) + 0.5 * Math.PI * (W.win_w / 2) ** 2;
+    const Wv = Object.assign({}, W, (d.variant && L.variants && L.variants[d.variant]) || {});
+    const cdSum = (Wv.candles ? 2 * Wv.candle_cd : 0) + (Wv.sconces ? 2 * Wv.n_pilasters * Wv.sconce_cd : 0)
+                + (Wv.votives ? 2 * 3 * 5 * Wv.votive_cd : 0);
+    const eTot = st.window_incidence + cOn * 4 * Math.PI * cdSum * 1e-5 / (0.5 * aWin);
+    const evC = Math.max(0, Math.min(16.7, L.cinematic_gamma * Math.log2(L.e_noon_reference / Math.max(eTot, 1e-9))));
+    const ev = S.cinematic ? evC : 0;
     const q = S.quality;
     const t0 = performance.now();
     R.draw(st, { design: S.design, exposure: L.exposure_fixed * Math.pow(2, ev),
                  ambK: d.ambient_calibration, moonOn: S.moonOn, glassScatter: 1.0,
                  meanTau: d.mean_tau_rgb,
                  marchSteps: q < 1 ? 56 : 110, shadowSteps: q < 1 ? 14 : 30,
-                 beamSamples: q < 1 ? 5 : 12, areaN: q < 1 ? 6 : 10,
+                 beamSamples: q < 1 ? 5 : 12, areaN: q < 1 ? 6 : 10, shaftSteps: q < 1 ? 24 : 64,
+                 candleOn: cOn, variant: d.variant || "a",
                  scale: q < 1 ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.6) });
     lastMs = performance.now() - t0;
     fps = fps ? fps * 0.8 + (1000 / Math.max(lastMs, 1)) * 0.2 : 1000 / Math.max(lastMs, 1);
@@ -156,8 +173,18 @@
     if (S.playing) { setT(S.t + dt * S.speed * (24 / 60)); requestAnimationFrame(loop); }
   }
 
-  Promise.all(L.designs.flatMap(d => [R.loadTexture(d.name, d.texture),
-                                      R.loadTexture(d.name + "_s", d.surface)]))
+  Promise.all(L.designs.flatMap(d => [R.loadTexture(d.name, d.texture, true),
+                                      R.loadTexture(d.name + "_s", d.surface, true)])
+    .concat([R.loadTexture("chapel_wall", "tex_fresco.jpg", true), R.loadTexture("chapel_floor", "tex_floor.jpg", true),
+             R.loadTexture("chapel_vault", "tex_vault.jpg", true), R.loadTexture("chapel_stone", "tex_stone.jpg", true),
+             R.loadTexture("bronze", "tex_bronze.jpg", true), R.loadTexture("altar_frontal", "tex_altar_frontal.jpg", true),
+             R.loadTexture("altar_linen", "tex_altar_linen.jpg", true)])
+    // each chapel setting's own paintings, from viewer2/<variant>/ (missing ones fall back to the shared ones)
+    .concat(Object.keys(L.variants || {}).flatMap(v => [
+      R.loadOptional("chapel_wall_" + v, v + "/tex_fresco.jpg", true),
+      R.loadOptional("chapel_vault_" + v, v + "/tex_vault.jpg", true),
+      R.loadOptional("altar_frontal_" + v, v + "/tex_altar_frontal.jpg", true),
+      R.loadOptional("carpet_" + v, v + "/tex_carpet.jpg", true)])))
     .then(() => {
       render();
       const ref = window.LL_SUNREF; if (!ref) return;

@@ -43,15 +43,27 @@ def main():
            "solar_constant": sunsky.SOLAR_CONSTANT,
            "luminous_efficacy": sunsky.LUMINOUS_EFFICACY,
            "area_total": sc.surface_area(),
-           "dates": [{"key": "equinox", "label": "March equinox", "date": [2026, 3, 20],
-                      "note": "Sun and full moon both culminate ~41.5 deg due south - "
-                              "too high to appear in the window."},
+           "tex_gain": json.load(open(os.path.join(ROOT, "assets", "chapel", "tex_gain.json"))),
+           # only the chapel settings that an exported window actually uses
+           "variants": {v: o for v, o in __import__("scene2").VARIANTS.items()
+                        if v in {__import__("scene2").DESIGN_VARIANT.get(d["design"], "a") for d in chosen["designs"]}},
+           "variant_gains": {v: json.load(open(os.path.join(ROOT, "assets", "chapel", v, "tex_gain.json")))
+                             for v in __import__("scene2").VARIANTS
+                             if v in {__import__("scene2").DESIGN_VARIANT.get(d["design"], "a") for d in chosen["designs"]}
+                             and os.path.exists(os.path.join(ROOT, "assets", "chapel", v, "tex_gain.json"))},
+           "dates": [{"key": "fullmoon", "label": "Feb 1, 2026 - full moon", "date": [2026, 2, 1],
+                      "note": "KAIST, Daejeon (36.4 N). Low winter sun all day (37 deg at noon): golden rays at "
+                              "sunrise and sunset, wide rays through the nave at midday. The full moon (exact at "
+                              "07:09 on Feb 2) shines through the glass from about 22:00 to 03:00."},
+                     {"key": "equinox", "label": "March equinox", "date": [2026, 3, 20],
+                      "note": "KAIST, Daejeon (36.4 N): the noon sun stands at about 53.6 deg - the light pool stays "
+                              "close to the window wall."},
                      {"key": "winter", "label": "December solstice", "date": [2026, 12, 21],
-                      "note": "Noon sun sits at 18.0 deg due south: the solar disc "
-                              "appears in the glass."},
+                      "note": "Noon sun at about 30.2 deg due south: the low winter light reaches deep into the "
+                              "chapel."},
                      {"key": "summer", "label": "June solstice", "date": [2026, 6, 21],
-                      "note": "Midnight full moon sits at 17.7 deg due south: the lunar "
-                              "disc appears in the glass."}],
+                      "note": "Noon sun at about 77 deg, almost overhead; the midnight full moon is low (~30 deg) "
+                              "and throws the window's pattern at night."}],
            "designs": []}
 
     times = list(np.arange(0.0, 24.0, 1.0))
@@ -64,9 +76,11 @@ def main():
         A_win = 0.78 * sc.win_w * sc.win_h
         num = den = 0.0
         ratios = []
+        import dataclasses
+        sc_nc = dataclasses.replace(sc, candles=False)     # calibrate the window's ambient on window light only
         for t in times:
             st = sunsky.state(float(t))
-            _, passes, gb = R2.render(g, st, sc, dict(shadow_samples=8, area_n=8))
+            _, passes, gb = R2.render(g, st, sc_nc, dict(shadow_samples=8, area_n=8))
             alb = gb["albedo"].clamp_min(1e-4)
             ind_E = (passes["indirect"] * math.pi / alb)
             off = float(ind_E.mean())
@@ -82,9 +96,12 @@ def main():
         rel = np.array(ratios) / k
         out["designs"].append({
             "name": name, "candidate": d["candidate"],
+            "variant": __import__("scene2").DESIGN_VARIANT.get(name, "a"),
             "texture": f"glass_{name}.png", "surface": f"surf_{name}.png",
             "mean_tau_rgb": [round(float(x), 5) for x in mean_tau],
             "ambient_calibration": round(float(k), 5),
+            "glow_cells": [[round(float(v), 5) for v in (*p_, a_, *c_)] for p_, a_, c_ in
+                           zip(*[x.cpu().numpy() for x in R2.glow_cells(g, sc)])],
             "ambient_fit": {"n_times": len(ratios),
                             "rel_err_mean_abs_pct": round(float(np.mean(np.abs(rel - 1)) * 100), 2),
                             "rel_err_max_pct": round(float(np.max(np.abs(rel - 1)) * 100), 2)},
@@ -114,6 +131,20 @@ def main():
         shutil.copy(os.path.join(gd, "glass_surface_web.png"),
                     os.path.join(vdir, dd["surface"]))
     shutil.copy(os.path.join(ROOT, "viewer", "sunsky.js"), os.path.join(vdir, "sunsky.js"))
+    # each chapel setting's own SDXL paintings (the wall strip is cut to 8192 px for WebGL)
+    import cv2
+    for v in __import__("scene2").VARIANTS:
+        src = os.path.join(ROOT, "assets", "chapel", v)
+        if not os.path.isdir(src):
+            continue
+        os.makedirs(os.path.join(vdir, v), exist_ok=True)
+        for f in os.listdir(src):
+            if not f.endswith(".jpg"):
+                continue
+            im = cv2.imread(os.path.join(src, f))
+            if im.shape[1] > 8192:
+                im = cv2.resize(im, (8192, int(round(im.shape[0] * 8192 / im.shape[1]))), interpolation=cv2.INTER_AREA)
+            cv2.imwrite(os.path.join(vdir, v, f), im, [cv2.IMWRITE_JPEG_QUALITY, 90])
     print("-> viewer2/scene_data.js, sunsky_reference.js, textures")
 
 

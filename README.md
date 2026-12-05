@@ -1,5 +1,7 @@
 # Living Light
 
+> **KAIST version (this branch):** a church window generated from text, lighting an SDXL-painted chapel at KAIST for one day. See [README_KAIST.md](README_KAIST.md) and the write-up in [writeup/](writeup/).
+
 **A generative stained-glass installation driven by the sun and the moon.**
 
 A gothic chapel with one tall stained-glass window. The window's artwork is

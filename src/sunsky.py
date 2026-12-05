@@ -32,11 +32,11 @@ import numpy as np
 
 # --- site and date --------------------------------------------------------- #
 SITE = {
-    "name": "Chartres, France",
-    "lat_deg": 48.4475,
-    "lon_deg": 1.4878,
-    "tz_hours": 1.0,              # CET, no summer time
-    "date": (2026, 3, 20),        # March equinox
+    "name": "KAIST, Daejeon, Korea",
+    "lat_deg": 36.3721,
+    "lon_deg": 127.3604,
+    "tz_hours": 9.0,              # KST, no summer time
+    "date": (2026, 2, 1),         # full moon (exact 2026-02-02 07:09 KST): low winter sun by day + full moon at night
     "window_faces": "south",
 }
 
