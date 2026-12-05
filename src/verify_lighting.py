@@ -47,7 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-import sunsky
+import sunsky_v1 as sunsky
 import render as R
 from scene import Scene
 

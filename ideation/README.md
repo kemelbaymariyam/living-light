@@ -124,9 +124,12 @@ Full detail, every measurement, and the limitations:
 
 ## Reproduce
 
+The base-project scripts in `src/` use `src/sunsky_v1.py`, the base project's own sky (Chartres, France, March
+equinox), so their results reproduce exactly; the final work uses `src/sunsky.py` (KAIST, 1 February 2026). Re-run on
+5 December 2026: the v1 window candidate and the strength sweep both match the committed results exactly.
+
 ```bash
-conda activate creativegen        # torch 2.6.0+cu124, diffusers 0.31, python 3.10
-export HF_HOME=/path/to/hf-cache
+pip install -r requirements.txt   # from the repository root; Python 3.12 (SDXL Base 1.0 comes from Hugging Face)
 # the team ControlNet is included in controlnet/
 
 # v1
@@ -136,6 +139,9 @@ python src/glass_asset.py             # calibrated transmittance
 python src/verify_lighting.py         # lighting-geometry checks
 python src/render.py --mode cinematic --times 8.5 13.0 17.75 1.0
 python src/cycle.py                   # 24 h video
+# the img2img strength sweep on the poster (pattern retained 91.6 / 86.6 / 70.5 / 49.5 / 25.4 %)
+for s in 0.15 0.22 0.32 0.45 0.60; do python src/refine_sdxl.py --strength $s --tag sweep_s$s; done
+python src/rescore_gate4.py           # -> ideation/reports_v1/gate4_strength_sweep.json
 
 # v2
 python src/v2/glass2.py               # physical glass material
