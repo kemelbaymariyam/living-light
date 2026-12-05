@@ -4,7 +4,7 @@ The original scripts in this folder (`kaist_glass.py`) import SDXL samplers from
 repository. This file re-implements the same steps with diffusers only, using the two allowed models:
 
     stabilityai/stable-diffusion-xl-base-1.0      (Hugging Face; set HF_HOME to reuse a local cache)
-    the team line/sketch ControlNet               (path in LIVINGLIGHT_CN_DIR or INFINITEWORLD_CN_DIR)
+    the team line/sketch ControlNet               (submodule controlnet/, or LIVINGLIGHT_CN_DIR)
 
 Commands (outputs go to outputs/kaist-glass/repro/):
 
@@ -98,10 +98,11 @@ def cn_dir():
     for env in ("LIVINGLIGHT_CN_DIR", "INFINITEWORLD_CN_DIR"):
         if os.environ.get(env):
             return Path(os.environ[env])
-    p = Path.home() / ".cache/infiniteworld/sdxl-line-sketch-controlnet"
-    if p.exists():
-        return p
-    sys.exit("Set LIVINGLIGHT_CN_DIR to a clone of https://github.com/selim-hk/sdxl-line-sketch-controlnet")
+    for p in (ROOT / "controlnet", Path.home() / ".cache/infiniteworld/sdxl-line-sketch-controlnet"):
+        if (p / "config.json").exists():               # the submodule (git submodule update --init controlnet)
+            return p
+    sys.exit("Run `git submodule update --init controlnet` (the team ControlNet, pinned to the release used), "
+             "or set LIVINGLIGHT_CN_DIR to a clone of https://github.com/selim-hk/sdxl-line-sketch-controlnet at f198951")
 
 
 def starts(n, w, stride):

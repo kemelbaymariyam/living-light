@@ -65,15 +65,15 @@ floor, the stone, the bronze and the altar cloths are all \textbf{painted by SDX
 window's fine detail is added with \textbf{our team-trained line/sketch ControlNet}~\cite{controlnet,teamcn}. The
 \textbf{light is not painted}: the sun and the full moon stand where astronomy puts them on that date, and their light is
 ray-traced through every piece of glass. Coloured pools cross the left wall, the floor and the right wall as the day
-passes; rays appear in the candle smoke at dawn and dusk; candles burn for morning and evening prayer; after 22:00 the
+passes; rays appear in the candle smoke at dawn and dusk; candles burn for evening prayer; after 22:00 the
 full moon throws the same window, about 300{,}000 times dimmer, as a blue-white pool seen in night vision
 (Fig.~\ref{fig:four}). The work is a 24-hour film and a live WebGL2 viewer with a time slider; it extends
 \emph{Living Light}~\cite{livinglight}, our team's sun-and-moon stained-glass renderer.
 
 \begin{center}
   \includegraphics[width=0.9\linewidth]{fig_four.jpg}
-  \captionof{figure}{1 February 2026 at KAIST (offline renderer, 1920$\times$1080, cinematic exposure). 08:30: candles
-  from morning prayer still burn and low sun crosses the smoke to the left wall. 12:30: coloured rays fall onto the
+  \captionof{figure}{1 February 2026 at KAIST (offline renderer, 1920$\times$1080, cinematic exposure). 08:30:
+  low sun crosses the haze to the left wall. 12:30: coloured rays fall onto the
   floor in front of the altar. 18:30: evening prayer; sconces and candlesticks light the frescoes. 00:30: the full moon,
   71\textdegree\ high, throws a blue-white pool below the window.}
   \label{fig:four}
@@ -97,9 +97,8 @@ generate images; there is no fine-tuning of SDXL, no LoRA, no photograph and no 
   or an edge map across styles. No downloaded ControlNet, adapter or LoRA was used or fine-tuned from.
 
   \textbf{Data.} 38{,}074 photographs from the Open Images V7 train split~\cite{openimages}, each CC\,BY\,2.0 with
-  per-image attribution, captioned by human-written Localized Narratives~\cite{narratives} (CC\,BY\,4.0); no generated
-  images or captions and no web scrape. Images were deduplicated (pHash/dHash) against all held-out sets, and captions
-  mentioning drawings, paintings or renderings were excluded (60\% architecture/urban, 25\% landscape).
+  per-image attribution, captioned by human-written Localized Narratives~\cite{narratives} (CC\,BY\,4.0). Images were deduplicated (pHash/dHash) against all held-out sets, and captions
+  mentioning drawings, paintings or renderings were excluded.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.345\linewidth}
   \vspace{0pt}
@@ -200,8 +199,7 @@ stone altar, two candlesticks on the step and six sconces, one on each pilaster.
 from text in one joint MultiDiffusion pass (128-latent windows, stride 96): a 12288$\times$1024
 fresco strip that wraps round all four walls without a seam, an ultramarine vault with gilded stars mapped by arc length
 along the vault, limestone floor, dressed stone, aged bronze, a crimson altar frontal with one gold cross and a linen
-top. Each painting is
-scaled to the albedo the renderer was calibrated for.
+top.
 
 
 \subsection{Sun, moon and date}
@@ -240,8 +238,8 @@ jittered steps, Henyey--Greenstein $g=0.45$~\cite{hg}) through the same glass/re
 coloured shaft. The air holds dust (0.026\,m$^{-1}$) and candle smoke (up to 0.16\,m$^{-1}$ while the sun is below about
 24\textdegree), made uneven by two octaves of drifting value noise so the rays break into wisps; each step looks back
 within 0.02\,rad, so shaft edges soften with distance. The glass also scatters about 38\% of the beam in every direction,
-modelled as 4$\times$8 Lambertian window patches whose glow is added in the air. \textbf{Candles} burn for morning
-(05:30--08:45) and evening (16:45--21:30) prayer and are out while the moon shines in: point lights of 1.5\,cd (step) and
+modelled as 4$\times$8 Lambertian window patches whose glow is added in the air. \textbf{Candles} burn for evening prayer
+(16:45--21:30) and are put out over 45\,min on a logarithmic curve before the moon shines in: point lights of 1.5\,cd (step) and
 0.6\,cd (sconces), $\sim$1850\,K, with soft shadows, bounce light, a halo in the smoke and a small flame of
 $\sim$12{,}000\,cd/m$^2$. \textbf{Night vision:} below the horizon the tone mapper blends dim pixels toward rod
 luminance $0.362Z+1.182Y-0.366X$~\cite{larson}, shown moonlit blue, while bright pixels such as the window keep their
@@ -250,7 +248,7 @@ colour.
 \subsection{Real time, verification, and why the light is computed}
 
 The WebGL2 viewer re-implements the scene in one fragment shader, checked headless with ModernGL~\cite{tools}. The four stills of Fig.~\ref{fig:four}
-take 42\,s on one A100 slice; a 24-hour film at 1920\,px about 37 minutes. We generate the appearance but not the light because, in the base project, refining each physical frame with SDXL
+take 42\,s on one A100 slice; the 60-fps 24-hour film about two hours. We generate the appearance but not the light because, in the base project, refining each physical frame with SDXL
 img2img + our ControlNet eroded the projected glass pattern monotonically with strength (pattern retained: 87\% at 0.22,
 71\% at 0.32, 25\% at 0.60), while the architecture stayed pinned.
 
@@ -264,22 +262,23 @@ entering the room, and its jewel tones make the coloured pools legible on pale s
 window.} The faded fresco, the gold-starred ultramarine vault and the crimson altar frontal give a warm counterpoint to
 the blue-dominant glass; a glazier's blue border and the carved frame make the window read as made, not pasted.
 \textbf{Atmosphere with a cause.} Visible rays need something in the air, so instead of decorative god-rays the candles
-of morning and evening prayer supply smoke and warm light, and they are out at night so the moonbeam is not drowned. \textbf{Editing.} A red sanctuary lamp and a two-cross altar frontal were rejected.
+of evening prayer supply warm light and smoke, and they are out at night so the moonbeam is not drowned. \textbf{Editing.} A red sanctuary lamp and a two-cross altar frontal were rejected.
 
 % ===========================================================================
 \section{How to Reproduce Experiments}
 
 Code and data: \url{https://github.com/kemelbaymariyam/living-light} (\code{README\_KAIST.md}, ``Reproduce''); the team
-ControlNet's weights, training code and per-image data manifests: \cite{teamcn} (\code{CONTROLNET.md}). Environment:
+ControlNet's weights, training code and per-image data manifests are the submodule \code{controlnet/}, pinned to the
+release used~\cite{teamcn} (\code{CONTROLNET.md}). Environment:
 Python 3.10, PyTorch 2.6 (CUDA 12.4), diffusers, transformers, OpenCV~\cite{opencv}, NumPy~\cite{numpy},
 SciPy~\cite{scipy}, scikit-image~\cite{skimage} (\code{requirements.txt}); one GPU with about 20\,GiB. The final window
 and paintings are committed, so the results reproduce without any generative model (A); \code{sdxl\_window.py}
 regenerates them with SDXL and the team ControlNet from this repository alone (B).\footnote{The committed window was made by the team's earlier sampler with the same prompts and settings; \code{sdxl\_window.py} re-implements it, so a seed gives a new painting of the same design.}
 \begin{lstlisting}
-pip install -r requirements.txt;  export LIVINGLIGHT_CN_DIR=<clone of the team ControlNet>
-# A. results: final window -> outputs/; stills of Fig. 1 (45 s); 24-hour film (37 min); live viewer
+pip install -r requirements.txt;  git submodule update --init controlnet     # team ControlNet, pinned release
+# A. results: final window -> outputs/; stills of Fig. 1 (45 s); 24-hour film (2 h); live viewer: viewer2/index.html
 python tools/window/restore_glass_asset.py;  python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
-python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --width 1920;  xdg-open viewer2/index.html
+python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8
 # B. window from text -> own edges -> x2, x4 detail with the team ControlNet -> glass; paintings (tools/window/README.md)
 python tools/window/sdxl_window.py gen-text --seeds 3;  python tools/window/sdxl_window.py own-guide church-s3.png
 python tools/window/sdxl_window.py hires church-s3.png --guide church-s3-guide.png --strength 0.50     # then x2 -> x4 at 0.45

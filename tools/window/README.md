@@ -4,7 +4,7 @@ These scripts make the stained-glass window and the chapel's SDXL paintings. The
 
 | Script | What it does | Needs |
 |---|---|---|
-| `sdxl_window.py` | **Self-contained**, diffusers only. Commands: `gen-text` (the window from text), `own-guide` (Canny edges of that window), `hires` (the ×2 and ×4 detail passes with the team ControlNet; `--cn-scale 0` turns it off), `texture` (the chapel paintings). | SDXL Base 1.0 (Hugging Face) and `LIVINGLIGHT_CN_DIR` |
+| `sdxl_window.py` | **Self-contained**, diffusers only. Commands: `gen-text` (the window from text), `own-guide` (Canny edges of that window), `hires` (the ×2 and ×4 detail passes with the team ControlNet; `--cn-scale 0` turns it off), `texture` (the chapel paintings). | SDXL Base 1.0 (Hugging Face) and the `controlnet/` submodule |
 | `controlnet_ablation.py` | The same window without and with the ControlNet: measures and light-pool renders | as above |
 | `kaist_light_asset.py --lead paint --crop ...` | Turns a ×4 painting into the Living Light glass asset (`outputs/v2/glass/<design>/`) | NumPy, SciPy, Pillow |
 | `kaist_glass.py` | The original scripts that made the committed window and paintings | the team's `infiniteworld` samplers (`campus_grand_zoom`, `grand_zoom_cn`, `campus_panorama_cn`), which are not in this repository |
@@ -17,8 +17,7 @@ Its sampler internals (DDIM, trailing spacing) differ from `infiniteworld`'s, so
 
 ```bash
 export HF_HOME=~/.cache/huggingface                      # where stabilityai/stable-diffusion-xl-base-1.0 is cached
-git clone https://github.com/selim-hk/sdxl-line-sketch-controlnet ~/sdxl-line-sketch-controlnet
-export LIVINGLIGHT_CN_DIR=~/sdxl-line-sketch-controlnet
+git submodule update --init controlnet        # the team ControlNet at the release used (f198951); found automatically
 
 python tools/window/sdxl_window.py gen-text --seeds 1 2 3 4               # pick one; the team picked seed 3
 python tools/window/sdxl_window.py own-guide outputs/kaist-glass/repro/church-s3.png

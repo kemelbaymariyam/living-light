@@ -279,8 +279,7 @@ Setup: Python 3.10 and one GPU with about 20 GB of memory. The renderer needs on
 ```bash
 pip install -r requirements.txt
 export HF_HOME=~/.cache/huggingface                       # stabilityai/stable-diffusion-xl-base-1.0 is downloaded here
-git clone https://github.com/selim-hk/sdxl-line-sketch-controlnet ~/sdxl-line-sketch-controlnet   # team ControlNet
-export LIVINGLIGHT_CN_DIR=~/sdxl-line-sketch-controlnet
+git submodule update --init controlnet                    # team ControlNet, pinned to the release used (2.4 GB)
 ```
 
 **A. The results, from the committed window and paintings** (no generative model needed):

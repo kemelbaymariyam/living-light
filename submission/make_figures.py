@@ -96,8 +96,8 @@ def font(sz, bold=False):
 
 
 def four():
-    names = [("feb01_0830_morning.png", "08:30  morning"), ("feb01_1230_midday.png", "12:30  midday"),
-             ("feb01_1830_evening.png", "18:30  evening prayer"), ("feb01_0030_fullmoon.png", "00:30  full-moon night")]
+    names = [("feb01_0830_morning.jpg", "08:30  morning"), ("feb01_1230_midday.jpg", "12:30  midday"),
+             ("feb01_1830_evening.jpg", "18:30  evening prayer"), ("feb01_0030_fullmoon.jpg", "00:30  full-moon night")]
     W, H, g = 1920, 1080, 16
     can = Image.new("RGB", (2 * W + g, 2 * H + g), "white")
     for i, (f, lab) in enumerate(names):
@@ -130,7 +130,7 @@ def cn_example():
 
 
 def closeup():
-    Image.open(os.path.join(K, "frame_closeup.png")).convert("RGB").save(os.path.join(F, "closeup.jpg"), quality=90)
+    Image.open(os.path.join(K, "frame_closeup.jpg")).convert("RGB").save(os.path.join(F, "closeup.jpg"), quality=90)
     abl = os.path.join(K, "fig_controlnet_ablation.jpg")
     if os.path.exists(abl):
         shutil.copy(abl, os.path.join(F, "fig_ablation.jpg"))

@@ -2,9 +2,9 @@
 
 Living Light uses one learned module besides SDXL Base 1.0: a line/sketch ControlNet that our team trained. This file covers what it is, how it was trained and evaluated, and what it does in this project.
 
-- **Weights, training code and data manifests:** <https://github.com/selim-hk/sdxl-line-sketch-controlnet>. This is the release used for the window here. Weights SHA-256 `fb0e372383a88e3cb9007fbe18bf59425b683f3fa0a49dcbf53b4e3b27192436`, training step 3,459.
-- **Updated release:** <https://github.com/selim-hk/sdxl-line-sketch-controlnet-updated> is trained on the same data. It is not used for the final window.
-- The weights are not vendored in this repository (2.5 GB). Clone the release and point `LIVINGLIGHT_CN_DIR` at it.
+- **In this repository:** the git submodule `controlnet/`, pinned to commit `f198951` of <https://github.com/selim-hk/sdxl-line-sketch-controlnet>. That commit is the release used for the window (checkpoint step 3,459, weights SHA-256 `fb0e372383a88e3cb9007fbe18bf59425b683f3fa0a49dcbf53b4e3b27192436`), with its training code (`controlnet/code/`) and data manifests with per-image attribution (`controlnet/data/`).
+- **To fetch it:** run `git submodule update --init controlnet` (2.4 GB), or clone with `--recurse-submodules`. `tools/window/sdxl_window.py` finds it there automatically.
+- **Use the pin, not `main`.** The ControlNet repository's `main` branch has since moved to a later checkpoint ("run-dense2" step 750, 328,008 images seen). That checkpoint was not used here, so the pin is what reproduces the window.
 
 ## What it is
 
