@@ -158,18 +158,29 @@ BRONZE_ALB = (0.16, 0.11, 0.06)      # candlesticks
 WAX_ALB = (0.78, 0.74, 0.64)         # candle wax
 # a candle flame (~1850 K), normalised to unit luminance
 CANDLE_RGB = torch.tensor([1.0, 0.50, 0.17]) / (0.2126 * 1.0 + 0.7152 * 0.50 + 0.0722 * 0.17)
-CANDLE_SCHEDULE = ((5.5, 8.75), (16.75, 21.5))   # morning and evening prayer (local time); dark 21:30-05:30
+CANDLE_SCHEDULE = ((16.75, 21.5),)   # evening prayer only (local time); out 21:30-22:15, then the moon
 
 
-def candles_on(t_hours, ramp=0.15):
+CANDLE_FADE_H = 0.75     # candles are put out over 45 minutes
+CANDLE_FADE_STOPS = 12.0  # ... dimming 12 stops on a log curve with eased ends, so the exposure follows smoothly
+
+
+def candles_on(t_hours):
     """0..1: the candles burn during morning and evening prayer and are out in the deep night, when the full
-    moon has the chapel to itself (it shines through the glass 22:00-03:30 on 2026-02-01)."""
+    moon has the chapel to itself (it shines through the glass 22:00-03:30 on 2026-02-01).
+
+    Lighting is a step: the first flame is ~1000x the moonlit sky inside the room, so no ramp makes it look
+    gradual (the 24 h film starts at 05:30 to put this step at its first frame). Putting them out is a
+    logarithmic fade (12 stops in 45 min, eased at both ends) - a linear fade looks smooth until the last few percent, where the
+    exposure jumps."""
     t = float(t_hours) % 24.0
     on = 0.0
     for a, b in CANDLE_SCHEDULE:
-        up = min(max((t - a) / ramp, 0.0), 1.0)
-        down = 1.0 - min(max((t - b) / ramp, 0.0), 1.0)
-        on = max(on, min(up, down))
+        if a <= t < b:
+            on = max(on, 1.0)
+        elif b <= t < b + CANDLE_FADE_H:
+            x = (t - b) / CANDLE_FADE_H
+            on = max(on, 2.0 ** (-CANDLE_FADE_STOPS * x * x * (3.0 - 2.0 * x)))
     return on
 
 
@@ -189,12 +200,15 @@ def candle_lights(sc, st, device):
             continue
         if on <= 0:
             continue
-        flick = 1.0 + 0.05 * math.sin(t * 977.0 + 1.7 * k) * math.sin(t * 433.0 + k)    # a slight flicker
+        # a slight, slow flicker: 2-4 cycles per hour of day = 2-4 Hz in the 24 s film. (The old 977/433 rad per hour
+        # aliased to random frame-to-frame jitter.)
+        flick = 1.0 + 0.05 * math.sin(2 * math.pi * 2.3 * t + 1.7 * k) * math.sin(2 * math.pi * 3.7 * t + k)
         out.append((torch.tensor(pos, device=device), CANDLE_RGB.to(device) * cd * 1e-5 * on * flick, kind))
     return out
 
 
-EV_MAX = 16.7     # the original capped the artistic exposure at +16 EV; a little more lets the moonlit room show
+EV_MAX = 21.0     # the original capped the artistic exposure at +16 EV. Before dawn the moon has left the south window and
+                  # only moonlit sky reaches the glass (0.01-0.02 lx); the camera needs up to +21 EV there (06:30, moon setting, sun not up), or the room goes black.
 
 
 def cinematic_ev(st, sc=None):

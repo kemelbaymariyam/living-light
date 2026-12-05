@@ -102,13 +102,13 @@
     const amS = airMass(sAlt);
     const dni = L.solar_constant * Math.pow(0.7, Math.pow(Math.min(Math.max(amS, 1), 40), 0.678));
     let sunLux = sAlt > -0.833 ? dni * L.luminous_efficacy : 0;
-    sunLux *= Math.max(0, Math.min(1, (sAlt + 0.833) / 0.6));
+    { const x = Math.max(0, Math.min(1, (sAlt + 0.833) / 2.0)); sunLux *= x * x * (3 - 2 * x); }   // sunsky.py HORIZON_FADE_DEG
     const sunRGB = normCol(extinction(Math.min(Math.max(amS, 1), 40)));
 
     const amM = airMass(mAlt);
     let moonLux = mAlt > -0.833
       ? L.full_moon_normal_lux * Math.exp(-(Math.min(Math.max(amM, 1), 40) - 1) * 0.21) : 0;
-    moonLux *= Math.max(0, Math.min(1, (mAlt + 0.833) / 0.6));
+    { const x = Math.max(0, Math.min(1, (mAlt + 0.833) / 2.0)); moonLux *= x * x * (3 - 2 * x); }   // sunsky.py HORIZON_FADE_DEG
     const em = extinction(Math.min(Math.max(amM, 1), 40));
     const moonRGB = normCol([em[0] * 1.0, em[1] * 0.93, em[2] * 0.84]);
 
