@@ -1,0 +1,643 @@
+{
+ "design": "rose_celestial",
+ "control_design": "tree_celestial",
+ "n_times": 18,
+ "n_gated": 0,
+ "gating_leaks": 0,
+ "solstice_gating_sweep": [
+  {
+   "t": 4.5,
+   "sun_alt": -3.66,
+   "sun_az": 47.7,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": false,
+   "ok": true
+  },
+  {
+   "t": 5.0,
+   "sun_alt": 0.18,
+   "sun_az": 53.4,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": true,
+   "ok": true
+  },
+  {
+   "t": 5.5,
+   "sun_alt": 4.31,
+   "sun_az": 58.9,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": true,
+   "ok": true
+  },
+  {
+   "t": 6.0,
+   "sun_alt": 8.68,
+   "sun_az": 64.3,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": true,
+   "ok": true
+  },
+  {
+   "t": 6.5,
+   "sun_alt": 13.25,
+   "sun_az": 69.5,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": true,
+   "ok": true
+  },
+  {
+   "t": 20.0,
+   "sun_alt": 7.45,
+   "sun_az": 297.2,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": true,
+   "ok": true
+  },
+  {
+   "t": 20.5,
+   "sun_alt": 3.14,
+   "sun_az": 302.6,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": true,
+   "ok": true
+  },
+  {
+   "t": 21.0,
+   "sun_alt": -0.91,
+   "sun_az": 308.1,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": false,
+   "ok": true
+  },
+  {
+   "t": 21.5,
+   "sun_alt": -4.66,
+   "sun_az": 313.9,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": false,
+   "ok": true
+  },
+  {
+   "t": 22.0,
+   "sun_alt": -8.06,
+   "sun_az": 319.9,
+   "cos_window": 0.0,
+   "beam_total": 0.0,
+   "sun_up_but_behind_wall": false,
+   "ok": true
+  }
+ ],
+ "n_sun_up_behind_wall": 6,
+ "backproject_in_aperture_frac": {
+  "mean": 0.9626300000000001,
+  "min": 0.83616
+ },
+ "centroid_error_m": {
+  "mean": 0.4834666666666667,
+  "max": 0.92
+ },
+ "pattern_corr_own": {
+  "mean": 0.6057071428571429,
+  "min": 0.3322
+ },
+ "pattern_corr_control": {
+  "mean": 0.07748571428571428,
+  "max": 0.1595
+ },
+ "rows": [
+  {
+   "t": 3.0,
+   "body": "moon",
+   "E_window": 1.7825130235209397e-06,
+   "sun_alt": -35.41,
+   "moon_alt": 35.41,
+   "beam_total": 0.0020832372829318047,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    2.877,
+    0.0,
+    3.776
+   ],
+   "measured_centroid": [
+    3.36,
+    0.042,
+    4.03
+   ],
+   "centroid_error_m": 0.547,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.97481,
+   "backproject_uv_extent": [
+    0.116,
+    1.021,
+    -0.005,
+    0.911
+   ],
+   "pattern_corr_own": 0.6416,
+   "lit_pixels": 13219,
+   "pattern_corr_control": 0.1059,
+   "check": "LIT"
+  },
+  {
+   "t": 6.0,
+   "body": "moon",
+   "E_window": 2.471475422851195e-07,
+   "sun_alt": -10.26,
+   "moon_alt": 10.26,
+   "beam_total": 1.5552725017187186e-05,
+   "predicted_surface": "east wall",
+   "predicted_point": [
+    4.5,
+    2.544,
+    0.919
+   ],
+   "measured_centroid": [
+    4.5,
+    1.663,
+    0.652
+   ],
+   "centroid_error_m": 0.92,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.83616,
+   "backproject_uv_extent": [
+    0.793,
+    1.032,
+    -0.008,
+    0.595
+   ],
+   "check": "LIT"
+  },
+  {
+   "t": 7.5,
+   "body": "sun",
+   "E_window": 0.021956191357705504,
+   "sun_alt": 4.61,
+   "moon_alt": -4.61,
+   "beam_total": 0.0,
+   "predicted_surface": "west wall",
+   "predicted_point": [
+    -4.5,
+    3.01,
+    0.427
+   ],
+   "check": "lit, but the patch falls outside the camera view",
+   "in_view": false
+  },
+  {
+   "t": 8.5,
+   "body": "sun",
+   "E_window": 0.163081309413041,
+   "sun_alt": 14.37,
+   "moon_alt": -14.37,
+   "beam_total": 50.122344970703125,
+   "predicted_surface": "west wall",
+   "predicted_point": [
+    -4.5,
+    2.169,
+    1.375
+   ],
+   "measured_centroid": [
+    -4.499,
+    1.6,
+    1.126
+   ],
+   "centroid_error_m": 0.621,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.94101,
+   "backproject_uv_extent": [
+    -0.034,
+    0.493,
+    -0.009,
+    0.77
+   ],
+   "pattern_corr_own": 0.3322,
+   "lit_pixels": 2119,
+   "pattern_corr_control": 0.1595,
+   "check": "LIT"
+  },
+  {
+   "t": 10.0,
+   "body": "sun",
+   "E_window": 0.4137938456825348,
+   "sun_alt": 27.69,
+   "moon_alt": -27.69,
+   "beam_total": 537.6356811523438,
+   "predicted_surface": "west wall",
+   "predicted_point": [
+    -4.5,
+    0.437,
+    3.33
+   ],
+   "measured_centroid": [
+    -4.261,
+    0.977,
+    2.927
+   ],
+   "centroid_error_m": 0.715,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.97998,
+   "backproject_uv_extent": [
+    -0.016,
+    0.795,
+    -0.003,
+    0.876
+   ],
+   "pattern_corr_own": 0.6071,
+   "lit_pixels": 10739,
+   "pattern_corr_control": 0.0842,
+   "check": "LIT"
+  },
+  {
+   "t": 11.5,
+   "body": "sun",
+   "E_window": 0.5995323215728059,
+   "sun_alt": 37.61,
+   "moon_alt": -37.61,
+   "beam_total": 614.4983520507812,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    -2.15,
+    0.0,
+    3.818
+   ],
+   "measured_centroid": [
+    -2.344,
+    -0.0,
+    3.999
+   ],
+   "centroid_error_m": 0.266,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.98292,
+   "backproject_uv_extent": [
+    -0.012,
+    0.918,
+    -0.005,
+    0.896
+   ],
+   "pattern_corr_own": 0.6608,
+   "lit_pixels": 10307,
+   "pattern_corr_control": 0.056,
+   "check": "LIT"
+  },
+  {
+   "t": 13.0,
+   "body": "sun",
+   "E_window": 0.6681715838610687,
+   "sun_alt": 41.51,
+   "moon_alt": -41.51,
+   "beam_total": 807.5638427734375,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    -0.033,
+    0.0,
+    3.814
+   ],
+   "measured_centroid": [
+    0.025,
+    0.0,
+    4.065
+   ],
+   "centroid_error_m": 0.258,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.99348,
+   "backproject_uv_extent": [
+    -0.007,
+    1.013,
+    -0.004,
+    0.914
+   ],
+   "pattern_corr_own": 0.6757,
+   "lit_pixels": 11809,
+   "pattern_corr_control": 0.0659,
+   "check": "LIT"
+  },
+  {
+   "t": 14.5,
+   "body": "sun",
+   "E_window": 0.603550380543175,
+   "sun_alt": 37.89,
+   "moon_alt": -37.89,
+   "beam_total": 708.8549194335938,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    2.07,
+    -0.0,
+    3.81
+   ],
+   "measured_centroid": [
+    2.397,
+    0.0,
+    4.033
+   ],
+   "centroid_error_m": 0.395,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.98452,
+   "backproject_uv_extent": [
+    0.085,
+    1.017,
+    -0.005,
+    0.917
+   ],
+   "pattern_corr_own": 0.6595,
+   "lit_pixels": 11818,
+   "pattern_corr_control": 0.1044,
+   "check": "LIT"
+  },
+  {
+   "t": 16.0,
+   "body": "sun",
+   "E_window": 0.4209096561976775,
+   "sun_alt": 28.17,
+   "moon_alt": -28.17,
+   "beam_total": 459.7049255371094,
+   "predicted_surface": "east wall",
+   "predicted_point": [
+    4.5,
+    0.352,
+    3.41
+   ],
+   "measured_centroid": [
+    4.175,
+    0.768,
+    2.89
+   ],
+   "centroid_error_m": 0.741,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.98002,
+   "backproject_uv_extent": [
+    0.201,
+    1.019,
+    -0.006,
+    0.889
+   ],
+   "pattern_corr_own": 0.6427,
+   "lit_pixels": 9157,
+   "pattern_corr_control": 0.094,
+   "check": "LIT"
+  },
+  {
+   "t": 17.0,
+   "body": "sun",
+   "E_window": 0.25663802811219394,
+   "sun_alt": 19.6,
+   "moon_alt": -19.6,
+   "beam_total": 171.64996337890625,
+   "predicted_surface": "east wall",
+   "predicted_point": [
+    4.5,
+    1.625,
+    1.971
+   ],
+   "measured_centroid": [
+    4.44,
+    1.225,
+    1.705
+   ],
+   "centroid_error_m": 0.485,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.95258,
+   "backproject_uv_extent": [
+    0.351,
+    1.023,
+    -0.008,
+    0.832
+   ],
+   "pattern_corr_own": 0.5453,
+   "lit_pixels": 3564,
+   "pattern_corr_control": 0.046,
+   "check": "LIT"
+  },
+  {
+   "t": 17.75,
+   "body": "sun",
+   "E_window": 0.1298207012689528,
+   "sun_alt": 12.57,
+   "moon_alt": -12.57,
+   "beam_total": 27.287647247314453,
+   "predicted_surface": "east wall",
+   "predicted_point": [
+    4.5,
+    2.339,
+    1.165
+   ],
+   "measured_centroid": [
+    4.5,
+    1.54,
+    0.894
+   ],
+   "centroid_error_m": 0.843,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.93341,
+   "backproject_uv_extent": [
+    0.615,
+    1.041,
+    -0.009,
+    0.734
+   ],
+   "pattern_corr_own": 0.524,
+   "lit_pixels": 916,
+   "pattern_corr_control": 0.0896,
+   "check": "LIT"
+  },
+  {
+   "t": 18.5,
+   "body": "sun",
+   "E_window": 0.026813076911006234,
+   "sun_alt": 5.24,
+   "moon_alt": -5.24,
+   "beam_total": 0.0,
+   "predicted_surface": "east wall",
+   "predicted_point": [
+    4.5,
+    2.96,
+    0.462
+   ],
+   "check": "lit, but the patch falls outside the camera view",
+   "in_view": false
+  },
+  {
+   "t": 19.5,
+   "body": "moon",
+   "E_window": 3.787730106786954e-08,
+   "sun_alt": -4.69,
+   "moon_alt": 4.69,
+   "beam_total": 0.0,
+   "predicted_surface": "west wall",
+   "predicted_point": [
+    -4.5,
+    3.004,
+    0.426
+   ],
+   "check": "lit, but the patch falls outside the camera view",
+   "in_view": false
+  },
+  {
+   "t": 21.0,
+   "body": "moon",
+   "E_window": 7.750907248567052e-07,
+   "sun_alt": -19.09,
+   "moon_alt": 19.09,
+   "beam_total": 0.0005410444573499262,
+   "predicted_surface": "west wall",
+   "predicted_point": [
+    -4.5,
+    1.682,
+    1.923
+   ],
+   "measured_centroid": [
+    -4.465,
+    1.416,
+    1.705
+   ],
+   "centroid_error_m": 0.345,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.95816,
+   "backproject_uv_extent": [
+    -0.022,
+    0.63,
+    -0.009,
+    0.838
+   ],
+   "pattern_corr_own": 0.52,
+   "lit_pixels": 4493,
+   "pattern_corr_control": -0.0771,
+   "check": "LIT"
+  },
+  {
+   "t": 23.0,
+   "body": "moon",
+   "E_window": 1.7701138747378541e-06,
+   "sun_alt": -34.81,
+   "moon_alt": 34.81,
+   "beam_total": 0.0013068392872810364,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    -2.986,
+    -0.0,
+    3.827
+   ],
+   "measured_centroid": [
+    -2.952,
+    0.046,
+    3.579
+   ],
+   "centroid_error_m": 0.254,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.95085,
+   "backproject_uv_extent": [
+    -0.015,
+    0.882,
+    -0.006,
+    0.824
+   ],
+   "pattern_corr_own": 0.6801,
+   "lit_pixels": 9726,
+   "pattern_corr_control": 0.117,
+   "check": "LIT"
+  },
+  {
+   "t": 0.0,
+   "body": "moon",
+   "E_window": 2.0468395084727763e-06,
+   "sun_alt": -40.0,
+   "moon_alt": 40.0,
+   "beam_total": 0.002137909410521388,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    -1.395,
+    0.0,
+    3.772
+   ],
+   "measured_centroid": [
+    -1.534,
+    0.0,
+    4.008
+   ],
+   "centroid_error_m": 0.273,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.98862,
+   "backproject_uv_extent": [
+    -0.009,
+    0.947,
+    -0.005,
+    0.914
+   ],
+   "pattern_corr_own": 0.6668,
+   "lit_pixels": 10806,
+   "pattern_corr_control": 0.0605,
+   "check": "LIT"
+  },
+  {
+   "t": 1.0,
+   "body": "moon",
+   "E_window": 2.1485837431436035e-06,
+   "sun_alt": -41.79,
+   "moon_alt": 41.79,
+   "beam_total": 0.0024043226148933172,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    -0.036,
+    0.0,
+    3.776
+   ],
+   "measured_centroid": [
+    0.024,
+    0.0,
+    4.011
+   ],
+   "centroid_error_m": 0.243,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.99419,
+   "backproject_uv_extent": [
+    -0.009,
+    1.01,
+    -0.005,
+    0.918
+   ],
+   "pattern_corr_own": 0.6659,
+   "lit_pixels": 11523,
+   "pattern_corr_control": 0.0755,
+   "check": "LIT"
+  },
+  {
+   "t": 2.0,
+   "body": "moon",
+   "E_window": 2.0578656730279963e-06,
+   "sun_alt": -40.15,
+   "moon_alt": 40.15,
+   "beam_total": 0.0023118234239518642,
+   "predicted_surface": "floor",
+   "predicted_point": [
+    1.319,
+    0.0,
+    3.777
+   ],
+   "measured_centroid": [
+    1.57,
+    0.0,
+    4.015
+   ],
+   "centroid_error_m": 0.346,
+   "backproject_in_window_frac": 0.0,
+   "backproject_in_aperture_frac": 0.98874,
+   "backproject_uv_extent": [
+    0.055,
+    1.016,
+    -0.004,
+    0.92
+   ],
+   "pattern_corr_own": 0.6582,
+   "lit_pixels": 11634,
+   "pattern_corr_control": 0.1034,
+   "check": "LIT"
+  }
+ ]
+}

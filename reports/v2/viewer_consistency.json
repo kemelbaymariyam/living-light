@@ -1,0 +1,40 @@
+{
+ "note": "browser WebGL2 vs offline torch renderer, identical scene constants. The viewer substitutes a fitted average-interreflection term for the offline 6-bounce radiosity, and an analytic glare for the offline Gaussian bloom.",
+ "rows": [
+  {
+   "case": "noon",
+   "psnr_db": 21.88,
+   "mean_abs_err": 12.82,
+   "offline_mean": 75.7,
+   "viewer_mean": 64.6
+  },
+  {
+   "case": "morning",
+   "psnr_db": 24.06,
+   "mean_abs_err": 6.98,
+   "offline_mean": 50.9,
+   "viewer_mean": 53.5
+  },
+  {
+   "case": "moon",
+   "psnr_db": 32.63,
+   "mean_abs_err": 2.45,
+   "offline_mean": 19.9,
+   "viewer_mean": 18.0
+  },
+  {
+   "case": "wintersun",
+   "psnr_db": 22.65,
+   "mean_abs_err": 8.61,
+   "offline_mean": 61.5,
+   "viewer_mean": 58.9
+  },
+  {
+   "case": "summermoon",
+   "psnr_db": 34.58,
+   "mean_abs_err": 1.79,
+   "offline_mean": 15.9,
+   "viewer_mean": 15.7
+  }
+ ]
+}

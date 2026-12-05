@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Light v2</title>
+<style>
+  :root{
+    --bg:#0a0a0c; --panel:rgba(16,16,20,.82); --line:rgba(255,255,255,.10);
+    --ink:#f2efe8; --dim:#9b968c; --accent:#e8b24a; --accent2:#7fa8d8;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow:hidden;
+  }
+  #stage{position:fixed; inset:0; display:flex; align-items:center; justify-content:center}
+  #wrap{position:relative; width:100%; height:100%; max-width:100vw}
+  canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    display:block; object-fit:cover;
+  }
+  #overlay{opacity:0; transition:opacity .18s ease; pointer-events:none}
+  #overlay.on{opacity:1}
+  .vignette{position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)}
+
+  .title{
+    position:absolute; top:18px; left:22px; z-index:5;
+    text-shadow:0 2px 18px rgba(0,0,0,.9);
+  }
+  .title h1{margin:0; font-size:17px; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
+  .title p{margin:2px 0 0; font-size:11.5px; color:var(--dim); letter-spacing:.04em}
+
+  .readout{
+    position:absolute; top:16px; right:18px; z-index:5;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:11px 13px; min-width:212px; backdrop-filter:blur(10px);
+    font-variant-numeric:tabular-nums;
+  }
+  .readout h2{margin:0 0 7px; font-size:10px; letter-spacing:.16em; color:var(--dim);
+    text-transform:uppercase; font-weight:600}
+  .row{display:flex; justify-content:space-between; gap:12px; font-size:12px; padding:1.5px 0}
+  .row span:first-child{color:var(--dim)}
+  .row span:last-child{color:var(--ink)}
+  .badge{display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:99px;
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:600}
+  
+  .badge.sun{color:#f3c86e; background:rgba(232,178,74,.16); border:1px solid rgba(232,178,74,.35)}
+  .badge.moon{color:#aecbe8; background:rgba(127,168,216,.14); border:1px solid rgba(127,168,216,.34)}
+  .badge.sky{color:#b9b3a6; background:rgba(255,255,255,.07); border:1px solid var(--line)}
+  .dot{width:7px;height:7px;border-radius:99px;background:currentColor}
+
+  .dock{
+    position:absolute; left:50%; transform:translateX(-50%); bottom:12px; z-index:6;
+    width:min(1040px, calc(100vw - 28px));
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:8px 14px 9px; backdrop-filter:blur(12px);
+    box-shadow:0 8px 32px rgba(0,0,0,.5);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  body.ui-hidden .dock{opacity:0; transform:translateX(-50%) translateY(16px); pointer-events:none}
+  body.ui-hidden .readout, body.ui-hidden .title{opacity:0; pointer-events:none}
+  .readout,.title{transition:opacity .2s ease}
+  /* one row: clock, phase, badge, then all controls */
+  .dockhead{display:flex; align-items:center; gap:10px; margin-bottom:3px; flex-wrap:wrap}
+  .clock{font-size:21px; font-weight:600; letter-spacing:.03em; font-variant-numeric:tabular-nums}
+  .phase{font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent)}
+  .spacer{flex:1}
+  #note{display:none}
+  body.show-note #note{display:block}
+  #showui{
+    position:absolute; right:14px; bottom:14px; z-index:7; opacity:0;
+    transition:opacity .2s ease;
+  }
+  body.ui-hidden #showui{opacity:1}
+
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:20px;
+    background:transparent; cursor:pointer; display:block;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px; border-radius:99px;
+    background:linear-gradient(90deg,
+      #10131f 0%, #1b2440 22%, #d8a357 28%, #f3e2b4 50%, #d8894b 70%,
+      #2a2440 80%, #10131f 100%);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:17px; height:17px; border-radius:99px; margin-top:-6.5px;
+    background:#fff; border:2px solid #000; box-shadow:0 0 0 1px rgba(255,255,255,.5), 0 2px 8px rgba(0,0,0,.6);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;
+    background:linear-gradient(90deg,#10131f 0%,#1b2440 22%,#d8a357 28%,#f3e2b4 50%,#d8894b 70%,#2a2440 80%,#10131f 100%);
+    border:1px solid rgba(255,255,255,.14)}
+  input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:99px;background:#fff;border:2px solid #000}
+
+  .ticks{display:flex; justify-content:space-between; font-size:9.5px; color:var(--dim);
+    letter-spacing:.08em; margin-top:-4px; padding:0 2px}
+  .controls{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  button, select{
+    font:inherit; font-size:11.5px; color:var(--ink); background:rgba(255,255,255,.055);
+    border:1px solid var(--line); border-radius:7px; padding:5px 11px; cursor:pointer;
+    transition:background .14s, border-color .14s;
+  }
+  button:hover, select:hover{background:rgba(255,255,255,.10)}
+  button[aria-pressed=true]{background:rgba(232,178,74,.17); border-color:rgba(232,178,74,.45); color:#f3c86e}
+  button:disabled{opacity:.38; cursor:not-allowed}
+  .sep{width:1px; height:20px; background:var(--line); margin:0 3px}
+  .note{margin-top:9px; font-size:10.5px; color:var(--dim); line-height:1.5}
+  .note b{color:#c9c3b6; font-weight:600}
+  .err{position:absolute; inset:0; display:grid; place-items:center; padding:30px; text-align:center;
+    color:#f0a; background:#0a0a0c; z-index:20; font-size:13px}
+  @media (max-width:720px){
+    .readout{display:none}
+    .title h1{font-size:14px}
+    .dock{bottom:10px; padding:11px 13px 13px}
+    .clock{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="wrap">
+  <canvas id="gl"></canvas>
+
+  <div class="vignette"></div>
+
+  <div class="title">
+    <h1>Living Light</h1>
+    <p>v2 &middot; vaulted chapel, physical glass optics, visible sun &amp; moon</p>
+  </div>
+
+  <div class="readout">
+    <h2>Lighting state</h2>
+    <div class="row"><span>Dominant</span><span id="r-dom"></span></div>
+    <div class="row"><span>Sun</span><span id="r-sun"></span></div>
+    <div class="row"><span>Moon</span><span id="r-moon"></span></div>
+    <div class="row"><span>On the glass</span><span id="r-inc"></span></div>
+    <div class="row"><span>Exposure</span><span id="r-exp"></span></div>
+    <div class="row"><span>Disc</span><span id="r-disc"></span></div>
+    <div class="row"><span>Preview</span><span id="r-fps"></span></div>
+  </div>
+
+  <div class="dock">
+    <div class="dockhead">
+      <div class="clock" id="clock">13:00</div>
+      <div class="phase" id="phase">Midday</div>
+      <div id="src-badge"></div>
+      <div class="spacer"></div>
+      <div class="controls">
+        <button id="play" aria-pressed="false">&#9654; Play</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option>
+          <option value="2">2&times;</option><option value="4">4&times;</option>
+        </select>
+        <div class="sep"></div>
+        <button id="moon" aria-pressed="true">Sun + moon</button>
+        <button id="expo" aria-pressed="true">Cinematic</button>
+        <div class="sep"></div>
+        <select id="design" aria-label="Glass design"></select>
+        <select id="season" aria-label="Date"></select>
+        <div class="sep"></div>
+        <button id="info" aria-pressed="false" title="Show explanation">&#9432;</button>
+        <button id="hideui" title="Hide the controls (H)">&#10597; Hide</button>
+      </div>
+    </div>
+    <input id="time" type="range" min="0" max="1440" step="1" value="780" aria-label="Time of day">
+    <div class="ticks"><span>00:00</span><span>06:00 dawn</span><span>12:00 noon</span><span>18:00 dusk</span><span>24:00</span></div>
+
+    <div class="note" id="note"></div>
+  </div>
+  <button id="showui" title="Show the controls (H)">&#10596; Controls</button>
+</div></div>
+
+<script src="scene_data.js"></script>
+<script src="sunsky_reference.js"></script>
+
+
+<script src="sunsky.js"></script>
+<script src="shader.js"></script>
+<script src="gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

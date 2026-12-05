@@ -1,0 +1,13 @@
+# Generated outputs. Every one of these is reproducible from src/ -- see the
+# "Reproduce" sections of the two technical reports. The few artefacts needed
+# to audit the generated-artwork chain are committed under assets/ instead.
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editor / OS
+.DS_Store
+*.swp

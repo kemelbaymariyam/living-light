@@ -1,0 +1,5910 @@
+{
+ "version": 2,
+ "design": "rose_celestial",
+ "candidate": "jewel_s2024",
+ "model": {
+  "T_pale": 0.88,
+  "T_deep": 0.42,
+  "sat_gamma": 1.15,
+  "n_glass": 1.52,
+  "R0": 0.042579994960947345,
+  "surface_loss": 0.9166530660489797,
+  "mottle_clip": [
+   0.72,
+   1.38
+  ],
+  "shading_sigma_px": 19.95067668025323,
+  "wave_amplitude": 0.055
+ },
+ "n_cells": 326,
+ "resolution": [
+  1536,
+  2304
+ ],
+ "luminous_tau": {
+  "mean": 0.2875520202471361,
+  "p5": 0.0978159680508052,
+  "p50": 0.24219405025728966,
+  "p95": 0.6249325791597428
+ },
+ "v1_luminous_tau": {
+  "mean": 0.1731471192822086,
+  "p5": 0.018552522,
+  "p50": 0.116869508,
+  "p95": 0.5184929599999999
+ },
+ "gain_vs_v1": 1.660738113571855,
+ "aperture_mean_transmittance": 0.22822777033995398,
+ "v1_aperture_mean_transmittance": 0.1480264332738591,
+ "mean_scatter": 0.5519639454515392,
+ "cells": [
+  {
+   "id": 1,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1314,
+    0.135
+   ],
+   "saturation": 0.8686,
+   "t_peak": 0.4888,
+   "tau_linear": [
+    0.44808,
+    0.0589,
+    0.06049
+   ],
+   "scatter": 0.6108,
+   "srgb_hex": "#b34546"
+  },
+  {
+   "id": 2,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3105,
+    0.1519
+   ],
+   "saturation": 0.8481,
+   "t_peak": 0.4994,
+   "tau_linear": [
+    0.45779,
+    0.14214,
+    0.06956
+   ],
+   "scatter": 0.6016,
+   "srgb_hex": "#b4694b"
+  },
+  {
+   "id": 3,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2238,
+    0.8348
+   ],
+   "saturation": 0.7762,
+   "t_peak": 0.5363,
+   "tau_linear": [
+    0.49159,
+    0.11004,
+    0.41038
+   ],
+   "scatter": 0.5693,
+   "srgb_hex": "#ba5dac"
+  },
+  {
+   "id": 4,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.6347,
+    0.5139
+   ],
+   "saturation": 0.4861,
+   "t_peak": 0.6793,
+   "tau_linear": [
+    0.62272,
+    0.39526,
+    0.32004
+   ],
+   "scatter": 0.4387,
+   "srgb_hex": "#cfa999"
+  },
+  {
+   "id": 5,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.8684,
+    0.5392
+   ],
+   "saturation": 0.4608,
+   "t_peak": 0.6913,
+   "tau_linear": [
+    0.63367,
+    0.55025,
+    0.34167
+   ],
+   "scatter": 0.4274,
+   "srgb_hex": "#d0c49e"
+  },
+  {
+   "id": 6,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5544,
+    0.2658
+   ],
+   "saturation": 0.7342,
+   "t_peak": 0.5576,
+   "tau_linear": [
+    0.51111,
+    0.28337,
+    0.13587
+   ],
+   "scatter": 0.5504,
+   "srgb_hex": "#bd9167"
+  },
+  {
+   "id": 7,
+   "semantic": "border",
+   "chromaticity": [
+    0.3837,
+    0.0743,
+    1.0
+   ],
+   "saturation": 0.9257,
+   "t_peak": 0.4591,
+   "tau_linear": [
+    0.16149,
+    0.03129,
+    0.42084
+   ],
+   "scatter": 0.6365,
+   "srgb_hex": "#7031ae"
+  },
+  {
+   "id": 8,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3608,
+    0.8059
+   ],
+   "saturation": 0.6392,
+   "t_peak": 0.6051,
+   "tau_linear": [
+    0.55464,
+    0.20012,
+    0.44696
+   ],
+   "scatter": 0.5076,
+   "srgb_hex": "#c47cb2"
+  },
+  {
+   "id": 9,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.266,
+    0.4004
+   ],
+   "saturation": 0.734,
+   "t_peak": 0.5576,
+   "tau_linear": [
+    0.51116,
+    0.13594,
+    0.20467
+   ],
+   "scatter": 0.5503,
+   "srgb_hex": "#bd677d"
+  },
+  {
+   "id": 10,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4352,
+    0.46
+   ],
+   "saturation": 0.5648,
+   "t_peak": 0.6415,
+   "tau_linear": [
+    0.58805,
+    0.25592,
+    0.2705
+   ],
+   "scatter": 0.4742,
+   "srgb_hex": "#ca8a8e"
+  },
+  {
+   "id": 11,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2181,
+    0.2391
+   ],
+   "saturation": 0.7819,
+   "t_peak": 0.5334,
+   "tau_linear": [
+    0.4889,
+    0.10663,
+    0.11691
+   ],
+   "scatter": 0.5719,
+   "srgb_hex": "#ba5c60"
+  },
+  {
+   "id": 12,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2646,
+    0.318
+   ],
+   "saturation": 0.7354,
+   "t_peak": 0.557,
+   "tau_linear": [
+    0.51054,
+    0.13509,
+    0.16238
+   ],
+   "scatter": 0.5509,
+   "srgb_hex": "#bd6770"
+  },
+  {
+   "id": 13,
+   "semantic": "border",
+   "chromaticity": [
+    0.5536,
+    0.0654,
+    1.0
+   ],
+   "saturation": 0.9346,
+   "t_peak": 0.4544,
+   "tau_linear": [
+    0.23061,
+    0.02725,
+    0.41655
+   ],
+   "scatter": 0.6406,
+   "srgb_hex": "#842ead"
+  },
+  {
+   "id": 14,
+   "semantic": "border",
+   "chromaticity": [
+    0.6459,
+    0.2359,
+    1.0
+   ],
+   "saturation": 0.7641,
+   "t_peak": 0.5424,
+   "tau_linear": [
+    0.32118,
+    0.11732,
+    0.49723
+   ],
+   "scatter": 0.5638,
+   "srgb_hex": "#9a60bb"
+  },
+  {
+   "id": 15,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4749,
+    0.1116
+   ],
+   "saturation": 0.8884,
+   "t_peak": 0.4785,
+   "tau_linear": [
+    0.43865,
+    0.2083,
+    0.04896
+   ],
+   "scatter": 0.6198,
+   "srgb_hex": "#b17e3f"
+  },
+  {
+   "id": 16,
+   "semantic": "border",
+   "chromaticity": [
+    0.4766,
+    0.2328,
+    1.0
+   ],
+   "saturation": 0.7672,
+   "t_peak": 0.5408,
+   "tau_linear": [
+    0.23629,
+    0.11542,
+    0.49577
+   ],
+   "scatter": 0.5652,
+   "srgb_hex": "#855fbb"
+  },
+  {
+   "id": 17,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4555,
+    0.2163
+   ],
+   "saturation": 0.7837,
+   "t_peak": 0.5324,
+   "tau_linear": [
+    0.48806,
+    0.2223,
+    0.10556
+   ],
+   "scatter": 0.5727,
+   "srgb_hex": "#b9825b"
+  },
+  {
+   "id": 18,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    0.9959,
+    1.0,
+    0.9436
+   ],
+   "saturation": 0.0564,
+   "t_peak": 0.8631,
+   "tau_linear": [
+    0.78798,
+    0.79119,
+    0.74655
+   ],
+   "scatter": 0.2454,
+   "srgb_hex": "#e6e6e0"
+  },
+  {
+   "id": 19,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9251,
+    0.349
+   ],
+   "saturation": 0.651,
+   "t_peak": 0.5992,
+   "tau_linear": [
+    0.54928,
+    0.50814,
+    0.19171
+   ],
+   "scatter": 0.5129,
+   "srgb_hex": "#c4bd79"
+  },
+  {
+   "id": 20,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4986,
+    0.3367
+   ],
+   "saturation": 0.6633,
+   "t_peak": 0.5931,
+   "tau_linear": [
+    0.54365,
+    0.27108,
+    0.18302
+   ],
+   "scatter": 0.5185,
+   "srgb_hex": "#c38e77"
+  },
+  {
+   "id": 21,
+   "semantic": "border",
+   "chromaticity": [
+    0.5115,
+    0.1465,
+    1.0
+   ],
+   "saturation": 0.8535,
+   "t_peak": 0.4966,
+   "tau_linear": [
+    0.23285,
+    0.06671,
+    0.45524
+   ],
+   "scatter": 0.6041,
+   "srgb_hex": "#8549b4"
+  },
+  {
+   "id": 22,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3328,
+    0.1522
+   ],
+   "saturation": 0.8478,
+   "t_peak": 0.4996,
+   "tau_linear": [
+    0.45793,
+    0.1524,
+    0.06971
+   ],
+   "scatter": 0.6015,
+   "srgb_hex": "#b46d4b"
+  },
+  {
+   "id": 23,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.344,
+    0.0965
+   ],
+   "saturation": 0.9035,
+   "t_peak": 0.4707,
+   "tau_linear": [
+    0.43144,
+    0.14844,
+    0.04164
+   ],
+   "scatter": 0.6266,
+   "srgb_hex": "#b06b3a"
+  },
+  {
+   "id": 24,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8945,
+    0.8341
+   ],
+   "saturation": 0.1659,
+   "t_peak": 0.8217,
+   "tau_linear": [
+    0.75322,
+    0.67376,
+    0.62826
+   ],
+   "scatter": 0.2947,
+   "srgb_hex": "#e1d6d0"
+  },
+  {
+   "id": 25,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9666,
+    0.6446
+   ],
+   "saturation": 0.3554,
+   "t_peak": 0.74,
+   "tau_linear": [
+    0.67835,
+    0.65567,
+    0.43729
+   ],
+   "scatter": 0.3799,
+   "srgb_hex": "#d7d4b1"
+  },
+  {
+   "id": 26,
+   "semantic": "border",
+   "chromaticity": [
+    0.3804,
+    0.1958,
+    1.0
+   ],
+   "saturation": 0.8042,
+   "t_peak": 0.522,
+   "tau_linear": [
+    0.18203,
+    0.0937,
+    0.47848
+   ],
+   "scatter": 0.5819,
+   "srgb_hex": "#7656b8"
+  },
+  {
+   "id": 27,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2824,
+    0.4661
+   ],
+   "saturation": 0.7176,
+   "t_peak": 0.5659,
+   "tau_linear": [
+    0.51876,
+    0.14649,
+    0.24178
+   ],
+   "scatter": 0.5429,
+   "srgb_hex": "#bf6b87"
+  },
+  {
+   "id": 28,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9559,
+    0.4997
+   ],
+   "saturation": 0.5003,
+   "t_peak": 0.6725,
+   "tau_linear": [
+    0.61649,
+    0.58932,
+    0.30803
+   ],
+   "scatter": 0.4452,
+   "srgb_hex": "#ceca97"
+  },
+  {
+   "id": 29,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9006,
+    0.2013
+   ],
+   "saturation": 0.7987,
+   "t_peak": 0.5248,
+   "tau_linear": [
+    0.48102,
+    0.43319,
+    0.09681
+   ],
+   "scatter": 0.5794,
+   "srgb_hex": "#b8b058"
+  },
+  {
+   "id": 30,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4276,
+    0.246
+   ],
+   "saturation": 0.754,
+   "t_peak": 0.5476,
+   "tau_linear": [
+    0.50192,
+    0.21464,
+    0.12348
+   ],
+   "scatter": 0.5593,
+   "srgb_hex": "#bc8063"
+  },
+  {
+   "id": 31,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4544,
+    0.2646
+   ],
+   "saturation": 0.7354,
+   "t_peak": 0.557,
+   "tau_linear": [
+    0.51056,
+    0.23202,
+    0.13512
+   ],
+   "scatter": 0.5509,
+   "srgb_hex": "#bd8467"
+  },
+  {
+   "id": 32,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9996,
+    0.9384
+   ],
+   "saturation": 0.0616,
+   "t_peak": 0.8613,
+   "tau_linear": [
+    0.78954,
+    0.78919,
+    0.74087
+   ],
+   "scatter": 0.2477,
+   "srgb_hex": "#e6e6df"
+  },
+  {
+   "id": 33,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8762,
+    0.2348
+   ],
+   "saturation": 0.7652,
+   "t_peak": 0.5419,
+   "tau_linear": [
+    0.49672,
+    0.43524,
+    0.11665
+   ],
+   "scatter": 0.5643,
+   "srgb_hex": "#bbb060"
+  },
+  {
+   "id": 34,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1322,
+    0.4952
+   ],
+   "saturation": 0.8678,
+   "t_peak": 0.4892,
+   "tau_linear": [
+    0.44844,
+    0.05928,
+    0.22208
+   ],
+   "scatter": 0.6105,
+   "srgb_hex": "#b34582"
+  },
+  {
+   "id": 35,
+   "semantic": "border",
+   "chromaticity": [
+    0.7661,
+    0.2494,
+    1.0
+   ],
+   "saturation": 0.7506,
+   "t_peak": 0.5493,
+   "tau_linear": [
+    0.38574,
+    0.12556,
+    0.50348
+   ],
+   "scatter": 0.5578,
+   "srgb_hex": "#a763bc"
+  },
+  {
+   "id": 36,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3584,
+    0.1611
+   ],
+   "saturation": 0.8389,
+   "t_peak": 0.5041,
+   "tau_linear": [
+    0.46211,
+    0.16563,
+    0.07443
+   ],
+   "scatter": 0.5975,
+   "srgb_hex": "#b5714d"
+  },
+  {
+   "id": 37,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.5107,
+    0.3137
+   ],
+   "saturation": 0.6863,
+   "t_peak": 0.5816,
+   "tau_linear": [
+    0.53317,
+    0.27228,
+    0.16727
+   ],
+   "scatter": 0.5288,
+   "srgb_hex": "#c18e72"
+  },
+  {
+   "id": 38,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3055,
+    0.2087
+   ],
+   "saturation": 0.7913,
+   "t_peak": 0.5286,
+   "tau_linear": [
+    0.48453,
+    0.14801,
+    0.10114
+   ],
+   "scatter": 0.5761,
+   "srgb_hex": "#b96b5a"
+  },
+  {
+   "id": 39,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.6148,
+    0.4414
+   ],
+   "saturation": 0.5586,
+   "t_peak": 0.6445,
+   "tau_linear": [
+    0.59082,
+    0.36325,
+    0.2608
+   ],
+   "scatter": 0.4714,
+   "srgb_hex": "#caa28c"
+  },
+  {
+   "id": 40,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3779,
+    0.0783
+   ],
+   "saturation": 0.9217,
+   "t_peak": 0.4612,
+   "tau_linear": [
+    0.42275,
+    0.15976,
+    0.03311
+   ],
+   "scatter": 0.6348,
+   "srgb_hex": "#ae6f33"
+  },
+  {
+   "id": 41,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8955,
+    0.2602
+   ],
+   "saturation": 0.7398,
+   "t_peak": 0.5548,
+   "tau_linear": [
+    0.50852,
+    0.45536,
+    0.13233
+   ],
+   "scatter": 0.5529,
+   "srgb_hex": "#bdb466"
+  },
+  {
+   "id": 42,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8344,
+    0.4376
+   ],
+   "saturation": 0.5624,
+   "t_peak": 0.6427,
+   "tau_linear": [
+    0.58912,
+    0.49155,
+    0.25779
+   ],
+   "scatter": 0.4731,
+   "srgb_hex": "#caba8b"
+  },
+  {
+   "id": 43,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0852,
+    0.067
+   ],
+   "saturation": 0.933,
+   "t_peak": 0.4552,
+   "tau_linear": [
+    0.4173,
+    0.03554,
+    0.02794
+   ],
+   "scatter": 0.6399,
+   "srgb_hex": "#ad352f"
+  },
+  {
+   "id": 44,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0737,
+    0.1668
+   ],
+   "saturation": 0.9263,
+   "t_peak": 0.4588,
+   "tau_linear": [
+    0.42053,
+    0.031,
+    0.07012
+   ],
+   "scatter": 0.6368,
+   "srgb_hex": "#ad314b"
+  },
+  {
+   "id": 45,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4379,
+    0.2225
+   ],
+   "saturation": 0.7775,
+   "t_peak": 0.5356,
+   "tau_linear": [
+    0.49098,
+    0.21502,
+    0.10926
+   ],
+   "scatter": 0.5699,
+   "srgb_hex": "#ba805d"
+  },
+  {
+   "id": 46,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.6349,
+    0.4798
+   ],
+   "saturation": 0.5202,
+   "t_peak": 0.6631,
+   "tau_linear": [
+    0.60781,
+    0.38592,
+    0.29165
+   ],
+   "scatter": 0.4541,
+   "srgb_hex": "#cda793"
+  },
+  {
+   "id": 47,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.7941,
+    0.182
+   ],
+   "saturation": 0.818,
+   "t_peak": 0.5149,
+   "tau_linear": [
+    0.47196,
+    0.37477,
+    0.08588
+   ],
+   "scatter": 0.5881,
+   "srgb_hex": "#b7a553"
+  },
+  {
+   "id": 48,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.2392,
+    0.1035
+   ],
+   "saturation": 0.8965,
+   "t_peak": 0.4743,
+   "tau_linear": [
+    0.4348,
+    0.10402,
+    0.04502
+   ],
+   "scatter": 0.6234,
+   "srgb_hex": "#b05b3c"
+  },
+  {
+   "id": 49,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0891,
+    0.1539
+   ],
+   "saturation": 0.9109,
+   "t_peak": 0.4668,
+   "tau_linear": [
+    0.42792,
+    0.03814,
+    0.06586
+   ],
+   "scatter": 0.6299,
+   "srgb_hex": "#af3749"
+  },
+  {
+   "id": 50,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1875,
+    0.1549
+   ],
+   "saturation": 0.8451,
+   "t_peak": 0.5009,
+   "tau_linear": [
+    0.4592,
+    0.08612,
+    0.07113
+   ],
+   "scatter": 0.6003,
+   "srgb_hex": "#b4534b"
+  },
+  {
+   "id": 51,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.9382,
+    0.3858
+   ],
+   "saturation": 0.6142,
+   "t_peak": 0.6174,
+   "tau_linear": [
+    0.56592,
+    0.53093,
+    0.21832
+   ],
+   "scatter": 0.4964,
+   "srgb_hex": "#c6c181"
+  },
+  {
+   "id": 52,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9528,
+    0.5533
+   ],
+   "saturation": 0.4467,
+   "t_peak": 0.6979,
+   "tau_linear": [
+    0.63974,
+    0.60951,
+    0.35395
+   ],
+   "scatter": 0.421,
+   "srgb_hex": "#d1cda0"
+  },
+  {
+   "id": 53,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.7901,
+    0.2729
+   ],
+   "saturation": 0.7271,
+   "t_peak": 0.5611,
+   "tau_linear": [
+    0.51436,
+    0.40642,
+    0.14035
+   ],
+   "scatter": 0.5472,
+   "srgb_hex": "#beab69"
+  },
+  {
+   "id": 54,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2982,
+    0.0223
+   ],
+   "saturation": 0.9777,
+   "t_peak": 0.4318,
+   "tau_linear": [
+    0.39578,
+    0.11801,
+    0.00882
+   ],
+   "scatter": 0.66,
+   "srgb_hex": "#a96017"
+  },
+  {
+   "id": 55,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1473,
+    0.2143
+   ],
+   "saturation": 0.8527,
+   "t_peak": 0.497,
+   "tau_linear": [
+    0.45561,
+    0.06712,
+    0.09765
+   ],
+   "scatter": 0.6037,
+   "srgb_hex": "#b44958"
+  },
+  {
+   "id": 56,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.2351,
+    0.1715
+   ],
+   "saturation": 0.8285,
+   "t_peak": 0.5095,
+   "tau_linear": [
+    0.46702,
+    0.10979,
+    0.08008
+   ],
+   "scatter": 0.5928,
+   "srgb_hex": "#b65d50"
+  },
+  {
+   "id": 57,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.2154,
+    0.2773
+   ],
+   "saturation": 0.7846,
+   "t_peak": 0.532,
+   "tau_linear": [
+    0.48765,
+    0.10504,
+    0.13524
+   ],
+   "scatter": 0.5731,
+   "srgb_hex": "#b95b67"
+  },
+  {
+   "id": 58,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.205,
+    0.1987
+   ],
+   "saturation": 0.8013,
+   "t_peak": 0.5234,
+   "tau_linear": [
+    0.4798,
+    0.09836,
+    0.09532
+   ],
+   "scatter": 0.5806,
+   "srgb_hex": "#b85857"
+  },
+  {
+   "id": 59,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.272,
+    0.3758
+   ],
+   "saturation": 0.728,
+   "t_peak": 0.5607,
+   "tau_linear": [
+    0.51397,
+    0.1398,
+    0.19316
+   ],
+   "scatter": 0.5476,
+   "srgb_hex": "#be687a"
+  },
+  {
+   "id": 60,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.7605,
+    0.9707
+   ],
+   "saturation": 0.2395,
+   "t_peak": 0.7911,
+   "tau_linear": [
+    0.72514,
+    0.55143,
+    0.70388
+   ],
+   "scatter": 0.3278,
+   "srgb_hex": "#ddc4da"
+  },
+  {
+   "id": 61,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.6704,
+    0.3871
+   ],
+   "saturation": 0.6129,
+   "t_peak": 0.618,
+   "tau_linear": [
+    0.5665,
+    0.3798,
+    0.21928
+   ],
+   "scatter": 0.4958,
+   "srgb_hex": "#c6a681"
+  },
+  {
+   "id": 62,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8345,
+    0.2219
+   ],
+   "saturation": 0.7781,
+   "t_peak": 0.5353,
+   "tau_linear": [
+    0.49069,
+    0.40948,
+    0.10889
+   ],
+   "scatter": 0.5701,
+   "srgb_hex": "#baab5d"
+  },
+  {
+   "id": 63,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.735,
+    0.2205
+   ],
+   "saturation": 0.7795,
+   "t_peak": 0.5346,
+   "tau_linear": [
+    0.49003,
+    0.36017,
+    0.10806
+   ],
+   "scatter": 0.5708,
+   "srgb_hex": "#baa25c"
+  },
+  {
+   "id": 64,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4923,
+    0.3099
+   ],
+   "saturation": 0.6901,
+   "t_peak": 0.5797,
+   "tau_linear": [
+    0.5314,
+    0.26161,
+    0.16466
+   ],
+   "scatter": 0.5306,
+   "srgb_hex": "#c18c71"
+  },
+  {
+   "id": 65,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5174,
+    0.0422
+   ],
+   "saturation": 0.9578,
+   "t_peak": 0.4423,
+   "tau_linear": [
+    0.40539,
+    0.20974,
+    0.01711
+   ],
+   "scatter": 0.651,
+   "srgb_hex": "#ab7e23"
+  },
+  {
+   "id": 66,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3484,
+    0.1277
+   ],
+   "saturation": 0.8723,
+   "t_peak": 0.4869,
+   "tau_linear": [
+    0.44631,
+    0.15551,
+    0.057
+   ],
+   "scatter": 0.6125,
+   "srgb_hex": "#b26e44"
+  },
+  {
+   "id": 67,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.2606,
+    0.1416
+   ],
+   "saturation": 0.8584,
+   "t_peak": 0.4941,
+   "tau_linear": [
+    0.45288,
+    0.11801,
+    0.06411
+   ],
+   "scatter": 0.6063,
+   "srgb_hex": "#b36048"
+  },
+  {
+   "id": 68,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.4509,
+    0.4648
+   ],
+   "saturation": 0.5491,
+   "t_peak": 0.6491,
+   "tau_linear": [
+    0.59504,
+    0.26831,
+    0.27658
+   ],
+   "scatter": 0.4671,
+   "srgb_hex": "#cb8d8f"
+  },
+  {
+   "id": 69,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1199,
+    0.2798
+   ],
+   "saturation": 0.8801,
+   "t_peak": 0.4829,
+   "tau_linear": [
+    0.44261,
+    0.05309,
+    0.12386
+   ],
+   "scatter": 0.616,
+   "srgb_hex": "#b24163"
+  },
+  {
+   "id": 70,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0993,
+    0.1514
+   ],
+   "saturation": 0.9007,
+   "t_peak": 0.4721,
+   "tau_linear": [
+    0.43277,
+    0.04297,
+    0.06553
+   ],
+   "scatter": 0.6253,
+   "srgb_hex": "#b03a48"
+  },
+  {
+   "id": 71,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.7488,
+    0.4076
+   ],
+   "saturation": 0.5924,
+   "t_peak": 0.6281,
+   "tau_linear": [
+    0.57572,
+    0.43112,
+    0.23465
+   ],
+   "scatter": 0.4866,
+   "srgb_hex": "#c8af85"
+  },
+  {
+   "id": 72,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.7663,
+    0.3529
+   ],
+   "saturation": 0.6471,
+   "t_peak": 0.6012,
+   "tau_linear": [
+    0.55106,
+    0.42226,
+    0.19449
+   ],
+   "scatter": 0.5112,
+   "srgb_hex": "#c4ae7a"
+  },
+  {
+   "id": 73,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.3431,
+    0.2169
+   ],
+   "saturation": 0.7831,
+   "t_peak": 0.5327,
+   "tau_linear": [
+    0.48835,
+    0.16755,
+    0.10593
+   ],
+   "scatter": 0.5724,
+   "srgb_hex": "#ba725c"
+  },
+  {
+   "id": 74,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5561,
+    0.4647,
+    1.0
+   ],
+   "saturation": 0.5353,
+   "t_peak": 0.6558,
+   "tau_linear": [
+    0.33428,
+    0.27935,
+    0.60114
+   ],
+   "scatter": 0.4609,
+   "srgb_hex": "#9c90cc"
+  },
+  {
+   "id": 75,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3689,
+    0.0698
+   ],
+   "saturation": 0.9302,
+   "t_peak": 0.4567,
+   "tau_linear": [
+    0.41865,
+    0.15444,
+    0.02921
+   ],
+   "scatter": 0.6386,
+   "srgb_hex": "#ad6e30"
+  },
+  {
+   "id": 76,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.1459,
+    0.0768
+   ],
+   "saturation": 0.9232,
+   "t_peak": 0.4604,
+   "tau_linear": [
+    0.42203,
+    0.06156,
+    0.03242
+   ],
+   "scatter": 0.6354,
+   "srgb_hex": "#ae4632"
+  },
+  {
+   "id": 77,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.0393,
+    0.0495
+   ],
+   "saturation": 0.9607,
+   "t_peak": 0.4407,
+   "tau_linear": [
+    0.40397,
+    0.01586,
+    0.01999
+   ],
+   "scatter": 0.6523,
+   "srgb_hex": "#aa2227"
+  },
+  {
+   "id": 78,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8019,
+    0.3671
+   ],
+   "saturation": 0.6329,
+   "t_peak": 0.6082,
+   "tau_linear": [
+    0.55749,
+    0.44704,
+    0.20466
+   ],
+   "scatter": 0.5048,
+   "srgb_hex": "#c5b27d"
+  },
+  {
+   "id": 79,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8914,
+    0.2969
+   ],
+   "saturation": 0.7031,
+   "t_peak": 0.5732,
+   "tau_linear": [
+    0.52544,
+    0.46836,
+    0.156
+   ],
+   "scatter": 0.5364,
+   "srgb_hex": "#c0b66e"
+  },
+  {
+   "id": 80,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.2897,
+    0.1428
+   ],
+   "saturation": 0.8572,
+   "t_peak": 0.4947,
+   "tau_linear": [
+    0.45348,
+    0.13139,
+    0.06477
+   ],
+   "scatter": 0.6057,
+   "srgb_hex": "#b36548"
+  },
+  {
+   "id": 81,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.9454,
+    0.397
+   ],
+   "saturation": 0.603,
+   "t_peak": 0.6229,
+   "tau_linear": [
+    0.57096,
+    0.53976,
+    0.22665
+   ],
+   "scatter": 0.4914,
+   "srgb_hex": "#c7c283"
+  },
+  {
+   "id": 82,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.763,
+    0.3381
+   ],
+   "saturation": 0.6619,
+   "t_peak": 0.5938,
+   "tau_linear": [
+    0.54432,
+    0.41529,
+    0.18405
+   ],
+   "scatter": 0.5178,
+   "srgb_hex": "#c3ad77"
+  },
+  {
+   "id": 83,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2657,
+    0.0856,
+    1.0
+   ],
+   "saturation": 0.9144,
+   "t_peak": 0.465,
+   "tau_linear": [
+    0.11324,
+    0.03647,
+    0.42622
+   ],
+   "scatter": 0.6315,
+   "srgb_hex": "#5f36af"
+  },
+  {
+   "id": 84,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5683,
+    0.075,
+    1.0
+   ],
+   "saturation": 0.925,
+   "t_peak": 0.4595,
+   "tau_linear": [
+    0.23936,
+    0.03159,
+    0.42116
+   ],
+   "scatter": 0.6362,
+   "srgb_hex": "#8632ae"
+  },
+  {
+   "id": 85,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4987,
+    0.4865
+   ],
+   "saturation": 0.5135,
+   "t_peak": 0.6663,
+   "tau_linear": [
+    0.61075,
+    0.3046,
+    0.29715
+   ],
+   "scatter": 0.4511,
+   "srgb_hex": "#cd9694"
+  },
+  {
+   "id": 86,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3209,
+    0.3943
+   ],
+   "saturation": 0.6791,
+   "t_peak": 0.5852,
+   "tau_linear": [
+    0.53643,
+    0.17211,
+    0.21151
+   ],
+   "scatter": 0.5256,
+   "srgb_hex": "#c2737f"
+  },
+  {
+   "id": 87,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.791,
+    0.3376
+   ],
+   "saturation": 0.6624,
+   "t_peak": 0.5936,
+   "tau_linear": [
+    0.54409,
+    0.43037,
+    0.1837
+   ],
+   "scatter": 0.5181,
+   "srgb_hex": "#c3af77"
+  },
+  {
+   "id": 88,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3237,
+    0.0582
+   ],
+   "saturation": 0.9418,
+   "t_peak": 0.4507,
+   "tau_linear": [
+    0.4131,
+    0.1337,
+    0.02405
+   ],
+   "scatter": 0.6438,
+   "srgb_hex": "#ac662b"
+  },
+  {
+   "id": 89,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.5632,
+    0.9595
+   ],
+   "saturation": 0.4368,
+   "t_peak": 0.7026,
+   "tau_linear": [
+    0.64401,
+    0.36273,
+    0.61795
+   ],
+   "scatter": 0.4165,
+   "srgb_hex": "#d2a2ce"
+  },
+  {
+   "id": 90,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.5154,
+    0.1281
+   ],
+   "saturation": 0.8719,
+   "t_peak": 0.4871,
+   "tau_linear": [
+    0.44647,
+    0.23011,
+    0.05717
+   ],
+   "scatter": 0.6124,
+   "srgb_hex": "#b28444"
+  },
+  {
+   "id": 91,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1702,
+    0.0524,
+    1.0
+   ],
+   "saturation": 0.9476,
+   "t_peak": 0.4476,
+   "tau_linear": [
+    0.06984,
+    0.02149,
+    0.41029
+   ],
+   "scatter": 0.6464,
+   "srgb_hex": "#4b28ac"
+  },
+  {
+   "id": 92,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.6226,
+    0.0048
+   ],
+   "saturation": 0.9952,
+   "t_peak": 0.4225,
+   "tau_linear": [
+    0.38732,
+    0.24116,
+    0.00186
+   ],
+   "scatter": 0.6678,
+   "srgb_hex": "#a78706"
+  },
+  {
+   "id": 93,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8668,
+    0.0053
+   ],
+   "saturation": 0.9947,
+   "t_peak": 0.4228,
+   "tau_linear": [
+    0.38758,
+    0.33597,
+    0.00207
+   ],
+   "scatter": 0.6676,
+   "srgb_hex": "#a79d07"
+  },
+  {
+   "id": 94,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.6019,
+    0.08
+   ],
+   "saturation": 0.92,
+   "t_peak": 0.462,
+   "tau_linear": [
+    0.42353,
+    0.25493,
+    0.03386
+   ],
+   "scatter": 0.634,
+   "srgb_hex": "#ae8a34"
+  },
+  {
+   "id": 95,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2761,
+    0.1979
+   ],
+   "saturation": 0.8021,
+   "t_peak": 0.5231,
+   "tau_linear": [
+    0.47946,
+    0.13239,
+    0.09491
+   ],
+   "scatter": 0.5809,
+   "srgb_hex": "#b86657"
+  },
+  {
+   "id": 96,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.6258,
+    0.8321
+   ],
+   "saturation": 0.3742,
+   "t_peak": 0.7314,
+   "tau_linear": [
+    0.67048,
+    0.41956,
+    0.55794
+   ],
+   "scatter": 0.3884,
+   "srgb_hex": "#d6adc5"
+  },
+  {
+   "id": 97,
+   "semantic": "sky",
+   "chromaticity": [
+    0.9993,
+    0.104,
+    1.0
+   ],
+   "saturation": 0.896,
+   "t_peak": 0.4746,
+   "tau_linear": [
+    0.43474,
+    0.04525,
+    0.43502
+   ],
+   "scatter": 0.6232,
+   "srgb_hex": "#b03cb0"
+  },
+  {
+   "id": 98,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1206,
+    0.0655,
+    1.0
+   ],
+   "saturation": 0.9345,
+   "t_peak": 0.4545,
+   "tau_linear": [
+    0.05023,
+    0.0273,
+    0.41661
+   ],
+   "scatter": 0.6405,
+   "srgb_hex": "#3f2ead"
+  },
+  {
+   "id": 99,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0403,
+    0.0316
+   ],
+   "saturation": 0.9684,
+   "t_peak": 0.4367,
+   "tau_linear": [
+    0.40027,
+    0.01615,
+    0.01264
+   ],
+   "scatter": 0.6558,
+   "srgb_hex": "#aa221e"
+  },
+  {
+   "id": 100,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0944,
+    0.0391
+   ],
+   "saturation": 0.9609,
+   "t_peak": 0.4406,
+   "tau_linear": [
+    0.40387,
+    0.03812,
+    0.01577
+   ],
+   "scatter": 0.6524,
+   "srgb_hex": "#aa3722"
+  },
+  {
+   "id": 101,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.0842,
+    0.1472
+   ],
+   "saturation": 0.9158,
+   "t_peak": 0.4643,
+   "tau_linear": [
+    0.42557,
+    0.03585,
+    0.06262
+   ],
+   "scatter": 0.6321,
+   "srgb_hex": "#ae3547"
+  },
+  {
+   "id": 102,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.1061,
+    0.1147
+   ],
+   "saturation": 0.8939,
+   "t_peak": 0.4756,
+   "tau_linear": [
+    0.436,
+    0.04624,
+    0.05001
+   ],
+   "scatter": 0.6223,
+   "srgb_hex": "#b03d3f"
+  },
+  {
+   "id": 103,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3846,
+    0.0632,
+    1.0
+   ],
+   "saturation": 0.9368,
+   "t_peak": 0.4533,
+   "tau_linear": [
+    0.15979,
+    0.02626,
+    0.41549
+   ],
+   "scatter": 0.6416,
+   "srgb_hex": "#6f2dad"
+  },
+  {
+   "id": 104,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.8333,
+    0.8086
+   ],
+   "saturation": 0.1914,
+   "t_peak": 0.8113,
+   "tau_linear": [
+    0.74368,
+    0.61969,
+    0.60134
+   ],
+   "scatter": 0.3061,
+   "srgb_hex": "#e0cecc"
+  },
+  {
+   "id": 105,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4751,
+    0.1167
+   ],
+   "saturation": 0.8833,
+   "t_peak": 0.4812,
+   "tau_linear": [
+    0.44106,
+    0.20953,
+    0.05146
+   ],
+   "scatter": 0.6175,
+   "srgb_hex": "#b17e40"
+  },
+  {
+   "id": 106,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0404,
+    0.0579
+   ],
+   "saturation": 0.9596,
+   "t_peak": 0.4413,
+   "tau_linear": [
+    0.40451,
+    0.01633,
+    0.02344
+   ],
+   "scatter": 0.6518,
+   "srgb_hex": "#aa222a"
+  },
+  {
+   "id": 107,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.3776,
+    0.4796
+   ],
+   "saturation": 0.6224,
+   "t_peak": 0.6134,
+   "tau_linear": [
+    0.56224,
+    0.21231,
+    0.26965
+   ],
+   "scatter": 0.5001,
+   "srgb_hex": "#c67f8e"
+  },
+  {
+   "id": 108,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.0755,
+    0.0983
+   ],
+   "saturation": 0.9245,
+   "t_peak": 0.4597,
+   "tau_linear": [
+    0.4214,
+    0.03182,
+    0.04143
+   ],
+   "scatter": 0.636,
+   "srgb_hex": "#ae3239"
+  },
+  {
+   "id": 109,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0581,
+    0.7427,
+    1.0
+   ],
+   "saturation": 0.9419,
+   "t_peak": 0.4506,
+   "tau_linear": [
+    0.02401,
+    0.30676,
+    0.41306
+   ],
+   "scatter": 0.6438,
+   "srgb_hex": "#2b96ac"
+  },
+  {
+   "id": 110,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2437,
+    0.0896,
+    1.0
+   ],
+   "saturation": 0.9104,
+   "t_peak": 0.4671,
+   "tau_linear": [
+    0.10433,
+    0.03835,
+    0.42813
+   ],
+   "scatter": 0.6297,
+   "srgb_hex": "#5b37af"
+  },
+  {
+   "id": 111,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.3425,
+    0.1673
+   ],
+   "saturation": 0.8327,
+   "t_peak": 0.5073,
+   "tau_linear": [
+    0.46504,
+    0.15927,
+    0.07779
+   ],
+   "scatter": 0.5947,
+   "srgb_hex": "#b66f4f"
+  },
+  {
+   "id": 112,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.5897,
+    0.6478
+   ],
+   "saturation": 0.4103,
+   "t_peak": 0.7149,
+   "tau_linear": [
+    0.65529,
+    0.38643,
+    0.42453
+   ],
+   "scatter": 0.4046,
+   "srgb_hex": "#d4a7ae"
+  },
+  {
+   "id": 113,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.9351,
+    0.961
+   ],
+   "saturation": 0.0649,
+   "t_peak": 0.8602,
+   "tau_linear": [
+    0.78848,
+    0.73728,
+    0.75775
+   ],
+   "scatter": 0.2492,
+   "srgb_hex": "#e6dfe2"
+  },
+  {
+   "id": 114,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    1.0,
+    0.8659,
+    0.5862
+   ],
+   "saturation": 0.4138,
+   "t_peak": 0.7133,
+   "tau_linear": [
+    0.6538,
+    0.5661,
+    0.38326
+   ],
+   "scatter": 0.4062,
+   "srgb_hex": "#d3c6a6"
+  },
+  {
+   "id": 115,
+   "semantic": "rose_petal",
+   "chromaticity": [
+    0.6984,
+    0.5788,
+    1.0
+   ],
+   "saturation": 0.4212,
+   "t_peak": 0.7098,
+   "tau_linear": [
+    0.45442,
+    0.37656,
+    0.65063
+   ],
+   "scatter": 0.4096,
+   "srgb_hex": "#b4a5d3"
+  },
+  {
+   "id": 116,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2291,
+    0.1794,
+    1.0
+   ],
+   "saturation": 0.8206,
+   "t_peak": 0.5136,
+   "tau_linear": [
+    0.10787,
+    0.08447,
+    0.47077
+   ],
+   "scatter": 0.5893,
+   "srgb_hex": "#5c52b7"
+  },
+  {
+   "id": 117,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3261,
+    0.2097,
+    1.0
+   ],
+   "saturation": 0.7903,
+   "t_peak": 0.5291,
+   "tau_linear": [
+    0.15816,
+    0.10169,
+    0.48497
+   ],
+   "scatter": 0.5756,
+   "srgb_hex": "#6f5ab9"
+  },
+  {
+   "id": 118,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7798,
+    0.5138,
+    1.0
+   ],
+   "saturation": 0.4862,
+   "t_peak": 0.6793,
+   "tau_linear": [
+    0.48554,
+    0.31993,
+    0.62267
+   ],
+   "scatter": 0.4388,
+   "srgb_hex": "#b999cf"
+  },
+  {
+   "id": 119,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0967,
+    0.0814
+   ],
+   "saturation": 0.9186,
+   "t_peak": 0.4628,
+   "tau_linear": [
+    0.42423,
+    0.04104,
+    0.03454
+   ],
+   "scatter": 0.6334,
+   "srgb_hex": "#ae3934"
+  },
+  {
+   "id": 120,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1696,
+    0.0443
+   ],
+   "saturation": 0.9557,
+   "t_peak": 0.4434,
+   "tau_linear": [
+    0.40642,
+    0.06894,
+    0.01802
+   ],
+   "scatter": 0.65,
+   "srgb_hex": "#ab4a24"
+  },
+  {
+   "id": 121,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.1557,
+    0.2842
+   ],
+   "saturation": 0.8443,
+   "t_peak": 0.5014,
+   "tau_linear": [
+    0.45957,
+    0.07156,
+    0.1306
+   ],
+   "scatter": 0.5999,
+   "srgb_hex": "#b54c65"
+  },
+  {
+   "id": 122,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3999,
+    0.5373,
+    1.0
+   ],
+   "saturation": 0.6001,
+   "t_peak": 0.6243,
+   "tau_linear": [
+    0.22883,
+    0.30746,
+    0.57226
+   ],
+   "scatter": 0.4901,
+   "srgb_hex": "#8397c7"
+  },
+  {
+   "id": 123,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4684,
+    0.0369
+   ],
+   "saturation": 0.9631,
+   "t_peak": 0.4395,
+   "tau_linear": [
+    0.40283,
+    0.1887,
+    0.01485
+   ],
+   "scatter": 0.6534,
+   "srgb_hex": "#aa7821"
+  },
+  {
+   "id": 124,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1718,
+    0.0199
+   ],
+   "saturation": 0.9801,
+   "t_peak": 0.4305,
+   "tau_linear": [
+    0.39464,
+    0.06781,
+    0.00786
+   ],
+   "scatter": 0.661,
+   "srgb_hex": "#a94a16"
+  },
+  {
+   "id": 125,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0586,
+    0.0523
+   ],
+   "saturation": 0.9477,
+   "t_peak": 0.4476,
+   "tau_linear": [
+    0.41026,
+    0.02403,
+    0.02146
+   ],
+   "scatter": 0.6465,
+   "srgb_hex": "#ac2b28"
+  },
+  {
+   "id": 126,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5,
+    0.0679
+   ],
+   "saturation": 0.9321,
+   "t_peak": 0.4557,
+   "tau_linear": [
+    0.41776,
+    0.20888,
+    0.02838
+   ],
+   "scatter": 0.6394,
+   "srgb_hex": "#ad7e2f"
+  },
+  {
+   "id": 127,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2314,
+    0.0962,
+    1.0
+   ],
+   "saturation": 0.9038,
+   "t_peak": 0.4705,
+   "tau_linear": [
+    0.09983,
+    0.04151,
+    0.43132
+   ],
+   "scatter": 0.6267,
+   "srgb_hex": "#5939af"
+  },
+  {
+   "id": 128,
+   "semantic": "sky",
+   "chromaticity": [
+    0.6757,
+    0.3921,
+    1.0
+   ],
+   "saturation": 0.6079,
+   "t_peak": 0.6205,
+   "tau_linear": [
+    0.38434,
+    0.22305,
+    0.56879
+   ],
+   "scatter": 0.4935,
+   "srgb_hex": "#a782c7"
+  },
+  {
+   "id": 129,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1266,
+    0.513,
+    1.0
+   ],
+   "saturation": 0.8734,
+   "t_peak": 0.4863,
+   "tau_linear": [
+    0.05642,
+    0.22866,
+    0.44577
+   ],
+   "scatter": 0.613,
+   "srgb_hex": "#4383b2"
+  },
+  {
+   "id": 130,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0485,
+    0.0828,
+    1.0
+   ],
+   "saturation": 0.9515,
+   "t_peak": 0.4455,
+   "tau_linear": [
+    0.01979,
+    0.03383,
+    0.40841
+   ],
+   "scatter": 0.6482,
+   "srgb_hex": "#2634ab"
+  },
+  {
+   "id": 131,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4332,
+    0.2301,
+    1.0
+   ],
+   "saturation": 0.7699,
+   "t_peak": 0.5395,
+   "tau_linear": [
+    0.21424,
+    0.11381,
+    0.49453
+   ],
+   "scatter": 0.5664,
+   "srgb_hex": "#805fbb"
+  },
+  {
+   "id": 132,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3394,
+    0.172,
+    1.0
+   ],
+   "saturation": 0.828,
+   "t_peak": 0.5097,
+   "tau_linear": [
+    0.1586,
+    0.08035,
+    0.46725
+   ],
+   "scatter": 0.5926,
+   "srgb_hex": "#6f50b6"
+  },
+  {
+   "id": 133,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2488,
+    0.1517,
+    1.0
+   ],
+   "saturation": 0.8483,
+   "t_peak": 0.4993,
+   "tau_linear": [
+    0.11387,
+    0.06941,
+    0.45766
+   ],
+   "scatter": 0.6018,
+   "srgb_hex": "#5f4ab4"
+  },
+  {
+   "id": 134,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3479,
+    1.0,
+    0.7268
+   ],
+   "saturation": 0.6521,
+   "t_peak": 0.5987,
+   "tau_linear": [
+    0.19095,
+    0.54879,
+    0.39885
+   ],
+   "scatter": 0.5134,
+   "srgb_hex": "#79c3a9"
+  },
+  {
+   "id": 135,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3355,
+    1.0,
+    0.5716
+   ],
+   "saturation": 0.6645,
+   "t_peak": 0.5925,
+   "tau_linear": [
+    0.18221,
+    0.54312,
+    0.31045
+   ],
+   "scatter": 0.519,
+   "srgb_hex": "#76c397"
+  },
+  {
+   "id": 136,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7129,
+    0.3939,
+    1.0
+   ],
+   "saturation": 0.6061,
+   "t_peak": 0.6214,
+   "tau_linear": [
+    0.40604,
+    0.22433,
+    0.56956
+   ],
+   "scatter": 0.4928,
+   "srgb_hex": "#ab82c7"
+  },
+  {
+   "id": 137,
+   "semantic": "sky",
+   "chromaticity": [
+    0.9135,
+    0.6002,
+    1.0
+   ],
+   "saturation": 0.3998,
+   "t_peak": 0.7197,
+   "tau_linear": [
+    0.60268,
+    0.39597,
+    0.65973
+   ],
+   "scatter": 0.3999,
+   "srgb_hex": "#cca9d4"
+  },
+  {
+   "id": 138,
+   "semantic": "sky",
+   "chromaticity": [
+    0.89,
+    0.319,
+    1.0
+   ],
+   "saturation": 0.681,
+   "t_peak": 0.5843,
+   "tau_linear": [
+    0.47666,
+    0.17083,
+    0.53557
+   ],
+   "scatter": 0.5265,
+   "srgb_hex": "#b873c1"
+  },
+  {
+   "id": 139,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.3403,
+    0.3168
+   ],
+   "saturation": 0.6832,
+   "t_peak": 0.5832,
+   "tau_linear": [
+    0.53458,
+    0.18194,
+    0.16936
+   ],
+   "scatter": 0.5274,
+   "srgb_hex": "#c17672"
+  },
+  {
+   "id": 140,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.4841,
+    0.2125
+   ],
+   "saturation": 0.7875,
+   "t_peak": 0.5305,
+   "tau_linear": [
+    0.48629,
+    0.23543,
+    0.10334
+   ],
+   "scatter": 0.5744,
+   "srgb_hex": "#b9855a"
+  },
+  {
+   "id": 141,
+   "semantic": "sky",
+   "chromaticity": [
+    0.8621,
+    0.5051,
+    1.0
+   ],
+   "saturation": 0.4949,
+   "t_peak": 0.6751,
+   "tau_linear": [
+    0.53354,
+    0.31259,
+    0.61887
+   ],
+   "scatter": 0.4427,
+   "srgb_hex": "#c198ce"
+  },
+  {
+   "id": 142,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.539,
+    0.0742
+   ],
+   "saturation": 0.9258,
+   "t_peak": 0.459,
+   "tau_linear": [
+    0.42078,
+    0.2268,
+    0.03123
+   ],
+   "scatter": 0.6366,
+   "srgb_hex": "#ae8331"
+  },
+  {
+   "id": 143,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3898,
+    0.034
+   ],
+   "saturation": 0.966,
+   "t_peak": 0.438,
+   "tau_linear": [
+    0.40146,
+    0.15649,
+    0.01367
+   ],
+   "scatter": 0.6547,
+   "srgb_hex": "#aa6e1f"
+  },
+  {
+   "id": 144,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3244,
+    1.0,
+    0.7587
+   ],
+   "saturation": 0.6756,
+   "t_peak": 0.587,
+   "tau_linear": [
+    0.17457,
+    0.53807,
+    0.40824
+   ],
+   "scatter": 0.524,
+   "srgb_hex": "#74c2ab"
+  },
+  {
+   "id": 145,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3903,
+    1.0,
+    0.7095
+   ],
+   "saturation": 0.6097,
+   "t_peak": 0.6196,
+   "tau_linear": [
+    0.22164,
+    0.56794,
+    0.40294
+   ],
+   "scatter": 0.4944,
+   "srgb_hex": "#82c7aa"
+  },
+  {
+   "id": 146,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2142,
+    0.0417
+   ],
+   "saturation": 0.9583,
+   "t_peak": 0.442,
+   "tau_linear": [
+    0.40516,
+    0.08679,
+    0.01691
+   ],
+   "scatter": 0.6512,
+   "srgb_hex": "#ab5323"
+  },
+  {
+   "id": 147,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0415,
+    0.0389
+   ],
+   "saturation": 0.9611,
+   "t_peak": 0.4405,
+   "tau_linear": [
+    0.40378,
+    0.01675,
+    0.01569
+   ],
+   "scatter": 0.6525,
+   "srgb_hex": "#aa2322"
+  },
+  {
+   "id": 148,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5292,
+    0.4386,
+    1.0
+   ],
+   "saturation": 0.5614,
+   "t_peak": 0.6432,
+   "tau_linear": [
+    0.31197,
+    0.25859,
+    0.58957
+   ],
+   "scatter": 0.4726,
+   "srgb_hex": "#988bca"
+  },
+  {
+   "id": 149,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4852,
+    0.3929,
+    1.0
+   ],
+   "saturation": 0.6071,
+   "t_peak": 0.6209,
+   "tau_linear": [
+    0.27612,
+    0.22359,
+    0.56912
+   ],
+   "scatter": 0.4932,
+   "srgb_hex": "#8f82c7"
+  },
+  {
+   "id": 150,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3568,
+    0.1952,
+    1.0
+   ],
+   "saturation": 0.8048,
+   "t_peak": 0.5217,
+   "tau_linear": [
+    0.17061,
+    0.09334,
+    0.47818
+   ],
+   "scatter": 0.5822,
+   "srgb_hex": "#7356b8"
+  },
+  {
+   "id": 151,
+   "semantic": "sky",
+   "chromaticity": [
+    0.8876,
+    0.6801,
+    1.0
+   ],
+   "saturation": 0.3199,
+   "t_peak": 0.756,
+   "tau_linear": [
+    0.61505,
+    0.4713,
+    0.69297
+   ],
+   "scatter": 0.3639,
+   "srgb_hex": "#ceb7d9"
+  },
+  {
+   "id": 152,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.7943,
+    0.9295
+   ],
+   "saturation": 0.2057,
+   "t_peak": 0.8054,
+   "tau_linear": [
+    0.73824,
+    0.5864,
+    0.68617
+   ],
+   "scatter": 0.3126,
+   "srgb_hex": "#dfc9d8"
+  },
+  {
+   "id": 153,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0465,
+    0.0772,
+    1.0
+   ],
+   "saturation": 0.9535,
+   "t_peak": 0.4445,
+   "tau_linear": [
+    0.01894,
+    0.03144,
+    0.40745
+   ],
+   "scatter": 0.6491,
+   "srgb_hex": "#2532ab"
+  },
+  {
+   "id": 154,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1007,
+    0.1305,
+    1.0
+   ],
+   "saturation": 0.8993,
+   "t_peak": 0.4728,
+   "tau_linear": [
+    0.04364,
+    0.05655,
+    0.43343
+   ],
+   "scatter": 0.6247,
+   "srgb_hex": "#3b43b0"
+  },
+  {
+   "id": 155,
+   "semantic": "sky",
+   "chromaticity": [
+    0.245,
+    0.2363,
+    1.0
+   ],
+   "saturation": 0.7637,
+   "t_peak": 0.5426,
+   "tau_linear": [
+    0.12186,
+    0.11752,
+    0.49738
+   ],
+   "scatter": 0.5637,
+   "srgb_hex": "#6260bb"
+  },
+  {
+   "id": 156,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0334,
+    0.0253
+   ],
+   "saturation": 0.9747,
+   "t_peak": 0.4334,
+   "tau_linear": [
+    0.39726,
+    0.01329,
+    0.01007
+   ],
+   "scatter": 0.6586,
+   "srgb_hex": "#a91e1a"
+  },
+  {
+   "id": 157,
+   "semantic": "border",
+   "chromaticity": [
+    0.4129,
+    0.4127,
+    1.0
+   ],
+   "saturation": 0.5873,
+   "t_peak": 0.6306,
+   "tau_linear": [
+    0.23868,
+    0.23858,
+    0.57803
+   ],
+   "scatter": 0.4843,
+   "srgb_hex": "#8686c8"
+  },
+  {
+   "id": 158,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0369,
+    0.0379
+   ],
+   "saturation": 0.9631,
+   "t_peak": 0.4394,
+   "tau_linear": [
+    0.40282,
+    0.01485,
+    0.01529
+   ],
+   "scatter": 0.6534,
+   "srgb_hex": "#aa2121"
+  },
+  {
+   "id": 159,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4805,
+    0.3228,
+    1.0
+   ],
+   "saturation": 0.6772,
+   "t_peak": 0.5862,
+   "tau_linear": [
+    0.25817,
+    0.17348,
+    0.53734
+   ],
+   "scatter": 0.5247,
+   "srgb_hex": "#8b74c2"
+  },
+  {
+   "id": 160,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0256,
+    0.0247
+   ],
+   "saturation": 0.9753,
+   "t_peak": 0.4331,
+   "tau_linear": [
+    0.39697,
+    0.01018,
+    0.00982
+   ],
+   "scatter": 0.6589,
+   "srgb_hex": "#a91a19"
+  },
+  {
+   "id": 161,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4052,
+    0.2292,
+    1.0
+   ],
+   "saturation": 0.7708,
+   "t_peak": 0.539,
+   "tau_linear": [
+    0.20018,
+    0.11323,
+    0.49407
+   ],
+   "scatter": 0.5669,
+   "srgb_hex": "#7c5fbb"
+  },
+  {
+   "id": 162,
+   "semantic": "sky",
+   "chromaticity": [
+    0.8387,
+    0.8526,
+    1.0
+   ],
+   "saturation": 0.1613,
+   "t_peak": 0.8236,
+   "tau_linear": [
+    0.63317,
+    0.64362,
+    0.75493
+   ],
+   "scatter": 0.2926,
+   "srgb_hex": "#d0d2e1"
+  },
+  {
+   "id": 163,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4378,
+    0.251,
+    1.0
+   ],
+   "saturation": 0.749,
+   "t_peak": 0.5501,
+   "tau_linear": [
+    0.22072,
+    0.12654,
+    0.50421
+   ],
+   "scatter": 0.5571,
+   "srgb_hex": "#8164bc"
+  },
+  {
+   "id": 164,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.532,
+    0.0704
+   ],
+   "saturation": 0.9296,
+   "t_peak": 0.457,
+   "tau_linear": [
+    0.41895,
+    0.22286,
+    0.02949
+   ],
+   "scatter": 0.6383,
+   "srgb_hex": "#ad8230"
+  },
+  {
+   "id": 165,
+   "semantic": "sky",
+   "chromaticity": [
+    0.6458,
+    0.3777,
+    1.0
+   ],
+   "saturation": 0.6223,
+   "t_peak": 0.6134,
+   "tau_linear": [
+    0.3631,
+    0.21239,
+    0.56229
+   ],
+   "scatter": 0.5,
+   "srgb_hex": "#a27fc6"
+  },
+  {
+   "id": 166,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7179,
+    0.549,
+    1.0
+   ],
+   "saturation": 0.451,
+   "t_peak": 0.6959,
+   "tau_linear": [
+    0.45799,
+    0.35024,
+    0.63792
+   ],
+   "scatter": 0.4229,
+   "srgb_hex": "#b4a0d1"
+  },
+  {
+   "id": 167,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7085,
+    0.4733,
+    1.0
+   ],
+   "saturation": 0.5267,
+   "t_peak": 0.66,
+   "tau_linear": [
+    0.42863,
+    0.28635,
+    0.60495
+   ],
+   "scatter": 0.457,
+   "srgb_hex": "#af92cc"
+  },
+  {
+   "id": 168,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7359,
+    0.8147,
+    1.0
+   ],
+   "saturation": 0.2641,
+   "t_peak": 0.7805,
+   "tau_linear": [
+    0.52652,
+    0.5829,
+    0.71546
+   ],
+   "scatter": 0.3388,
+   "srgb_hex": "#c0c9dc"
+  },
+  {
+   "id": 169,
+   "semantic": "sky",
+   "chromaticity": [
+    0.9472,
+    0.5156,
+    1.0
+   ],
+   "saturation": 0.4844,
+   "t_peak": 0.6801,
+   "tau_linear": [
+    0.59051,
+    0.32145,
+    0.62344
+   ],
+   "scatter": 0.438,
+   "srgb_hex": "#ca9acf"
+  },
+  {
+   "id": 170,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2207,
+    0.4456,
+    1.0
+   ],
+   "saturation": 0.7793,
+   "t_peak": 0.5347,
+   "tau_linear": [
+    0.10817,
+    0.21841,
+    0.49012
+   ],
+   "scatter": 0.5707,
+   "srgb_hex": "#5c81ba"
+  },
+  {
+   "id": 171,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.3064,
+    0.3331
+   ],
+   "saturation": 0.6936,
+   "t_peak": 0.578,
+   "tau_linear": [
+    0.52983,
+    0.16236,
+    0.17646
+   ],
+   "scatter": 0.5321,
+   "srgb_hex": "#c07075"
+  },
+  {
+   "id": 172,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.7558,
+    0.8914
+   ],
+   "saturation": 0.2442,
+   "t_peak": 0.7891,
+   "tau_linear": [
+    0.72329,
+    0.54663,
+    0.64475
+   ],
+   "scatter": 0.3299,
+   "srgb_hex": "#ddc3d2"
+  },
+  {
+   "id": 173,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3394,
+    0.0272
+   ],
+   "saturation": 0.9728,
+   "t_peak": 0.4344,
+   "tau_linear": [
+    0.39817,
+    0.13514,
+    0.01084
+   ],
+   "scatter": 0.6578,
+   "srgb_hex": "#a9671b"
+  },
+  {
+   "id": 174,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0763,
+    0.0869
+   ],
+   "saturation": 0.9237,
+   "t_peak": 0.4601,
+   "tau_linear": [
+    0.42176,
+    0.03216,
+    0.03665
+   ],
+   "scatter": 0.6357,
+   "srgb_hex": "#ae3236"
+  },
+  {
+   "id": 175,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1352,
+    0.5126,
+    1.0
+   ],
+   "saturation": 0.8648,
+   "t_peak": 0.4908,
+   "tau_linear": [
+    0.06081,
+    0.23058,
+    0.44985
+   ],
+   "scatter": 0.6092,
+   "srgb_hex": "#4684b3"
+  },
+  {
+   "id": 176,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4089,
+    0.3403,
+    1.0
+   ],
+   "saturation": 0.6597,
+   "t_peak": 0.5949,
+   "tau_linear": [
+    0.22299,
+    0.18554,
+    0.54529
+   ],
+   "scatter": 0.5169,
+   "srgb_hex": "#8277c3"
+  },
+  {
+   "id": 177,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.2825,
+    0.5594
+   ],
+   "saturation": 0.7175,
+   "t_peak": 0.566,
+   "tau_linear": [
+    0.51881,
+    0.14656,
+    0.29024
+   ],
+   "scatter": 0.5429,
+   "srgb_hex": "#bf6b93"
+  },
+  {
+   "id": 178,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0915,
+    0.5528,
+    1.0
+   ],
+   "saturation": 0.9085,
+   "t_peak": 0.4681,
+   "tau_linear": [
+    0.03926,
+    0.23717,
+    0.42906
+   ],
+   "scatter": 0.6288,
+   "srgb_hex": "#3886af"
+  },
+  {
+   "id": 179,
+   "semantic": "sky",
+   "chromaticity": [
+    0.223,
+    0.4203,
+    1.0
+   ],
+   "saturation": 0.777,
+   "t_peak": 0.5359,
+   "tau_linear": [
+    0.10954,
+    0.20646,
+    0.4912
+   ],
+   "scatter": 0.5696,
+   "srgb_hex": "#5d7dba"
+  },
+  {
+   "id": 180,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0472,
+    1.0,
+    0.3828
+   ],
+   "saturation": 0.9528,
+   "t_peak": 0.4449,
+   "tau_linear": [
+    0.01925,
+    0.4078,
+    0.15612
+   ],
+   "scatter": 0.6488,
+   "srgb_hex": "#26ab6e"
+  },
+  {
+   "id": 181,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7027,
+    1.0,
+    0.7746
+   ],
+   "saturation": 0.2973,
+   "t_peak": 0.766,
+   "tau_linear": [
+    0.49336,
+    0.70213,
+    0.5439
+   ],
+   "scatter": 0.3538,
+   "srgb_hex": "#badac3"
+  },
+  {
+   "id": 182,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.936,
+    0.8234
+   ],
+   "saturation": 0.1766,
+   "t_peak": 0.8174,
+   "tau_linear": [
+    0.74924,
+    0.70131,
+    0.61691
+   ],
+   "scatter": 0.2995,
+   "srgb_hex": "#e1dace"
+  },
+  {
+   "id": 183,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.6409,
+    0.4593
+   ],
+   "saturation": 0.5407,
+   "t_peak": 0.6532,
+   "tau_linear": [
+    0.59876,
+    0.38373,
+    0.27501
+   ],
+   "scatter": 0.4633,
+   "srgb_hex": "#cba68f"
+  },
+  {
+   "id": 184,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4645,
+    0.2378
+   ],
+   "saturation": 0.7622,
+   "t_peak": 0.5434,
+   "tau_linear": [
+    0.49809,
+    0.23136,
+    0.11845
+   ],
+   "scatter": 0.563,
+   "srgb_hex": "#bb8461"
+  },
+  {
+   "id": 185,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.1207,
+    0.1373
+   ],
+   "saturation": 0.8793,
+   "t_peak": 0.4833,
+   "tau_linear": [
+    0.44298,
+    0.05347,
+    0.06081
+   ],
+   "scatter": 0.6157,
+   "srgb_hex": "#b24146"
+  },
+  {
+   "id": 186,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5925,
+    1.0,
+    0.8664
+   ],
+   "saturation": 0.4075,
+   "t_peak": 0.7162,
+   "tau_linear": [
+    0.38895,
+    0.65647,
+    0.56878
+   ],
+   "scatter": 0.4034,
+   "srgb_hex": "#a7d4c7"
+  },
+  {
+   "id": 187,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4754,
+    1.0,
+    0.8302
+   ],
+   "saturation": 0.5246,
+   "t_peak": 0.6609,
+   "tau_linear": [
+    0.288,
+    0.60584,
+    0.50299
+   ],
+   "scatter": 0.4561,
+   "srgb_hex": "#92ccbc"
+  },
+  {
+   "id": 188,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5631,
+    0.2749,
+    1.0
+   ],
+   "saturation": 0.7251,
+   "t_peak": 0.5621,
+   "tau_linear": [
+    0.29016,
+    0.14165,
+    0.51529
+   ],
+   "scatter": 0.5463,
+   "srgb_hex": "#9369be"
+  },
+  {
+   "id": 189,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3846,
+    0.6095,
+    1.0
+   ],
+   "saturation": 0.6154,
+   "t_peak": 0.6168,
+   "tau_linear": [
+    0.21748,
+    0.34464,
+    0.56541
+   ],
+   "scatter": 0.4969,
+   "srgb_hex": "#809fc6"
+  },
+  {
+   "id": 190,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0644,
+    0.0507
+   ],
+   "saturation": 0.9493,
+   "t_peak": 0.4467,
+   "tau_linear": [
+    0.40947,
+    0.02635,
+    0.02075
+   ],
+   "scatter": 0.6472,
+   "srgb_hex": "#ab2d27"
+  },
+  {
+   "id": 191,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4062,
+    0.0371
+   ],
+   "saturation": 0.9629,
+   "t_peak": 0.4396,
+   "tau_linear": [
+    0.40292,
+    0.16365,
+    0.01494
+   ],
+   "scatter": 0.6533,
+   "srgb_hex": "#aa7121"
+  },
+  {
+   "id": 192,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0374,
+    0.5184,
+    1.0
+   ],
+   "saturation": 0.9626,
+   "t_peak": 0.4397,
+   "tau_linear": [
+    0.01506,
+    0.20894,
+    0.40306
+   ],
+   "scatter": 0.6532,
+   "srgb_hex": "#217eaa"
+  },
+  {
+   "id": 193,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3273,
+    1.0,
+    0.9103
+   ],
+   "saturation": 0.6727,
+   "t_peak": 0.5884,
+   "tau_linear": [
+    0.17654,
+    0.53938,
+    0.49099
+   ],
+   "scatter": 0.5227,
+   "srgb_hex": "#75c2ba"
+  },
+  {
+   "id": 194,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0986,
+    1.0,
+    0.3133
+   ],
+   "saturation": 0.9014,
+   "t_peak": 0.4718,
+   "tau_linear": [
+    0.04265,
+    0.43246,
+    0.13549
+   ],
+   "scatter": 0.6256,
+   "srgb_hex": "#3ab067"
+  },
+  {
+   "id": 195,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4485,
+    1.0,
+    0.7561
+   ],
+   "saturation": 0.5515,
+   "t_peak": 0.648,
+   "tau_linear": [
+    0.2664,
+    0.59397,
+    0.4491
+   ],
+   "scatter": 0.4682,
+   "srgb_hex": "#8dcbb3"
+  },
+  {
+   "id": 196,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4963,
+    0.0472
+   ],
+   "saturation": 0.9528,
+   "t_peak": 0.4449,
+   "tau_linear": [
+    0.40782,
+    0.20241,
+    0.01926
+   ],
+   "scatter": 0.6487,
+   "srgb_hex": "#ab7c26"
+  },
+  {
+   "id": 197,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.201,
+    0.075
+   ],
+   "saturation": 0.925,
+   "t_peak": 0.4595,
+   "tau_linear": [
+    0.42117,
+    0.08465,
+    0.03161
+   ],
+   "scatter": 0.6362,
+   "srgb_hex": "#ae5232"
+  },
+  {
+   "id": 198,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.2514,
+    0.3905
+   ],
+   "saturation": 0.7486,
+   "t_peak": 0.5503,
+   "tau_linear": [
+    0.50442,
+    0.12681,
+    0.19695
+   ],
+   "scatter": 0.5569,
+   "srgb_hex": "#bc647b"
+  },
+  {
+   "id": 199,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.7262,
+    0.1442
+   ],
+   "saturation": 0.8558,
+   "t_peak": 0.4954,
+   "tau_linear": [
+    0.45412,
+    0.32979,
+    0.06548
+   ],
+   "scatter": 0.6051,
+   "srgb_hex": "#b49b48"
+  },
+  {
+   "id": 200,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5,
+    0.019
+   ],
+   "saturation": 0.981,
+   "t_peak": 0.43,
+   "tau_linear": [
+    0.39417,
+    0.1971,
+    0.00747
+   ],
+   "scatter": 0.6615,
+   "srgb_hex": "#a97b15"
+  },
+  {
+   "id": 201,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.2849,
+    0.0081
+   ],
+   "saturation": 0.9919,
+   "t_peak": 0.4243,
+   "tau_linear": [
+    0.38894,
+    0.1108,
+    0.00316
+   ],
+   "scatter": 0.6663,
+   "srgb_hex": "#a75e0a"
+  },
+  {
+   "id": 202,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.7044,
+    0.1059
+   ],
+   "saturation": 0.8941,
+   "t_peak": 0.4756,
+   "tau_linear": [
+    0.43595,
+    0.30707,
+    0.04619
+   ],
+   "scatter": 0.6223,
+   "srgb_hex": "#b0963d"
+  },
+  {
+   "id": 203,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.5585,
+    0.0287
+   ],
+   "saturation": 0.9713,
+   "t_peak": 0.4352,
+   "tau_linear": [
+    0.39889,
+    0.22278,
+    0.01146
+   ],
+   "scatter": 0.6571,
+   "srgb_hex": "#a9821c"
+  },
+  {
+   "id": 204,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1725,
+    0.6205,
+    1.0
+   ],
+   "saturation": 0.8275,
+   "t_peak": 0.51,
+   "tau_linear": [
+    0.08066,
+    0.29008,
+    0.46752
+   ],
+   "scatter": 0.5924,
+   "srgb_hex": "#5093b6"
+  },
+  {
+   "id": 205,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.2772,
+    0.1903
+   ],
+   "saturation": 0.8097,
+   "t_peak": 0.5192,
+   "tau_linear": [
+    0.47588,
+    0.13191,
+    0.09056
+   ],
+   "scatter": 0.5844,
+   "srgb_hex": "#b76655"
+  },
+  {
+   "id": 206,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.5229,
+    0.7534
+   ],
+   "saturation": 0.4771,
+   "t_peak": 0.6836,
+   "tau_linear": [
+    0.62662,
+    0.32766,
+    0.47207
+   ],
+   "scatter": 0.4347,
+   "srgb_hex": "#cf9bb7"
+  },
+  {
+   "id": 207,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3306,
+    0.4711,
+    1.0
+   ],
+   "saturation": 0.6694,
+   "t_peak": 0.5901,
+   "tau_linear": [
+    0.17884,
+    0.25482,
+    0.5409
+   ],
+   "scatter": 0.5212,
+   "srgb_hex": "#758ac2"
+  },
+  {
+   "id": 208,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.5078,
+    0.0088
+   ],
+   "saturation": 0.9912,
+   "t_peak": 0.4247,
+   "tau_linear": [
+    0.38928,
+    0.19767,
+    0.00344
+   ],
+   "scatter": 0.666,
+   "srgb_hex": "#a87b0b"
+  },
+  {
+   "id": 209,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.153,
+    0.0161
+   ],
+   "saturation": 0.9839,
+   "t_peak": 0.4285,
+   "tau_linear": [
+    0.39278,
+    0.06011,
+    0.00631
+   ],
+   "scatter": 0.6628,
+   "srgb_hex": "#a84513"
+  },
+  {
+   "id": 210,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.762,
+    0.0292
+   ],
+   "saturation": 0.9708,
+   "t_peak": 0.4354,
+   "tau_linear": [
+    0.39914,
+    0.30413,
+    0.01167
+   ],
+   "scatter": 0.6568,
+   "srgb_hex": "#a9961c"
+  },
+  {
+   "id": 211,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5352,
+    0.7268,
+    1.0
+   ],
+   "saturation": 0.4648,
+   "t_peak": 0.6894,
+   "tau_linear": [
+    0.33826,
+    0.45933,
+    0.63196
+   ],
+   "scatter": 0.4291,
+   "srgb_hex": "#9db5d0"
+  },
+  {
+   "id": 212,
+   "semantic": "sky",
+   "chromaticity": [
+    0.9429,
+    0.4806,
+    1.0
+   ],
+   "saturation": 0.5194,
+   "t_peak": 0.6635,
+   "tau_linear": [
+    0.57344,
+    0.29231,
+    0.60816
+   ],
+   "scatter": 0.4537,
+   "srgb_hex": "#c793cd"
+  },
+  {
+   "id": 213,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1789,
+    0.499,
+    1.0
+   ],
+   "saturation": 0.8211,
+   "t_peak": 0.5133,
+   "tau_linear": [
+    0.08416,
+    0.23479,
+    0.47051
+   ],
+   "scatter": 0.5895,
+   "srgb_hex": "#5285b6"
+  },
+  {
+   "id": 214,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0552,
+    0.5462,
+    1.0
+   ],
+   "saturation": 0.9448,
+   "t_peak": 0.4491,
+   "tau_linear": [
+    0.02273,
+    0.22486,
+    0.41166
+   ],
+   "scatter": 0.6452,
+   "srgb_hex": "#2a82ac"
+  },
+  {
+   "id": 215,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5286,
+    0.3349,
+    1.0
+   ],
+   "saturation": 0.6651,
+   "t_peak": 0.5922,
+   "tau_linear": [
+    0.28692,
+    0.18179,
+    0.54284
+   ],
+   "scatter": 0.5193,
+   "srgb_hex": "#9276c3"
+  },
+  {
+   "id": 216,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4474,
+    0.0917
+   ],
+   "saturation": 0.9083,
+   "t_peak": 0.4682,
+   "tau_linear": [
+    0.42913,
+    0.19201,
+    0.03934
+   ],
+   "scatter": 0.6287,
+   "srgb_hex": "#af7938"
+  },
+  {
+   "id": 217,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0919,
+    0.0626
+   ],
+   "saturation": 0.9374,
+   "t_peak": 0.453,
+   "tau_linear": [
+    0.41521,
+    0.03817,
+    0.026
+   ],
+   "scatter": 0.6418,
+   "srgb_hex": "#ac372d"
+  },
+  {
+   "id": 218,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0482,
+    0.0308
+   ],
+   "saturation": 0.9692,
+   "t_peak": 0.4363,
+   "tau_linear": [
+    0.39991,
+    0.01927,
+    0.01233
+   ],
+   "scatter": 0.6561,
+   "srgb_hex": "#aa261d"
+  },
+  {
+   "id": 219,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0586,
+    0.0489
+   ],
+   "saturation": 0.9511,
+   "t_peak": 0.4458,
+   "tau_linear": [
+    0.4086,
+    0.02395,
+    0.01997
+   ],
+   "scatter": 0.648,
+   "srgb_hex": "#ab2b27"
+  },
+  {
+   "id": 220,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4944,
+    0.0187
+   ],
+   "saturation": 0.9813,
+   "t_peak": 0.4299,
+   "tau_linear": [
+    0.39404,
+    0.19481,
+    0.00736
+   ],
+   "scatter": 0.6616,
+   "srgb_hex": "#a87a15"
+  },
+  {
+   "id": 221,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3008,
+    0.3431,
+    1.0
+   ],
+   "saturation": 0.6992,
+   "t_peak": 0.5752,
+   "tau_linear": [
+    0.1586,
+    0.1809,
+    0.52724
+   ],
+   "scatter": 0.5346,
+   "srgb_hex": "#6f76c0"
+  },
+  {
+   "id": 222,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.3069,
+    0.0185
+   ],
+   "saturation": 0.9815,
+   "t_peak": 0.4298,
+   "tau_linear": [
+    0.39395,
+    0.1209,
+    0.00729
+   ],
+   "scatter": 0.6617,
+   "srgb_hex": "#a86215"
+  },
+  {
+   "id": 223,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.2499,
+    0.0084
+   ],
+   "saturation": 0.9916,
+   "t_peak": 0.4244,
+   "tau_linear": [
+    0.38907,
+    0.09725,
+    0.00327
+   ],
+   "scatter": 0.6662,
+   "srgb_hex": "#a8580b"
+  },
+  {
+   "id": 224,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.583,
+    0.0131
+   ],
+   "saturation": 0.9869,
+   "t_peak": 0.4269,
+   "tau_linear": [
+    0.39133,
+    0.22817,
+    0.00512
+   ],
+   "scatter": 0.6641,
+   "srgb_hex": "#a88310"
+  },
+  {
+   "id": 225,
+   "semantic": "sky",
+   "chromaticity": [
+    0.249,
+    0.8232,
+    1.0
+   ],
+   "saturation": 0.751,
+   "t_peak": 0.5491,
+   "tau_linear": [
+    0.12531,
+    0.4143,
+    0.50329
+   ],
+   "scatter": 0.558,
+   "srgb_hex": "#63acbc"
+  },
+  {
+   "id": 226,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.5034,
+    0.0064
+   ],
+   "saturation": 0.9936,
+   "t_peak": 0.4234,
+   "tau_linear": [
+    0.38808,
+    0.19538,
+    0.00247
+   ],
+   "scatter": 0.6671,
+   "srgb_hex": "#a77a08"
+  },
+  {
+   "id": 227,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.3398,
+    0.0068
+   ],
+   "saturation": 0.9932,
+   "t_peak": 0.4236,
+   "tau_linear": [
+    0.38831,
+    0.13196,
+    0.00266
+   ],
+   "scatter": 0.6669,
+   "srgb_hex": "#a76609"
+  },
+  {
+   "id": 228,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5923,
+    0.954,
+    1.0
+   ],
+   "saturation": 0.4077,
+   "t_peak": 0.7161,
+   "tau_linear": [
+    0.38875,
+    0.62621,
+    0.65637
+   ],
+   "scatter": 0.4035,
+   "srgb_hex": "#a7cfd4"
+  },
+  {
+   "id": 229,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.2012,
+    0.0257
+   ],
+   "saturation": 0.9743,
+   "t_peak": 0.4335,
+   "tau_linear": [
+    0.39741,
+    0.07997,
+    0.0102
+   ],
+   "scatter": 0.6585,
+   "srgb_hex": "#a9501a"
+  },
+  {
+   "id": 230,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.8192,
+    0.2703
+   ],
+   "saturation": 0.7297,
+   "t_peak": 0.5598,
+   "tau_linear": [
+    0.51316,
+    0.42038,
+    0.13869
+   ],
+   "scatter": 0.5484,
+   "srgb_hex": "#bead68"
+  },
+  {
+   "id": 231,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.0653,
+    0.0507
+   ],
+   "saturation": 0.9493,
+   "t_peak": 0.4467,
+   "tau_linear": [
+    0.40951,
+    0.02675,
+    0.02078
+   ],
+   "scatter": 0.6472,
+   "srgb_hex": "#ab2d28"
+  },
+  {
+   "id": 232,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3784,
+    0.1015
+   ],
+   "saturation": 0.8985,
+   "t_peak": 0.4733,
+   "tau_linear": [
+    0.43384,
+    0.16417,
+    0.04405
+   ],
+   "scatter": 0.6243,
+   "srgb_hex": "#b0713b"
+  },
+  {
+   "id": 233,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1317,
+    0.1596
+   ],
+   "saturation": 0.8683,
+   "t_peak": 0.489,
+   "tau_linear": [
+    0.44821,
+    0.05904,
+    0.07155
+   ],
+   "scatter": 0.6107,
+   "srgb_hex": "#b3454c"
+  },
+  {
+   "id": 234,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5323,
+    0.0814
+   ],
+   "saturation": 0.9186,
+   "t_peak": 0.4628,
+   "tau_linear": [
+    0.42422,
+    0.22582,
+    0.03453
+   ],
+   "scatter": 0.6334,
+   "srgb_hex": "#ae8334"
+  },
+  {
+   "id": 235,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2456,
+    0.2025
+   ],
+   "saturation": 0.7975,
+   "t_peak": 0.5254,
+   "tau_linear": [
+    0.48159,
+    0.11829,
+    0.09751
+   ],
+   "scatter": 0.5789,
+   "srgb_hex": "#b86158"
+  },
+  {
+   "id": 236,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.8484,
+    0.027
+   ],
+   "saturation": 0.973,
+   "t_peak": 0.4342,
+   "tau_linear": [
+    0.39804,
+    0.33771,
+    0.01073
+   ],
+   "scatter": 0.6579,
+   "srgb_hex": "#a99d1b"
+  },
+  {
+   "id": 237,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.5402,
+    0.3769
+   ],
+   "saturation": 0.6231,
+   "t_peak": 0.613,
+   "tau_linear": [
+    0.56193,
+    0.30355,
+    0.21181
+   ],
+   "scatter": 0.5004,
+   "srgb_hex": "#c6967f"
+  },
+  {
+   "id": 238,
+   "semantic": "sky",
+   "chromaticity": [
+    0.8823,
+    0.7991,
+    1.0
+   ],
+   "saturation": 0.2009,
+   "t_peak": 0.8074,
+   "tau_linear": [
+    0.65295,
+    0.59144,
+    0.74008
+   ],
+   "scatter": 0.3104,
+   "srgb_hex": "#d3cadf"
+  },
+  {
+   "id": 239,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2294,
+    1.0,
+    0.407
+   ],
+   "saturation": 0.7706,
+   "t_peak": 0.5391,
+   "tau_linear": [
+    0.11337,
+    0.49418,
+    0.20114
+   ],
+   "scatter": 0.5668,
+   "srgb_hex": "#5fbb7c"
+  },
+  {
+   "id": 240,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0407,
+    0.2219,
+    1.0
+   ],
+   "saturation": 0.9593,
+   "t_peak": 0.4415,
+   "tau_linear": [
+    0.01647,
+    0.08979,
+    0.40466
+   ],
+   "scatter": 0.6517,
+   "srgb_hex": "#2355ab"
+  },
+  {
+   "id": 241,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0547,
+    0.2905,
+    1.0
+   ],
+   "saturation": 0.9453,
+   "t_peak": 0.4488,
+   "tau_linear": [
+    0.02251,
+    0.11953,
+    0.41142
+   ],
+   "scatter": 0.6454,
+   "srgb_hex": "#2961ac"
+  },
+  {
+   "id": 242,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2778,
+    0.8154
+   ],
+   "saturation": 0.7222,
+   "t_peak": 0.5636,
+   "tau_linear": [
+    0.51663,
+    0.14351,
+    0.42123
+   ],
+   "scatter": 0.545,
+   "srgb_hex": "#be6aae"
+  },
+  {
+   "id": 243,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1113,
+    0.019
+   ],
+   "saturation": 0.981,
+   "t_peak": 0.43,
+   "tau_linear": [
+    0.39419,
+    0.04385,
+    0.00748
+   ],
+   "scatter": 0.6615,
+   "srgb_hex": "#a93b15"
+  },
+  {
+   "id": 244,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0668,
+    0.035
+   ],
+   "saturation": 0.965,
+   "t_peak": 0.4385,
+   "tau_linear": [
+    0.40193,
+    0.02683,
+    0.01408
+   ],
+   "scatter": 0.6542,
+   "srgb_hex": "#aa2e20"
+  },
+  {
+   "id": 245,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2262,
+    0.0278
+   ],
+   "saturation": 0.9722,
+   "t_peak": 0.4347,
+   "tau_linear": [
+    0.39846,
+    0.09015,
+    0.01109
+   ],
+   "scatter": 0.6575,
+   "srgb_hex": "#a9551b"
+  },
+  {
+   "id": 246,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4976,
+    0.012
+   ],
+   "saturation": 0.988,
+   "t_peak": 0.4263,
+   "tau_linear": [
+    0.3908,
+    0.19448,
+    0.00468
+   ],
+   "scatter": 0.6646,
+   "srgb_hex": "#a87a0f"
+  },
+  {
+   "id": 247,
+   "semantic": "sky",
+   "chromaticity": [
+    0.0722,
+    0.0455,
+    1.0
+   ],
+   "saturation": 0.9545,
+   "t_peak": 0.444,
+   "tau_linear": [
+    0.02938,
+    0.01852,
+    0.40698
+   ],
+   "scatter": 0.6495,
+   "srgb_hex": "#3025ab"
+  },
+  {
+   "id": 248,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.9194,
+    0.0298
+   ],
+   "saturation": 0.9702,
+   "t_peak": 0.4357,
+   "tau_linear": [
+    0.39942,
+    0.36721,
+    0.01191
+   ],
+   "scatter": 0.6566,
+   "srgb_hex": "#aaa31c"
+  },
+  {
+   "id": 249,
+   "semantic": "sky",
+   "chromaticity": [
+    0.6449,
+    0.1975,
+    1.0
+   ],
+   "saturation": 0.8025,
+   "t_peak": 0.5228,
+   "tau_linear": [
+    0.30905,
+    0.09463,
+    0.47924
+   ],
+   "scatter": 0.5811,
+   "srgb_hex": "#9757b8"
+  },
+  {
+   "id": 250,
+   "semantic": "sky",
+   "chromaticity": [
+    0.9241,
+    0.4236,
+    1.0
+   ],
+   "saturation": 0.5764,
+   "t_peak": 0.6359,
+   "tau_linear": [
+    0.53866,
+    0.24688,
+    0.58287
+   ],
+   "scatter": 0.4794,
+   "srgb_hex": "#c288c9"
+  },
+  {
+   "id": 251,
+   "semantic": "sky",
+   "chromaticity": [
+    0.6839,
+    1.0,
+    0.6605
+   ],
+   "saturation": 0.3395,
+   "t_peak": 0.7472,
+   "tau_linear": [
+    0.4684,
+    0.6849,
+    0.45235
+   ],
+   "scatter": 0.3728,
+   "srgb_hex": "#b6d8b3"
+  },
+  {
+   "id": 252,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.2997,
+    0.122
+   ],
+   "saturation": 0.878,
+   "t_peak": 0.4839,
+   "tau_linear": [
+    0.4436,
+    0.13294,
+    0.05412
+   ],
+   "scatter": 0.6151,
+   "srgb_hex": "#b26642"
+  },
+  {
+   "id": 253,
+   "semantic": "sky",
+   "chromaticity": [
+    0.7133,
+    0.3434,
+    1.0
+   ],
+   "saturation": 0.6566,
+   "t_peak": 0.5964,
+   "tau_linear": [
+    0.38998,
+    0.18772,
+    0.5467
+   ],
+   "scatter": 0.5155,
+   "srgb_hex": "#a878c3"
+  },
+  {
+   "id": 254,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.0971,
+    0.0091
+   ],
+   "saturation": 0.9909,
+   "t_peak": 0.4248,
+   "tau_linear": [
+    0.38942,
+    0.03781,
+    0.00356
+   ],
+   "scatter": 0.6659,
+   "srgb_hex": "#a8370c"
+  },
+  {
+   "id": 255,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.5333,
+    0.0075
+   ],
+   "saturation": 0.9925,
+   "t_peak": 0.424,
+   "tau_linear": [
+    0.38862,
+    0.20725,
+    0.00291
+   ],
+   "scatter": 0.6666,
+   "srgb_hex": "#a77e0a"
+  },
+  {
+   "id": 256,
+   "semantic": "rose_center",
+   "chromaticity": [
+    1.0,
+    0.7438,
+    0.1124
+   ],
+   "saturation": 0.8876,
+   "t_peak": 0.4789,
+   "tau_linear": [
+    0.43901,
+    0.32652,
+    0.04933
+   ],
+   "scatter": 0.6194,
+   "srgb_hex": "#b19b3f"
+  },
+  {
+   "id": 257,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.6905,
+    0.0137
+   ],
+   "saturation": 0.9863,
+   "t_peak": 0.4273,
+   "tau_linear": [
+    0.39165,
+    0.27043,
+    0.00538
+   ],
+   "scatter": 0.6638,
+   "srgb_hex": "#a88e10"
+  },
+  {
+   "id": 258,
+   "semantic": "sky",
+   "chromaticity": [
+    0.6357,
+    0.3278,
+    1.0
+   ],
+   "saturation": 0.6722,
+   "t_peak": 0.5887,
+   "tau_linear": [
+    0.343,
+    0.17688,
+    0.53961
+   ],
+   "scatter": 0.5225,
+   "srgb_hex": "#9e75c2"
+  },
+  {
+   "id": 259,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.7057,
+    0.6514
+   ],
+   "saturation": 0.3486,
+   "t_peak": 0.7431,
+   "tau_linear": [
+    0.68115,
+    0.48066,
+    0.44369
+   ],
+   "scatter": 0.3769,
+   "srgb_hex": "#d7b8b2"
+  },
+  {
+   "id": 260,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3505,
+    0.7345
+   ],
+   "saturation": 0.6495,
+   "t_peak": 0.6,
+   "tau_linear": [
+    0.54995,
+    0.19276,
+    0.40392
+   ],
+   "scatter": 0.5123,
+   "srgb_hex": "#c479aa"
+  },
+  {
+   "id": 261,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2643,
+    0.0306
+   ],
+   "saturation": 0.9694,
+   "t_peak": 0.4361,
+   "tau_linear": [
+    0.39978,
+    0.10565,
+    0.01222
+   ],
+   "scatter": 0.6562,
+   "srgb_hex": "#aa5b1d"
+  },
+  {
+   "id": 262,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0757,
+    0.023
+   ],
+   "saturation": 0.977,
+   "t_peak": 0.4321,
+   "tau_linear": [
+    0.39612,
+    0.02998,
+    0.0091
+   ],
+   "scatter": 0.6597,
+   "srgb_hex": "#a93018"
+  },
+  {
+   "id": 263,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3825,
+    0.0233
+   ],
+   "saturation": 0.9767,
+   "t_peak": 0.4323,
+   "tau_linear": [
+    0.39626,
+    0.15157,
+    0.00922
+   ],
+   "scatter": 0.6595,
+   "srgb_hex": "#a96d18"
+  },
+  {
+   "id": 264,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.3924,
+    0.3803
+   ],
+   "saturation": 0.6197,
+   "t_peak": 0.6147,
+   "tau_linear": [
+    0.56345,
+    0.22107,
+    0.21429
+   ],
+   "scatter": 0.4989,
+   "srgb_hex": "#c68180"
+  },
+  {
+   "id": 265,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4367,
+    0.3325,
+    1.0
+   ],
+   "saturation": 0.6675,
+   "t_peak": 0.591,
+   "tau_linear": [
+    0.23662,
+    0.18016,
+    0.54178
+   ],
+   "scatter": 0.5204,
+   "srgb_hex": "#8676c2"
+  },
+  {
+   "id": 266,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4129,
+    0.7905
+   ],
+   "saturation": 0.5871,
+   "t_peak": 0.6307,
+   "tau_linear": [
+    0.57811,
+    0.23871,
+    0.45702
+   ],
+   "scatter": 0.4842,
+   "srgb_hex": "#c886b4"
+  },
+  {
+   "id": 267,
+   "semantic": "sky",
+   "chromaticity": [
+    0.6159,
+    1.0,
+    0.3754
+   ],
+   "saturation": 0.6246,
+   "t_peak": 0.6123,
+   "tau_linear": [
+    0.34566,
+    0.56126,
+    0.21072
+   ],
+   "scatter": 0.5011,
+   "srgb_hex": "#9fc57f"
+  },
+  {
+   "id": 268,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4974,
+    0.8793
+   ],
+   "saturation": 0.5026,
+   "t_peak": 0.6715,
+   "tau_linear": [
+    0.6155,
+    0.30615,
+    0.54124
+   ],
+   "scatter": 0.4462,
+   "srgb_hex": "#ce96c2"
+  },
+  {
+   "id": 269,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.3357,
+    0.0082
+   ],
+   "saturation": 0.9918,
+   "t_peak": 0.4244,
+   "tau_linear": [
+    0.38899,
+    0.13057,
+    0.00321
+   ],
+   "scatter": 0.6663,
+   "srgb_hex": "#a7650b"
+  },
+  {
+   "id": 270,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.2856,
+    0.4793
+   ],
+   "saturation": 0.7144,
+   "t_peak": 0.5675,
+   "tau_linear": [
+    0.52022,
+    0.14855,
+    0.24933
+   ],
+   "scatter": 0.5415,
+   "srgb_hex": "#bf6c89"
+  },
+  {
+   "id": 271,
+   "semantic": "border",
+   "chromaticity": [
+    0.969,
+    0.5136,
+    1.0
+   ],
+   "saturation": 0.4864,
+   "t_peak": 0.6792,
+   "tau_linear": [
+    0.60326,
+    0.31977,
+    0.62258
+   ],
+   "scatter": 0.4389,
+   "srgb_hex": "#cc99cf"
+  },
+  {
+   "id": 272,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2541,
+    0.0663
+   ],
+   "saturation": 0.9337,
+   "t_peak": 0.4549,
+   "tau_linear": [
+    0.41698,
+    0.10597,
+    0.02764
+   ],
+   "scatter": 0.6402,
+   "srgb_hex": "#ad5c2e"
+  },
+  {
+   "id": 273,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0742,
+    0.0355
+   ],
+   "saturation": 0.9645,
+   "t_peak": 0.4387,
+   "tau_linear": [
+    0.40218,
+    0.02983,
+    0.01429
+   ],
+   "scatter": 0.654,
+   "srgb_hex": "#aa3020"
+  },
+  {
+   "id": 274,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5293,
+    0.0361
+   ],
+   "saturation": 0.9639,
+   "t_peak": 0.439,
+   "tau_linear": [
+    0.40243,
+    0.21301,
+    0.01451
+   ],
+   "scatter": 0.6538,
+   "srgb_hex": "#aa7f20"
+  },
+  {
+   "id": 275,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.4508,
+    0.0123
+   ],
+   "saturation": 0.9877,
+   "t_peak": 0.4265,
+   "tau_linear": [
+    0.39095,
+    0.17625,
+    0.00481
+   ],
+   "scatter": 0.6645,
+   "srgb_hex": "#a8740f"
+  },
+  {
+   "id": 276,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.405,
+    0.4406
+   ],
+   "saturation": 0.595,
+   "t_peak": 0.6268,
+   "tau_linear": [
+    0.57455,
+    0.23268,
+    0.25317
+   ],
+   "scatter": 0.4878,
+   "srgb_hex": "#c8858a"
+  },
+  {
+   "id": 277,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.9971,
+    0.6543
+   ],
+   "saturation": 0.3457,
+   "t_peak": 0.7444,
+   "tau_linear": [
+    0.68237,
+    0.68041,
+    0.4465
+   ],
+   "scatter": 0.3755,
+   "srgb_hex": "#d7d7b2"
+  },
+  {
+   "id": 278,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.7209,
+    0.357
+   ],
+   "saturation": 0.643,
+   "t_peak": 0.6032,
+   "tau_linear": [
+    0.5529,
+    0.39856,
+    0.19739
+   ],
+   "scatter": 0.5094,
+   "srgb_hex": "#c4a97b"
+  },
+  {
+   "id": 279,
+   "semantic": "border",
+   "chromaticity": [
+    0.8326,
+    0.4016,
+    1.0
+   ],
+   "saturation": 0.5984,
+   "t_peak": 0.6251,
+   "tau_linear": [
+    0.47711,
+    0.23011,
+    0.57303
+   ],
+   "scatter": 0.4893,
+   "srgb_hex": "#b884c7"
+  },
+  {
+   "id": 280,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0557,
+    0.0538
+   ],
+   "saturation": 0.9462,
+   "t_peak": 0.4483,
+   "tau_linear": [
+    0.41096,
+    0.0229,
+    0.02209
+   ],
+   "scatter": 0.6458,
+   "srgb_hex": "#ac2a29"
+  },
+  {
+   "id": 281,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1042,
+    0.0644
+   ],
+   "saturation": 0.9356,
+   "t_peak": 0.4539,
+   "tau_linear": [
+    0.41605,
+    0.04333,
+    0.02677
+   ],
+   "scatter": 0.641,
+   "srgb_hex": "#ad3b2d"
+  },
+  {
+   "id": 282,
+   "semantic": "border",
+   "chromaticity": [
+    0.9855,
+    0.3527,
+    1.0
+   ],
+   "saturation": 0.6473,
+   "t_peak": 0.601,
+   "tau_linear": [
+    0.54293,
+    0.1943,
+    0.55094
+   ],
+   "scatter": 0.5113,
+   "srgb_hex": "#c37ac4"
+  },
+  {
+   "id": 283,
+   "semantic": "sky",
+   "chromaticity": [
+    0.2186,
+    1.0,
+    0.707
+   ],
+   "saturation": 0.7814,
+   "t_peak": 0.5336,
+   "tau_linear": [
+    0.10694,
+    0.48915,
+    0.34584
+   ],
+   "scatter": 0.5716,
+   "srgb_hex": "#5cba9f"
+  },
+  {
+   "id": 284,
+   "semantic": "sky",
+   "chromaticity": [
+    0.1774,
+    1.0,
+    0.4242
+   ],
+   "saturation": 0.8226,
+   "t_peak": 0.5125,
+   "tau_linear": [
+    0.08336,
+    0.46982,
+    0.1993
+   ],
+   "scatter": 0.5902,
+   "srgb_hex": "#52b67b"
+  },
+  {
+   "id": 285,
+   "semantic": "sky",
+   "chromaticity": [
+    0.5116,
+    1.0,
+    0.5712
+   ],
+   "saturation": 0.4884,
+   "t_peak": 0.6782,
+   "tau_linear": [
+    0.31805,
+    0.6217,
+    0.35514
+   ],
+   "scatter": 0.4398,
+   "srgb_hex": "#99cfa1"
+  },
+  {
+   "id": 286,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3572,
+    0.2196,
+    1.0
+   ],
+   "saturation": 0.7804,
+   "t_peak": 0.5341,
+   "tau_linear": [
+    0.17487,
+    0.10753,
+    0.48962
+   ],
+   "scatter": 0.5712,
+   "srgb_hex": "#745cba"
+  },
+  {
+   "id": 287,
+   "semantic": "sky",
+   "chromaticity": [
+    0.3603,
+    0.3273,
+    1.0
+   ],
+   "saturation": 0.6727,
+   "t_peak": 0.5884,
+   "tau_linear": [
+    0.19437,
+    0.17656,
+    0.5394
+   ],
+   "scatter": 0.5227,
+   "srgb_hex": "#7a75c2"
+  },
+  {
+   "id": 288,
+   "semantic": "sky",
+   "chromaticity": [
+    0.4589,
+    1.0,
+    0.6013
+   ],
+   "saturation": 0.5411,
+   "t_peak": 0.653,
+   "tau_linear": [
+    0.27468,
+    0.59857,
+    0.35992
+   ],
+   "scatter": 0.4635,
+   "srgb_hex": "#8fcba2"
+  },
+  {
+   "id": 289,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.6205,
+    0.7012
+   ],
+   "saturation": 0.3795,
+   "t_peak": 0.729,
+   "tau_linear": [
+    0.66826,
+    0.41462,
+    0.46861
+   ],
+   "scatter": 0.3908,
+   "srgb_hex": "#d5acb6"
+  },
+  {
+   "id": 290,
+   "semantic": "sky",
+   "chromaticity": [
+    1.0,
+    0.9241,
+    0.5156
+   ],
+   "saturation": 0.4844,
+   "t_peak": 0.6801,
+   "tau_linear": [
+    0.62342,
+    0.5761,
+    0.32141
+   ],
+   "scatter": 0.438,
+   "srgb_hex": "#cfc89a"
+  },
+  {
+   "id": 291,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0604,
+    0.0641
+   ],
+   "saturation": 0.9396,
+   "t_peak": 0.4518,
+   "tau_linear": [
+    0.41417,
+    0.02504,
+    0.02654
+   ],
+   "scatter": 0.6428,
+   "srgb_hex": "#ac2c2d"
+  },
+  {
+   "id": 292,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0708,
+    0.1013
+   ],
+   "saturation": 0.9292,
+   "t_peak": 0.4572,
+   "tau_linear": [
+    0.41912,
+    0.02965,
+    0.04247
+   ],
+   "scatter": 0.6382,
+   "srgb_hex": "#ad303a"
+  },
+  {
+   "id": 293,
+   "semantic": "flower",
+   "chromaticity": [
+    0.4338,
+    0.3866,
+    1.0
+   ],
+   "saturation": 0.6134,
+   "t_peak": 0.6178,
+   "tau_linear": [
+    0.24568,
+    0.21896,
+    0.56631
+   ],
+   "scatter": 0.496,
+   "srgb_hex": "#8881c6"
+  },
+  {
+   "id": 294,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.2714,
+    0.0515
+   ],
+   "saturation": 0.9485,
+   "t_peak": 0.4472,
+   "tau_linear": [
+    0.40989,
+    0.11123,
+    0.02113
+   ],
+   "scatter": 0.6468,
+   "srgb_hex": "#ac5e28"
+  },
+  {
+   "id": 295,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1086,
+    0.0595
+   ],
+   "saturation": 0.9405,
+   "t_peak": 0.4513,
+   "tau_linear": [
+    0.41372,
+    0.04491,
+    0.02462
+   ],
+   "scatter": 0.6432,
+   "srgb_hex": "#ac3c2b"
+  },
+  {
+   "id": 296,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1217,
+    0.0361
+   ],
+   "saturation": 0.9639,
+   "t_peak": 0.4391,
+   "tau_linear": [
+    0.40247,
+    0.04897,
+    0.01454
+   ],
+   "scatter": 0.6537,
+   "srgb_hex": "#aa3f20"
+  },
+  {
+   "id": 297,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.2379,
+    0.0308
+   ],
+   "saturation": 0.9692,
+   "t_peak": 0.4363,
+   "tau_linear": [
+    0.3999,
+    0.09514,
+    0.01232
+   ],
+   "scatter": 0.6561,
+   "srgb_hex": "#aa571d"
+  },
+  {
+   "id": 298,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4071,
+    0.067
+   ],
+   "saturation": 0.933,
+   "t_peak": 0.4552,
+   "tau_linear": [
+    0.4173,
+    0.16988,
+    0.02795
+   ],
+   "scatter": 0.6399,
+   "srgb_hex": "#ad732f"
+  },
+  {
+   "id": 299,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0949,
+    0.0664
+   ],
+   "saturation": 0.9336,
+   "t_peak": 0.455,
+   "tau_linear": [
+    0.41704,
+    0.03956,
+    0.0277
+   ],
+   "scatter": 0.6401,
+   "srgb_hex": "#ad382e"
+  },
+  {
+   "id": 300,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.475,
+    0.1305
+   ],
+   "saturation": 0.8695,
+   "t_peak": 0.4883,
+   "tau_linear": [
+    0.44762,
+    0.21261,
+    0.05841
+   ],
+   "scatter": 0.6113,
+   "srgb_hex": "#b27f44"
+  },
+  {
+   "id": 301,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.2925,
+    0.2538
+   ],
+   "saturation": 0.7462,
+   "t_peak": 0.5515,
+   "tau_linear": [
+    0.50551,
+    0.14784,
+    0.12828
+   ],
+   "scatter": 0.5558,
+   "srgb_hex": "#bc6b64"
+  },
+  {
+   "id": 302,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5802,
+    0.3621
+   ],
+   "saturation": 0.6379,
+   "t_peak": 0.6057,
+   "tau_linear": [
+    0.5552,
+    0.32214,
+    0.20102
+   ],
+   "scatter": 0.5071,
+   "srgb_hex": "#c59a7c"
+  },
+  {
+   "id": 303,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.0672,
+    0.0133
+   ],
+   "saturation": 0.9867,
+   "t_peak": 0.427,
+   "tau_linear": [
+    0.39144,
+    0.02629,
+    0.00521
+   ],
+   "scatter": 0.664,
+   "srgb_hex": "#a82d10"
+  },
+  {
+   "id": 304,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4582,
+    0.4429
+   ],
+   "saturation": 0.5571,
+   "t_peak": 0.6452,
+   "tau_linear": [
+    0.59147,
+    0.27098,
+    0.26194
+   ],
+   "scatter": 0.4707,
+   "srgb_hex": "#ca8e8c"
+  },
+  {
+   "id": 305,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3731,
+    0.4667
+   ],
+   "saturation": 0.6269,
+   "t_peak": 0.6111,
+   "tau_linear": [
+    0.56019,
+    0.20899,
+    0.26146
+   ],
+   "scatter": 0.5021,
+   "srgb_hex": "#c57e8c"
+  },
+  {
+   "id": 306,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.1403,
+    0.1113
+   ],
+   "saturation": 0.8887,
+   "t_peak": 0.4784,
+   "tau_linear": [
+    0.43852,
+    0.06151,
+    0.04883
+   ],
+   "scatter": 0.6199,
+   "srgb_hex": "#b1463e"
+  },
+  {
+   "id": 307,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.479,
+    0.3086
+   ],
+   "saturation": 0.6914,
+   "t_peak": 0.5791,
+   "tau_linear": [
+    0.5308,
+    0.25423,
+    0.16379
+   ],
+   "scatter": 0.5311,
+   "srgb_hex": "#c18a71"
+  },
+  {
+   "id": 308,
+   "semantic": "border",
+   "chromaticity": [
+    0.9443,
+    0.4488,
+    1.0
+   ],
+   "saturation": 0.5512,
+   "t_peak": 0.6481,
+   "tau_linear": [
+    0.56101,
+    0.26664,
+    0.59411
+   ],
+   "scatter": 0.468,
+   "srgb_hex": "#c58dcb"
+  },
+  {
+   "id": 309,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.4971,
+    0.764
+   ],
+   "saturation": 0.5029,
+   "t_peak": 0.6713,
+   "tau_linear": [
+    0.61536,
+    0.30588,
+    0.47017
+   ],
+   "scatter": 0.4463,
+   "srgb_hex": "#ce96b6"
+  },
+  {
+   "id": 310,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3048,
+    0.6088
+   ],
+   "saturation": 0.6952,
+   "t_peak": 0.5772,
+   "tau_linear": [
+    0.52908,
+    0.16127,
+    0.32208
+   ],
+   "scatter": 0.5328,
+   "srgb_hex": "#c0709a"
+  },
+  {
+   "id": 311,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.3938,
+    0.4773
+   ],
+   "saturation": 0.6062,
+   "t_peak": 0.6213,
+   "tau_linear": [
+    0.56953,
+    0.22428,
+    0.27183
+   ],
+   "scatter": 0.4928,
+   "srgb_hex": "#c7828e"
+  },
+  {
+   "id": 312,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.778,
+    0.4282
+   ],
+   "saturation": 0.5718,
+   "t_peak": 0.6381,
+   "tau_linear": [
+    0.58493,
+    0.4551,
+    0.25045
+   ],
+   "scatter": 0.4773,
+   "srgb_hex": "#c9b489"
+  },
+  {
+   "id": 313,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.9083,
+    0.5038
+   ],
+   "saturation": 0.4962,
+   "t_peak": 0.6745,
+   "tau_linear": [
+    0.6183,
+    0.5616,
+    0.31149
+   ],
+   "scatter": 0.4433,
+   "srgb_hex": "#cec697"
+  },
+  {
+   "id": 314,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.8213,
+    0.4183
+   ],
+   "saturation": 0.5817,
+   "t_peak": 0.6333,
+   "tau_linear": [
+    0.58051,
+    0.47676,
+    0.24282
+   ],
+   "scatter": 0.4818,
+   "srgb_hex": "#c8b887"
+  },
+  {
+   "id": 315,
+   "semantic": "border",
+   "chromaticity": [
+    0.9919,
+    1.0,
+    0.8733
+   ],
+   "saturation": 0.1267,
+   "t_peak": 0.8373,
+   "tau_linear": [
+    0.76125,
+    0.76748,
+    0.67028
+   ],
+   "scatter": 0.277,
+   "srgb_hex": "#e2e3d6"
+  },
+  {
+   "id": 316,
+   "semantic": "border",
+   "chromaticity": [
+    0.994,
+    1.0,
+    0.9909
+   ],
+   "saturation": 0.0091,
+   "t_peak": 0.8779,
+   "tau_linear": [
+    0.7999,
+    0.80476,
+    0.79743
+   ],
+   "scatter": 0.2241,
+   "srgb_hex": "#e7e8e7"
+  },
+  {
+   "id": 317,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.9403,
+    0.6948
+   ],
+   "saturation": 0.3052,
+   "t_peak": 0.7625,
+   "tau_linear": [
+    0.69894,
+    0.65719,
+    0.48561
+   ],
+   "scatter": 0.3574,
+   "srgb_hex": "#dad4b9"
+  },
+  {
+   "id": 318,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.8822,
+    0.7078
+   ],
+   "saturation": 0.2922,
+   "t_peak": 0.7682,
+   "tau_linear": [
+    0.7042,
+    0.62122,
+    0.49841
+   ],
+   "scatter": 0.3515,
+   "srgb_hex": "#dacfbb"
+  },
+  {
+   "id": 319,
+   "semantic": "flower",
+   "chromaticity": [
+    1.0,
+    0.7952,
+    0.7942
+   ],
+   "saturation": 0.2058,
+   "t_peak": 0.8053,
+   "tau_linear": [
+    0.7382,
+    0.58701,
+    0.58629
+   ],
+   "scatter": 0.3126,
+   "srgb_hex": "#dfc9c9"
+  },
+  {
+   "id": 320,
+   "semantic": "border",
+   "chromaticity": [
+    0.4222,
+    0.0718,
+    1.0
+   ],
+   "saturation": 0.9282,
+   "t_peak": 0.4578,
+   "tau_linear": [
+    0.17717,
+    0.03014,
+    0.41963
+   ],
+   "scatter": 0.6377,
+   "srgb_hex": "#7531ad"
+  },
+  {
+   "id": 321,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.5578,
+    0.9492
+   ],
+   "saturation": 0.4422,
+   "t_peak": 0.7,
+   "tau_linear": [
+    0.64167,
+    0.35792,
+    0.60905
+   ],
+   "scatter": 0.419,
+   "srgb_hex": "#d2a1cd"
+  },
+  {
+   "id": 322,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.753,
+    0.2723
+   ],
+   "saturation": 0.7277,
+   "t_peak": 0.5608,
+   "tau_linear": [
+    0.51409,
+    0.38712,
+    0.13998
+   ],
+   "scatter": 0.5475,
+   "srgb_hex": "#bea769"
+  },
+  {
+   "id": 323,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.3191,
+    0.4526
+   ],
+   "saturation": 0.6809,
+   "t_peak": 0.5843,
+   "tau_linear": [
+    0.53563,
+    0.17092,
+    0.24243
+   ],
+   "scatter": 0.5264,
+   "srgb_hex": "#c17387"
+  },
+  {
+   "id": 324,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.8631,
+    0.5778
+   ],
+   "saturation": 0.4222,
+   "t_peak": 0.7093,
+   "tau_linear": [
+    0.65021,
+    0.56119,
+    0.37566
+   ],
+   "scatter": 0.41,
+   "srgb_hex": "#d3c5a5"
+  },
+  {
+   "id": 325,
+   "semantic": "border",
+   "chromaticity": [
+    0.8816,
+    0.8325,
+    1.0
+   ],
+   "saturation": 0.1675,
+   "t_peak": 0.8211,
+   "tau_linear": [
+    0.66352,
+    0.62655,
+    0.75263
+   ],
+   "scatter": 0.2954,
+   "srgb_hex": "#d5cfe1"
+  },
+  {
+   "id": 326,
+   "semantic": "border",
+   "chromaticity": [
+    1.0,
+    0.8467,
+    0.7916
+   ],
+   "saturation": 0.2084,
+   "t_peak": 0.8042,
+   "tau_linear": [
+    0.73721,
+    0.62419,
+    0.5836
+   ],
+   "scatter": 0.3138,
+   "srgb_hex": "#dfcfc9"
+  }
+ ]
+}

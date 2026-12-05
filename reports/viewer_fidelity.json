@@ -1,0 +1,353 @@
+{
+ "design": "rose_celestial",
+ "ambient_calibration": 0.60641,
+ "n_comparisons": 48,
+ "psnr_db": {
+  "mean": 64.545,
+  "min": 29.45
+ },
+ "lit_patch_psnr_db": {
+  "mean": 65.8734090909091,
+  "min": 25.93
+ },
+ "max_abs_err_8bit": 126.0,
+ "note": "The viewer computes the direct beam, the glass transmittance and the window area light exactly as the offline renderer does; the only approximation is the uniform interreflection fill.",
+ "rows": [
+  {
+   "t": 0.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 0.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 50.67,
+   "max_abs_err": 4.0,
+   "lit_patch_psnr_db": 58.61
+  },
+  {
+   "t": 1.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 1.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 53.37,
+   "max_abs_err": 4.0,
+   "lit_patch_psnr_db": 57.16
+  },
+  {
+   "t": 2.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 2.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 50.58,
+   "max_abs_err": 5.0,
+   "lit_patch_psnr_db": 58.49
+  },
+  {
+   "t": 3.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 3.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 43.52,
+   "max_abs_err": 31.0,
+   "lit_patch_psnr_db": 34.29
+  },
+  {
+   "t": 4.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 4.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 45.7,
+   "max_abs_err": 29.0,
+   "lit_patch_psnr_db": 35.08
+  },
+  {
+   "t": 5.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 5.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 52.37,
+   "max_abs_err": 20.0,
+   "lit_patch_psnr_db": 41.02
+  },
+  {
+   "t": 6.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 6.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 59.43,
+   "max_abs_err": 1.0,
+   "lit_patch_psnr_db": 56.89
+  },
+  {
+   "t": 7.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 97.04,
+   "max_abs_err": 1.0,
+   "lit_patch_psnr_db": null
+  },
+  {
+   "t": 7.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 39.64,
+   "max_abs_err": 13.0,
+   "lit_patch_psnr_db": null
+  },
+  {
+   "t": 8.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 49.71,
+   "max_abs_err": 2.0,
+   "lit_patch_psnr_db": 48.61
+  },
+  {
+   "t": 8.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 35.87,
+   "max_abs_err": 11.0,
+   "lit_patch_psnr_db": 40.64
+  },
+  {
+   "t": 9.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 37.8,
+   "max_abs_err": 84.0,
+   "lit_patch_psnr_db": 33.41
+  },
+  {
+   "t": 9.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 32.05,
+   "max_abs_err": 126.0,
+   "lit_patch_psnr_db": 31.32
+  },
+  {
+   "t": 10.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 31.54,
+   "max_abs_err": 102.0,
+   "lit_patch_psnr_db": 26.66
+  },
+  {
+   "t": 10.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 29.47,
+   "max_abs_err": 121.0,
+   "lit_patch_psnr_db": 25.93
+  },
+  {
+   "t": 11.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 31.39,
+   "max_abs_err": 74.0,
+   "lit_patch_psnr_db": 30.4
+  },
+  {
+   "t": 11.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 30.65,
+   "max_abs_err": 78.0,
+   "lit_patch_psnr_db": 30.18
+  },
+  {
+   "t": 12.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 32.36,
+   "max_abs_err": 36.0,
+   "lit_patch_psnr_db": 54.59
+  },
+  {
+   "t": 12.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 32.36,
+   "max_abs_err": 36.0,
+   "lit_patch_psnr_db": 54.59
+  },
+  {
+   "t": 13.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 34.06,
+   "max_abs_err": 36.0,
+   "lit_patch_psnr_db": 53.42
+  },
+  {
+   "t": 13.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 34.06,
+   "max_abs_err": 36.0,
+   "lit_patch_psnr_db": 53.42
+  },
+  {
+   "t": 14.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 32.33,
+   "max_abs_err": 36.0,
+   "lit_patch_psnr_db": 54.61
+  },
+  {
+   "t": 14.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 32.33,
+   "max_abs_err": 36.0,
+   "lit_patch_psnr_db": 54.61
+  },
+  {
+   "t": 15.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 29.93,
+   "max_abs_err": 114.0,
+   "lit_patch_psnr_db": 28.47
+  },
+  {
+   "t": 15.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 29.45,
+   "max_abs_err": 119.0,
+   "lit_patch_psnr_db": 28.41
+  },
+  {
+   "t": 16.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 32.27,
+   "max_abs_err": 78.0,
+   "lit_patch_psnr_db": 27.53
+  },
+  {
+   "t": 16.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 30.28,
+   "max_abs_err": 84.0,
+   "lit_patch_psnr_db": 26.69
+  },
+  {
+   "t": 17.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 37.14,
+   "max_abs_err": 46.0,
+   "lit_patch_psnr_db": 34.54
+  },
+  {
+   "t": 17.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 31.79,
+   "max_abs_err": 75.0,
+   "lit_patch_psnr_db": 32.51
+  },
+  {
+   "t": 18.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 49.72,
+   "max_abs_err": 2.0,
+   "lit_patch_psnr_db": 50.25
+  },
+  {
+   "t": 18.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 35.8,
+   "max_abs_err": 11.0,
+   "lit_patch_psnr_db": 44.39
+  },
+  {
+   "t": 19.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 87.72,
+   "max_abs_err": 1.0,
+   "lit_patch_psnr_db": null
+  },
+  {
+   "t": 19.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 39.78,
+   "max_abs_err": 13.0,
+   "lit_patch_psnr_db": null
+  },
+  {
+   "t": 20.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 20.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 63.01,
+   "max_abs_err": 1.0,
+   "lit_patch_psnr_db": 59.2
+  },
+  {
+   "t": 21.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 21.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 52.19,
+   "max_abs_err": 22.0,
+   "lit_patch_psnr_db": 40.55
+  },
+  {
+   "t": 22.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 22.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 44.83,
+   "max_abs_err": 38.0,
+   "lit_patch_psnr_db": 34.01
+  },
+  {
+   "t": 23.0,
+   "exposure_mode": "fixed",
+   "psnr_db": 138.13,
+   "max_abs_err": 0.0,
+   "lit_patch_psnr_db": 138.13
+  },
+  {
+   "t": 23.0,
+   "exposure_mode": "cinematic",
+   "psnr_db": 46.52,
+   "max_abs_err": 18.0,
+   "lit_patch_psnr_db": 38.52
+  }
+ ]
+}

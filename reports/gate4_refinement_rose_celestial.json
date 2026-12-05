@@ -1,0 +1,95 @@
+{
+ "design": "rose_celestial",
+ "tag": "gate4",
+ "settings": {
+  "design": "rose_celestial",
+  "times": null,
+  "sweep_step": null,
+  "strength": 0.32,
+  "cscale": 0.85,
+  "steps": 26,
+  "cfg": 5.4,
+  "cend": 0.91,
+  "seed": 1234,
+  "width": 1152,
+  "mode": "cinematic",
+  "tag": "gate4"
+ },
+ "base_prompt": "interior photograph of a small gothic stone chapel, one tall stained glass lancet window in the far wall, pale limestone ashlar walls, polished stone flagstone floor, coloured light from the stained glass projected across the floor and walls, atmospheric, volumetric, architectural photography, highly detailed, sharp",
+ "negative_prompt": "people, figures, furniture, altar, pews, candles, text, watermark, signature, cartoon, illustration, blurry, distorted architecture, extra windows, doors, duplicated window, fisheye, tilted horizon",
+ "shared_guide": true,
+ "shared_noise_seed": 1234,
+ "resolution": [
+  1152,
+  648
+ ],
+ "peak_gpu_gib": 11.98,
+ "means": {
+  "structure_f1_physical": 0.5972999999999999,
+  "structure_f1_refined": 0.6068,
+  "window_identity": 0.8209,
+  "lighting_corr_physical": 0.49435,
+  "lighting_corr_refined": 0.33555,
+  "drift_physical": 3.888219422326767,
+  "drift_refined": 3.9306244272469013,
+  "seconds": 1.475
+ },
+ "rows": [
+  {
+   "t": 8.5,
+   "prompt_suffix": "lit by warm low sunlight through the window",
+   "seconds": 1.81,
+   "structure_f1_physical": 0.5783,
+   "structure_f1_refined": 0.5904,
+   "window_identity": 0.8194,
+   "lighting_corr_physical": 0.2832,
+   "lighting_corr_refined": 0.136,
+   "lit_pixels": 4078,
+   "drift_physical": NaN,
+   "drift_refined": NaN,
+   "cinematic_ev": 1.534
+  },
+  {
+   "t": 13.0,
+   "prompt_suffix": "flooded with bright midday sunlight through the window",
+   "seconds": 1.36,
+   "structure_f1_physical": 0.6112,
+   "structure_f1_refined": 0.6283,
+   "window_identity": 0.7932,
+   "lighting_corr_physical": 0.5996,
+   "lighting_corr_refined": 0.4792,
+   "lit_pixels": 22152,
+   "drift_physical": 7.533085580985184,
+   "drift_refined": 7.339792192550912,
+   "cinematic_ev": 0.0
+  },
+  {
+   "t": 17.75,
+   "prompt_suffix": "lit by warm low sunlight through the window",
+   "seconds": 1.36,
+   "structure_f1_physical": 0.5826,
+   "structure_f1_refined": 0.592,
+   "window_identity": 0.8373,
+   "lighting_corr_physical": 0.482,
+   "lighting_corr_refined": 0.2836,
+   "lit_pixels": 1641,
+   "drift_physical": 3.4915930544132108,
+   "drift_refined": 3.5992602149316215,
+   "cinematic_ev": 1.785
+  },
+  {
+   "t": 1.0,
+   "prompt_suffix": "lit only by pale cool full moonlight through the window",
+   "seconds": 1.37,
+   "structure_f1_physical": 0.6171,
+   "structure_f1_refined": 0.6165,
+   "window_identity": 0.8337,
+   "lighting_corr_physical": 0.6126,
+   "lighting_corr_refined": 0.4434,
+   "lit_pixels": 21718,
+   "drift_physical": 0.6399796315819068,
+   "drift_refined": 0.8528208742581714,
+   "cinematic_ev": 15.389
+  }
+ ]
+}
