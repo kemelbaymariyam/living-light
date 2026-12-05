@@ -9,6 +9,5 @@
     "{Student 1}: {contribution}",
     "{Student 2}: {contribution}",
     "{Student 3}: {contribution}"
-  ],
-  "window_photo_source": "{source of the given stained-glass photo window_photo.png}"
+  ]
 }
