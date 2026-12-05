@@ -30,7 +30,7 @@ A stained-glass window is only half an image: the other half is the light it thr
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_teaser.jpg}
-\caption{One day at KAIST, 1 February 2026 (full moon), rendered at 1920\,px. \textbf{08:30} morning: the candles still burn from morning prayer, and golden light crosses the smoke to the left wall. \textbf{12:30} midday: coloured rays fall through the nave onto the floor. \textbf{18:30} evening prayer: the wall sconces and the candlesticks by the altar light the frescoes. \textbf{00:30} the candles are out and the full moon, 71$^\circ$ high, throws a blue-white pool below the window.}
+\caption{One day at KAIST, 1 February 2026 (full moon), rendered at 1920\,px. \textbf{08:30} morning: golden light crosses the smoke to the left wall. \textbf{12:30} midday: coloured rays fall through the nave onto the floor. \textbf{18:30} evening prayer: the wall sconces and the candlesticks by the altar light the frescoes. \textbf{00:30} the candles are out and the full moon, 71$^\circ$ high, throws a blue-white pool below the window.}
 \label{fig:teaser}
 \end{figure*}
 
@@ -124,7 +124,7 @@ Full moon 2026 & low sun & noon sun & moon in glass & beam reach \\
 
 The air holds dust (0.026\,m$^{-1}$) and candle smoke (up to 0.16\,m$^{-1}$, weighted by $1-\mathrm{smoothstep}(-2^\circ,24^\circ,\text{sun altitude})$). Two octaves of value noise, drifting upward through the day, make the smoke uneven, so rays break into wisps. Each step looks back along a slightly different direction within 0.02\,rad, because the glass spreads the beam; the edges soften with distance. The smoke schedule is a stated scene choice: with dust alone only the midday beam shows, because it comes toward the camera, while dawn, dusk and moon beams are seen side-on or steeply. The glass also scatters about 38\% of the light in every direction; we model it as 4$\times$8 Lambertian patches of the window and add their glow in the air.
 
-\textbf{Candles.} Candles burn for morning (05:30--08:45) and evening (16:45--21:30) prayer and are out while the moon shines in. Each flame is a point light (1.5\,cd on the step, 0.6\,cd on the walls) with soft shadows and bounce light, plus a halo in the smoke and a small teardrop flame of about 12\,000\,cd/m$^2$. A lit candle gives about a thousand times the full moon's light in the room, so the exposure meters the candles as a camera would.
+\textbf{Candles.} Candles burn for evening prayer (16:45--21:30), are lit in daylight and put out over 45 minutes, and are out while the moon shines in; the moonlit night runs straight into dawn. Each flame is a point light (1.5\,cd on the step, 0.6\,cd on the walls) with soft shadows and bounce light, plus a halo in the smoke and a small teardrop flame of about 12\,000\,cd/m$^2$. A lit candle gives about a thousand times the full moon's light in the room, so the exposure meters the candles as a camera would.
 
 \textbf{Night.} Moonlight is reddish sunlight, but it looks blue-white because rods take over at night. The tone mapper shifts dim pixels toward rod luminance ($0.362Z + 1.182Y - 0.366X$~\cite{larson}), shown in a moonlit blue, with strength $0.9\,\mathrm{smoothstep}(-2^\circ,-12^\circ,\text{sun altitude})$. Bright pixels, such as the window, keep their colour.
 
@@ -140,7 +140,7 @@ The air holds dust (0.026\,m$^{-1}$) and candle smoke (up to 0.16\,m$^{-1}$, wei
 Following the course's guidance on AI use, the team decided the scene design: which objects the chapel holds (the carved window frame, the altar, candlesticks on the step, candle sconces on the walls), roughly where they stand and how large they are, the date, and the look of the light. We reviewed the code and every render, and confirmed or changed each choice. Claude Code (an LLM coding assistant) implemented the design: the signed-distance geometry, the renderer and viewer changes, and the generation and asset scripts. It proposed options and exact parameters for the team to accept or reject; for example, a red sanctuary lamp it suggested was removed. It also drafted the SDXL text prompts, and the team picked among the generated images. No image, mesh or layout was produced by an LLM; every image in the film comes from SDXL or the renderer.
 
 \section{Results and limitations}
-The film runs 24\,s for 24\,h at 1920\,px and 30\,fps, in two versions: cinematic exposure (adapting like a camera) and fixed exposure (physically comparable across the day). It renders in about an hour on one A100 slice. The browser viewer renders the same chapel live at any time and date.
+The film runs 24\,s for 24\,h at 1920$\times$1080 and 60\,fps, in two versions: cinematic exposure (adapting like a camera) and fixed exposure (physically comparable across the day). It renders in about two hours on one A100 slice. The browser viewer renders the same chapel live at any time and date.
 
 \textbf{Limitations.}
 \begin{itemize}\setlength\itemsep{0pt}

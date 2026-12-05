@@ -12,7 +12,7 @@ The chapel, light transport, sun/moon model and viewer are the original project'
 | **Evening prayer, candles lit (18:30)** | **Full-moon night (00:30)** |
 | ![evening](reports/kaist/feb01_1830_evening.jpg) | ![moon](reports/kaist/feb01_0030_fullmoon.jpg) |
 
-**Film (24 h in 24 s, 1920 px, 30 fps):** [cinematic exposure](media/church_s3_feb01_24h_cinematic.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed.mp4) · [contact sheet](reports/kaist/film_contact_sheet.jpg)
+**Film (24 h in 24 s from 08:00, 1920 × 1080, 60 fps, H.264):** [cinematic exposure](media/church_s3_feb01_24h_cinematic.mp4) · [with clock](media/church_s3_feb01_24h_cinematic_clock.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed.mp4) · [contact sheet](reports/kaist/film_contact_sheet.jpg)
 
 ## Open the demo
 
@@ -65,7 +65,7 @@ It proposed options and exact parameters, and the team accepted or rejected each
 | Floor, stone details | Plain albedo with drawn joints | **SDXL limestone**; drawn joints (voussoirs, courses) on the dressed stone |
 | Furnishings | None | Altar with an SDXL crimson frontal and linen top, two bronze candlesticks on the step, six bronze wall sconces |
 | Light in the air | Not visible | **Light shafts**, lighter and wispy; the **glass's diffused glow**; **night vision** (moonlit blue) |
-| Candles | None | Lit for morning and evening prayer: point lights with shadows, bounce light, a halo in the smoke, visible flames |
+| Candles | None | Lit for evening prayer: point lights with shadows, bounce light, a halo in the smoke, visible flames |
 | Camera | Eye (0.80, 1.58, 8.70) | Eye 0.9 m further back and tilted up about 6°, so the whole arched head is in view |
 | Indirect light | 1/r² point-to-patch gather | **Disc form factor** (removes bright dots on the pilasters) |
 | Window texture | Capped at 1536 px; each pixel is either glass or lead | **2048 px wide**, mip-mapped, with anti-aliased glass/lead edges in both renderers |
@@ -232,7 +232,7 @@ Sun and moon light arrive in parallel, so at any moment all their beams go one w
 Moonlight is sunlight reflected by a slightly reddish moon. It looks blue-white because at night the eye switches to the rods, which are most sensitive to blue-green and blind to colour (the Purkinje shift). `render2.scotopic` and `shader.js scotopic` model this in the tone mapper:
 
 - **Rod luminance** from CIE XYZ: 0.36169 Z + 1.18214 Y − 0.36633 X, shown moonlit blue (tint 0.50 / 0.72 / 1.35, normalised to unit luminance).
-- The night exposure cap is raised from +16 to +19 EV (`render2.EV_MAX`, and `app.js`). From about 03:30 the moon has moved west, out of the south window, and only moonlit sky reaches the glass (0.01–0.02 lux, against 0.14 lux at 01:00). The camera needs up to +19 EV there; with the old cap the room went black until the candles were lit at 05:30. Hours where the moon shines in are unchanged (about +16 EV).
+- The night exposure cap is raised from +16 to +21 EV (`render2.EV_MAX`, and `app.js`). From about 03:30 the moon has moved west, out of the south window, and only moonlit sky reaches the glass (0.01–0.02 lux, against 0.14 lux at 01:00). The darkest moment is about 06:30, when the moon is setting and dawn has not begun; the camera needs nearly +20 EV there. With the old cap the room went black before dawn. Hours where the moon shines in are unchanged (about +16 EV).
 - **Strength:** `0.9 · smoothstep(−2°, −12°, sun altitude)`.
 - **Bright pixels keep their colour:** the effect fades out between exposed luminance 0.03 and 0.30, so the window stays in cone vision while the room, the moon's light pool and the moonbeam turn blue-white.
 
@@ -240,7 +240,7 @@ Moonlight is sunlight reflected by a slightly reddish moon. It looks blue-white 
 
 Two candlesticks stand on the sanctuary step either side of the window (`scene2.candles`, `candle_x = 1.80`, `candle_z = 0.55`), and six wall sconces on the pilasters (0.6 cd each). They are real geometry in both SDFs (`sdf2.candle_parts`, `shader.js candleParts`): foot, stem with two knops, drip pan, and a wax candle. They use material ids 5 (bronze, albedo 0.16 / 0.11 / 0.06) and 6 (wax, 0.78 / 0.74 / 0.64).
 
-- **Schedule** (`render2.candles_on`, `app.js candlesOn`): the candles burn during morning prayer (05:30–08:45) and evening prayer (16:45–21:30), with 9-minute ramps. The chapel is dark from 21:30 to 05:30, which is exactly when the full moon shines through the glass (22:00–03:15), so the moonbeam is not drowned out.
+- **Schedule** (`render2.candles_on`, `app.js candlesOn`): the candles burn for evening prayer only (16:45–21:30). They are lit in daylight, so lighting them is not a visible jump, and put out over 45 minutes on a logarithmic curve with eased ends (12 stops, `CANDLE_FADE_H`). From then until dawn the chapel belongs to the full moon, which shines through the glass 22:00–03:15, so the moonlit night runs straight into dawn. (Morning candles were dropped: lit in the dark before dawn, the first flame is about 1000× the moonlit sky inside the room, a jump no ramp can hide.)
 - **Light:** each flame is a point source of 1.5 cd (a thick church candle; 1 cd gives 1 lux at 1 m). Its colour is about 1850 K, normalised to unit luminance, with a slight flicker in the film.
   - Inverse-square direct light, with soft shadows marched to the flame (`soft_shadow` with `tmax` = distance − 6 cm), on the pixels and on the radiosity patches, so the candles also give warm bounce light.
   - The viewer adds the candles' flux to its ambient term with the same calibration as the window.
@@ -300,10 +300,19 @@ cp outputs/v2/glass/church_s3/glass_rgba.png    outputs/v2/glass/church_s3/glass
 cp outputs/v2/glass/church_s3/glass_surface.png outputs/v2/glass/church_s3/glass_surface_web.png
 python src/v2/export2.py                                                    # viewer data + textures
 python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
-python src/v2/cycle2.py  --design church_s3 --date fullmoon --seconds 24 --width 1920
+python src/v2/cycle2.py  --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8
+python tools/film_clock.py outputs/v2/video/church_s3_v2_fullmoon_cinematic.mp4 media/church_s3_feb01_24h_cinematic_clock.mp4 --start 8   # same film with the clock
 ```
 
-Films are written to `outputs/v2/video/church_s3_v2_fullmoon_{cinematic,fixed}.mp4`. At 1920 px a 24-hour film takes about an hour on one A100 slice. `outputs/` is not committed; the two final films are copied to `media/`. The caption in these films still reads "KAIST winter window"; `cycle2.py` now writes "KAIST Living Light".
+Films are written to `outputs/v2/video/church_s3_v2_fullmoon_{cinematic,fixed}.mp4`. At 1920 px and 60 fps (1440 frames) a 24-hour film takes about two hours on one A100 slice. Films are H.264 (`--crf 14`, near-transparent quality; `--crf 0` falls back to OpenCV's older mp4v writer). The candle flicker runs at 2–4 Hz in the film, so it reads as a flicker, not as frame-to-frame noise.
+
+**Smooth transitions.** The film runs from 08:00 on 1 February to 07:59 on 2 February: day, sunset, evening candles, the moonlit night, dawn, and sunrise, which joins back to the first frame when the film loops. Nothing in it jumps between frames:
+- the candles are lit only in daylight and put out over 45 minutes (above);
+- the cinematic exposure is smoothed in time (Gaussian, σ = 8 minutes of day, centred so there is no lag; `--ev-smooth`), because the meter reads the light on the glass, which changes quickly when the sun's disc reaches the window, while the room's light changes smoothly;
+- the sun's and moon's discs fade in over their first 2° above the horizon instead of 0.6° (`sunsky.HORIZON_FADE_DEG`, hills and low haze), mirrored in `viewer2/sunsky.js`;
+- the exposure cap is +21 EV, so the darkest hour before dawn stays readable.
+
+The master film has no text (`--hud none`). `tools/film_clock.py` draws the time of day on the finished frames and re-encodes them (a few minutes, no re-render). `--hud clock` burns the clock in while rendering; `--hud full` adds the original lighting read-out (sun and moon altitude, lux on the glass, exposure). `outputs/` is not committed; the final films are copied to `media/`.
 
 ## Earlier version (not part of the result)
 

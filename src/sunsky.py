@@ -138,6 +138,14 @@ def sky_horizontal_lux(alt_deg):
 
 
 # --------------------------------------------------------------------------- #
+HORIZON_FADE_DEG = 2.0
+
+
+def _smooth01(x):
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3.0 - 2.0 * x)
+
+
 def state(t_hours, site=SITE):
     """Full lighting state at local clock time `t_hours` in [0, 24).
 
@@ -167,8 +175,9 @@ def state(t_hours, site=SITE):
     am_s = air_mass(s_alt)
     dni_w = SOLAR_CONSTANT * np.power(0.7, np.power(np.clip(am_s, 1.0, 40.0), 0.678))
     sun_lux = np.where(s_alt > -0.833, dni_w * LUMINOUS_EFFICACY, 0.0)
-    # smooth the last half-degree of setting so the slider has no hard step
-    fade = np.clip((s_alt + 0.833) / 0.6, 0.0, 1.0)
+    # fade the disc in over its first 2 degrees (hills and low haze round Daejeon; about 11 minutes in winter),
+    # so sunrise and sunset have no hard step in the film (was 0.6 degrees, about 3 frames at 60 fps)
+    fade = _smooth01((s_alt + 0.833) / HORIZON_FADE_DEG)
     sun_lux = sun_lux * fade
     sun_rgb = normalise_colour(extinction_rgb(np.clip(am_s, 1.0, 40.0)))
 
@@ -177,7 +186,7 @@ def state(t_hours, site=SITE):
     moon_lux = np.where(m_alt > -0.833,
                         FULL_MOON_NORMAL_LUX
                         * np.exp(-(np.clip(am_m, 1.0, 40.0) - 1.0) * 0.21), 0.0)
-    moon_lux = moon_lux * np.clip((m_alt + 0.833) / 0.6, 0.0, 1.0)
+    moon_lux = moon_lux * _smooth01((m_alt + 0.833) / HORIZON_FADE_DEG)
     # lunar regolith reddening on top of atmospheric extinction (CCT ~ 4100 K)
     moon_rgb = normalise_colour(extinction_rgb(np.clip(am_m, 1.0, 40.0))
                                 * np.array([1.00, 0.93, 0.84]))

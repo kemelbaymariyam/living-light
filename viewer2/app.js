@@ -59,12 +59,13 @@
     return x > W[0] && x < W[2] && y > W[1] && y < W[3];
   }
 
-  const CANDLE_SCHEDULE = [[5.5, 8.75], [16.75, 21.5]];
+  const CANDLE_SCHEDULE = [[16.75, 21.5]];   // evening prayer only (render2.CANDLE_SCHEDULE)
   function candlesOn(t) {
     t = ((t % 24) + 24) % 24;
     let on = 0;
     for (const [a, b] of CANDLE_SCHEDULE)
-      on = Math.max(on, Math.min(Math.min(Math.max((t - a) / 0.15, 0), 1), 1 - Math.min(Math.max((t - b) / 0.15, 0), 1)));
+      if (t >= a && t < b) on = Math.max(on, 1);
+      else if (t >= b && t < b + 0.75) { const x = (t - b) / 0.75; on = Math.max(on, Math.pow(2, -12 * x * x * (3 - 2 * x))); }   // render2.candles_on
     return on;
   }
   let fps = 0, lastMs = 0;
@@ -78,7 +79,7 @@
     const cdSum = (Wv.candles ? 2 * Wv.candle_cd : 0) + (Wv.sconces ? 2 * Wv.n_pilasters * Wv.sconce_cd : 0)
                 + (Wv.votives ? 2 * 3 * 5 * Wv.votive_cd : 0);
     const eTot = st.window_incidence + cOn * 4 * Math.PI * cdSum * 1e-5 / (0.5 * aWin);
-    const evC = Math.max(0, Math.min(19.0, L.cinematic_gamma * Math.log2(L.e_noon_reference / Math.max(eTot, 1e-9))));
+    const evC = Math.max(0, Math.min(21.0, L.cinematic_gamma * Math.log2(L.e_noon_reference / Math.max(eTot, 1e-9))));
     const ev = S.cinematic ? evC : 0;
     const q = S.quality;
     const t0 = performance.now();
