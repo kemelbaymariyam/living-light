@@ -91,7 +91,7 @@ def main():
         print(f"{s:9.2f}{row['pearson_physical']:14.4f}{row['pearson_refined']:13.4f}"
               f"{row['spearman_physical']:15.4f}{row['spearman_refined']:14.4f}"
               f"{row['rank_retained']*100:14.1f}%")
-    rp = os.path.join(ROOT, "reports", "gate4_strength_sweep.json")
+    rp = os.path.join(ROOT, "ideation", "reports_v1", "gate4_strength_sweep.json")
     with open(rp, "w") as f:
         json.dump({"design": design, "times": times,
                    "note": ("Spearman is invariant to monotone tone changes, so "

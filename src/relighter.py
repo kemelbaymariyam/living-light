@@ -264,7 +264,7 @@ def main():
     print(f"inference {res['inference_ms_full_res']:.1f} ms at "
           f"{res['resolution']}  (SDXL img2img was ~1500 ms)")
 
-    rp = os.path.join(ROOT, "reports", f"gate5_relighter_{args.design}.json")
+    rp = os.path.join(ROOT, "ideation", "reports_v1", f"gate5_relighter_{args.design}.json")
     with open(rp, "w") as f:
         json.dump(res, f, indent=1)
     print(f"-> {rp}")
@@ -284,9 +284,9 @@ def main():
                 cv2.putText(a, lb, (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.4,
                             (255, 255, 255), 1, cv2.LINE_AA)
             strip.append(np.hstack(trio))
-    cv2.imwrite(os.path.join(ROOT, "reports", "gate5_unseen_times.png"),
+    cv2.imwrite(os.path.join(ROOT, "ideation", "reports_v1", "gate5_unseen_times.png"),
                 np.vstack(strip))
-    print("-> reports/gate5_unseen_times.png")
+    print("-> ideation/reports_v1/gate5_unseen_times.png")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+> *Historical report, kept as written. Paths have since moved: `reports/` → `ideation/reports_v1/`, `reports/v2/` → `ideation/reports_v2/`, `viewer/` → `ideation/viewer_v1/`, `assets/window_*` → `ideation/window_v1/`.*
+
 # Living Light — technical report
 
 **A generative stained-glass installation driven by the sun and the moon.**

@@ -4,7 +4,7 @@ All data come from the team repository github.com/ab-rin/living-light
 (commit in assets/REPO_COMMIT.txt):
   * fig_sunmoon.png  - sun/moon altitude and illuminance on the window plane over
                        Feb 1 2026 at KAIST, computed with the repository's own src/sunsky.py
-  * fig_refine.png   - the repository's Gate-4 measurement (reports/gate4_strength_sweep.json):
+  * fig_refine.png   - the repository's Gate-4 measurement (ideation/reports_v1/gate4_strength_sweep.json):
                        how much of the projected glass pattern survives SDXL img2img refinement
   * fig_four.jpg     - four 1920-px renders of the latest version (assets/church/, rendered from the repo
                        with src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920)
@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 A, F = os.path.join(HERE, "assets"), os.path.join(ROOT, "writeup", "figures")
 K = os.path.join(ROOT, "reports", "kaist")                 # committed renders of the result
-D = os.path.join(ROOT, "writeup", "draft_two_column", "figures")
+D = A                                                     # fig_window_pipeline.jpg, fig_chapel_paintings.jpg
 SUN, MOON = "#C77F12", "#2F5D9E"          # validated pair (dataviz validator: all checks pass)
 INK, MUTE, GRID = "#1A1A1A", "#5A5A5A", "#E3E3E3"
 LIB = "/usr/share/fonts/truetype/liberation"

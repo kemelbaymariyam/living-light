@@ -30,7 +30,7 @@ def main():
     sc = Scene()
     sc.camera.width, sc.camera.height = 960, 540
     design = sys.argv[1] if len(sys.argv) > 1 else "rose_celestial"
-    vd = open(os.path.join(ROOT, "viewer", "scene_data.js")).read()
+    vd = open(os.path.join(ROOT, "ideation", "viewer_v1", "scene_data.js")).read()
     vd = json.loads(vd[vd.index("{"):vd.rstrip().rstrip(";").rindex("}") + 1])
     k = {d["name"]: d["ambient_calibration"] for d in vd["designs"]}[design]
     g = R.Glass(design)
@@ -75,7 +75,7 @@ def main():
                         "offline renderer does; the only approximation is the "
                         "uniform interreflection fill."),
                "rows": rows}
-    out = os.path.join(ROOT, "reports", "viewer_fidelity.json")
+    out = os.path.join(ROOT, "ideation", "reports_v1", "viewer_fidelity.json")
     with open(out, "w") as f:
         json.dump(summary, f, indent=1)
     print(f"\nwhole frame : mean {np.mean(ps):.2f} dB, worst {np.min(ps):.2f} dB")

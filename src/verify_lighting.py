@@ -274,7 +274,7 @@ def main():
     if bp:
         summary["backproject_in_aperture_frac"] = {
             "mean": float(np.mean(bp)), "min": float(np.min(bp))}
-    out = os.path.join(ROOT, "reports", "gate2_lighting_verification.json")
+    out = os.path.join(ROOT, "ideation", "reports_v1", "gate2_lighting_verification.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         json.dump(summary, f, indent=1)

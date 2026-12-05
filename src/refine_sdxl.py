@@ -16,7 +16,7 @@ illumination geometry. SDXL's remaining freedom is surface appearance.
 This is the opposite of prompting each hour independently, which the brief
 rightly calls out: that would re-imagine the room every frame.
 
-Metrics written to reports/gate4_refinement.json:
+Metrics written to ideation/reports_v1/gate4_refinement.json:
   structure_f1        edge agreement with the shared guide (physical vs refined)
   window_identity     correlation of the window's per-cell colours against the
                       physical render - does the glass stay the same glass?
@@ -270,8 +270,8 @@ def main():
                    "drift_physical", "drift_refined", "seconds")},
         "rows": rows,
     }
-    os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
-    rp = os.path.join(ROOT, "reports", f"{args.tag}_refinement_{args.design}.json")
+    os.makedirs(os.path.join(ROOT, "ideation", "reports_v1"), exist_ok=True)
+    rp = os.path.join(ROOT, "ideation", "reports_v1", f"{args.tag}_refinement_{args.design}.json")
     with open(rp, "w") as f:
         json.dump(summary, f, indent=1)
     print("\nmeans:")

@@ -1,3 +1,5 @@
+> *Historical report, kept as written. Paths have since moved: `reports/` → `ideation/reports_v1/`, `reports/v2/` → `ideation/reports_v2/`, `viewer/` → `ideation/viewer_v1/`, `assets/window_*` → `ideation/window_v1/`.*
+
 # Living Light v2 — realism, glass optics and visible sun/moon
 
 Upgrade of `/root/CreativeGen/livinglight/`. **v1 is untouched**: v2 lives in

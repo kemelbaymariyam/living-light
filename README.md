@@ -1,14 +1,24 @@
 # Living Light
 
-> **KAIST version (this branch):** a church window generated from text, lighting an SDXL-painted chapel at KAIST for one day. See [README_KAIST.md](README_KAIST.md) and the write-up in [writeup/](writeup/).
+A stained-glass window generated from text by SDXL lights an SDXL-painted chapel for one day: the real sun and full moon
+over the KAIST campus on 1 February 2026 are ray-traced through every piece of glass. Team 06, KAIST AIC313 (Fall 2026),
+CreativeGen challenge.
 
-## KAIST AIC313 submission
+> **Submitted version:** the tag [`submitted-2026-12-05`](https://github.com/kemelbaymariyam/living-light/tree/submitted-2026-12-05)
+> is exactly the code we submitted on 5 December 2026. After the deadline the repository was tidied (the base project's history moved
+> into [`ideation/`](ideation/)); no result changed.
+
+![1 February 2026: 08:30 morning, 12:30 midday, 18:30 evening prayer, 00:30 full-moon night](writeup/figures/fig_four.jpg)
+
+**Films** (24 s = 24 hours, 1920×1080, 60 fps, 08:00 to 07:59): [cinematic exposure](media/church_s3_feb01_24h_cinematic_music.mp4) · [with the clock](media/church_s3_feb01_24h_cinematic_clock_music.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed_music.mp4). **Live viewer:** open `viewer2/index.html` in a browser. Music: “Gregorian Chant” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.
+
+## Submission
 
 | What | Where |
 |---|---|
 | Poster | [`submission/Team_06_poster.pdf`](submission/) (course poster template) |
 | Write-up | [`submission/Team_06_writeup.pdf`](submission/); LaTeX source in [`writeup/`](writeup/) |
-| What we changed for KAIST, and how to reproduce it | [`README_KAIST.md`](README_KAIST.md) |
+| What changed for this submission, and how to reproduce it | [`README_KAIST.md`](README_KAIST.md) |
 | The team-trained ControlNet: training, data, evaluation, and why it is needed | [`CONTROLNET.md`](CONTROLNET.md) and [`reports/kaist/controlnet_ablation.md`](reports/kaist/controlnet_ablation.md) |
 | Window and painting generation, self-contained | [`tools/window/`](tools/window/) |
 | Python packages | [`requirements.txt`](requirements.txt) |
@@ -16,179 +26,42 @@
 
 Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` and our team-trained line/sketch ControlNet, included in [`controlnet/`](controlnet/): weights, training code and data manifests, an exact copy of the release used (commit `f198951` of <https://github.com/selim-hk/sdxl-line-sketch-controlnet>).
 
-![KAIST, 1 February 2026: 08:30 morning, 12:30 midday, 18:30 evening prayer, 00:30 full-moon night](writeup/figures/fig_four.jpg)
-
-**Films** (24 s = 24 hours, 1920×1080, 60 fps, 08:00 to 07:59): [cinematic exposure](media/church_s3_feb01_24h_cinematic_music.mp4) · [with the clock](media/church_s3_feb01_24h_cinematic_clock_music.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed_music.mp4). **Live viewer:** open `viewer2/index.html` in a browser. Music: “Gregorian Chant” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.
-
 ## How the project got here
 
 1. **Ideation: the base project (Living Light v1, v2).** The window's lead lines were drawn procedurally as a cartoon
    (326 glass cells) and SDXL with our ControlNet painted inside them; a ray tracer written from scratch computed the
    light. We also tried repainting each lit frame with SDXL img2img: the more it repaints, the more of the
    projected light pattern it loses, so the light stayed physical. v2 rebuilt the room as a vaulted SDF chapel
-   with physical glass optics and a live WebGL2 viewer.
-2. **The KAIST version (this submission).** To fit the CreativeGen rules, everything visible has to come from the
-   generative pipeline, so the code-drawn cartoon was dropped: SDXL paints the window from text (seed 3 of 4), our
-   ControlNet only follows that painting's own edges while adding ×4 detail, and every chapel surface is an SDXL
-   painting. The light is still computed, now for KAIST's location on 1 February 2026.
+   with physical glass optics and a live WebGL2 viewer. Its history is in [`ideation/`](ideation/).
+2. **This submission.** The idea was to build the window from existing images (a real stained-glass window as the
+   ControlNet's guide), but the rules do not allow existing images as inputs. So SDXL now generates the window from
+   text (seed 3 of 4), our ControlNet only follows that painting's own edges while adding ×4 detail, and every chapel
+   surface is an SDXL painting. The light is still computed, for the KAIST campus on 1 February 2026.
 
-| Folder | Stage | Used for the KAIST result |
-|---|---|---|
-| `tools/window/`, `controlnet/` | KAIST | yes: the window and chapel paintings; the team ControlNet |
-| `src/v2/`, `viewer2/` | v2, extended for KAIST | yes: renderer, stills, film, live viewer |
-| `assets/chapel/` | KAIST | yes: the SDXL chapel paintings |
-| `media/`, `writeup/`, `submission/`, `reports/kaist/` | KAIST | films, write-up, poster, measurements |
-| `src/` | v1 (ideation) | partly: `sunsky.py` (sun and moon) and `glass_asset.py` (colour conversion) are used by `src/v2/`; `refine_sdxl.py` made the img2img baseline on the poster |
-| `assets/window_*`, `assets/glass_palette_*` | v1 (ideation) | no: the v1 window and its code-drawn cartoon |
-| `viewer/`, `reports/` (v1), `reports/v2/` | v1, v2 (ideation) | no: kept as the project's history |
+## What is where
 
-## The base project (before the KAIST version)
-
-*Everything below describes Living Light, the team's base project that the KAIST version extends. The base project's v1 drew the lead lines as a procedural cartoon and tried SDXL img2img relighting; the KAIST version uses neither: its window is generated from text and its light is computed. For the KAIST submission see [README_KAIST.md](README_KAIST.md).*
-
-**A generative stained-glass installation driven by the sun and the moon.**
-
-A gothic chapel with one tall stained-glass window. The window's artwork is
-generated by SDXL steered by a team-trained line/sketch ControlNet. The light
-coming through it is *traced*, not painted: as the sun crosses the sky the
-coloured pattern sweeps from the west wall, across the floor, to the east wall,
-and at night a full moon throws the same pattern 300,000× weaker and cooler.
-
-A time-of-day slider drives all of it, continuously, in real time, in a browser.
-
-![the window pipeline](reports/fig2_window_pipeline.png)
-
-*Procedurally authored cartoon → ControlNet guide → SDXL painting → calibrated
-physical transmittance. The glass cells exist **before** generation, so the
-lead-line geometry of the final asset is guaranteed to agree with the artwork
-rather than being recovered by segmenting it afterwards.*
-
----
-
-## Two versions
-
-**v2 is current.** It keeps v1's generated artwork and physical foundation and
-rebuilds the optics, architecture and viewer around them. v1 is preserved
-untouched so the two can be compared.
-
-| | v1 | v2 |
-|---|---|---|
-| room | 551 m² six-plane box | **346 m² vaulted chapel, sphere-traced SDF** |
-| window passes | 14.8 % of incident light | **22.8 %** |
-| glass luminous τ (p5–p95) | 0.019–0.518 | **0.098–0.625** |
-| noon wall illuminance | dim | **≈ 1045 lux** |
-| sun/moon disc visible through the glass | no | **yes, when the geometry allows** |
-
-![before and after](reports/v2/fig_glass_closeup.png)
-
-## Open the demo
-
-```bash
-xdg-open viewer2/index.html      # v2 — or just open the file in any browser
-xdg-open viewer/index.html       # v1, for comparison
-```
-
-No server, no GPU, no build step. Dragging the slider runs a **live ray trace**
-in a WebGL2 fragment shader — it is not a crossfade between cached images.
-Press `H` to hide the controls.
-
-## What is generated, computed, and learned
-
-This separation is the point of the project.
-
-| | |
+| Folder | What |
 |---|---|
-| **Generated** | the window's artwork (SDXL + the team ControlNet, 27 scored candidates); appearance refinement of the room (SDXL img2img, 72 generations) |
-| **Authored** | the lead-line cartoon and the identity of all 326 glass cells — procedurally, *before* generation, not segmented out of a generated image |
-| **Computed** | sun/moon position (NOAA/Meeus), irradiance, coloured transmission, shadows, 6-bounce radiosity — a ray tracer written from scratch in PyTorch |
-| **Learned** | a 0.85 M-parameter residual CNN that makes the diffusion refinement continuous and real-time |
-
-## Results
-
-| | |
-|---|---|
-| Lighting gating — no beam when the sun is up but behind the wall | **0 leaks / 6 cases** |
-| The projection really is *this* window | correlation **0.606** vs **0.077** against another design |
-| Lit pixels that back-project into the aperture | **96.3 %** |
-| Physical sun : full moon | **303,375 : 1**, preserved; prints as 7.1 : 1 |
-| Browser vs offline renderer | v1 **64.4 dB**, v2 **27.2 dB** (raymarched SDF) |
-| JS astronomy vs Python, checked in-browser | **4.9 × 10⁻⁸ degrees** |
-| Learned relighter at **unseen** intermediate times | **+5.15 dB**, 0.26 dB generalisation gap, 26 ms vs 1500 ms |
-
-### When can you actually see the sun?
-
-An emergent result, not a staged one. From the fixed camera the window subtends
-elevation −5.3°…24.2°, so:
-
-| date | sun | moon |
-|---|---|---|
-| March equinox | culminates 41.4° due south — **misses by 17°** | 41.5° — **misses by 17°** |
-| December solstice | **18.0° due south at 13:12 — visible in the glass** | 64.7° — misses |
-| June solstice | 64.6° — misses | **17.7° due south at 01:30 — visible in the glass** |
-
-![discs](reports/v2/fig_discs.png)
-
-The window's own *painted* sun and crescent-moon motifs are fixed and never
-animated; the read-out says explicitly when the astronomical body is in the
-aperture.
-
-## The honest finding
-
-The research question was whether conditioning a generative model on physically
-computed lighting produces better relighting. **Measured answer: mostly no.**
-
-With all its freedom removed — one shared structural guide, identical latent
-noise for every frame, low strength — SDXL refinement kept the architecture
-pinned but added only **+10–13 %** high-frequency detail while *monotonically
-eroding* the projected light pattern:
-
-| img2img strength | 0.15 | 0.22 | 0.32 | 0.45 | 0.60 |
-|---|---|---|---|---|---|
-| projected pattern retained | 92 % | 87 % | 73 % | 53 % | 30 % |
-
-Rank correlation tracks Pearson here, so this is real erosion, not tone
-remapping. The large generative win is at the **window-design** stage, not the
-relighting stage. Distilling the refinement into a small CNN *was* worth it —
-not for better pictures, but for making it continuous and real-time.
-
-Full detail, every measurement, and the limitations:
-**[reports/TECHNICAL_REPORT.md](reports/TECHNICAL_REPORT.md)** (v1) and
-**[reports/v2/TECHNICAL_REPORT_V2.md](reports/v2/TECHNICAL_REPORT_V2.md)** (v2).
+| [`tools/window/`](tools/window/) | the window and the chapel paintings: SDXL + the team ControlNet (`kaist_glass.py` regenerates the committed images exactly) |
+| [`controlnet/`](controlnet/) | the team ControlNet: weights, training code, data manifests ([`CONTROLNET.md`](CONTROLNET.md)) |
+| [`src/v2/`](src/v2/) | the renderer: SDF chapel, glass optics, sun and moon, the stills and the 24-hour film |
+| [`viewer2/`](viewer2/) | the live WebGL2 viewer: open `index.html` |
+| [`assets/chapel/`](assets/chapel/) | the SDXL chapel paintings |
+| [`media/`](media/) | the films |
+| [`writeup/`](writeup/), [`submission/`](submission/) | the write-up (LaTeX) and the poster, with the scripts that build them |
+| [`reports/kaist/`](reports/kaist/) | measurements and renders of the result |
+| [`src/`](src/) | base-project code: `sunsky.py` and `glass_asset.py` are used by `src/v2/`; `refine_sdxl.py` made the img2img baseline on the poster |
+| [`ideation/`](ideation/) | the base project's history: v1 viewer, v1 window and its code-drawn cartoon, v1 and v2 reports, an early write-up draft |
 
 ## Reproduce
 
+Full steps, commands and seeds: [README_KAIST.md](README_KAIST.md) ("Reproduce"). The shortest path to the results:
+
 ```bash
-conda activate creativegen        # torch 2.6.0+cu124, diffusers 0.31, python 3.10
-export HF_HOME=/path/to/hf-cache
-git clone https://github.com/selim-hk/sdxl-line-sketch-controlnet   # the ControlNet
-
-# v1
-python src/window_cartoon.py          # structure, before generation
-python src/generate_glass.py          # 27 SDXL candidates + scoring
-python src/glass_asset.py             # calibrated transmittance
-python src/verify_lighting.py         # lighting-geometry checks
-python src/render.py --mode cinematic --times 8.5 13.0 17.75 1.0
-python src/cycle.py                   # 24 h video
-
-# v2
-python src/v2/glass2.py               # physical glass material
-python src/v2/render2.py --width 1280 --passes
-python src/v2/export2.py              # viewer constants, generated from scene2.py
-python src/v2/cycle2.py               # 24 h video
-```
-
-`outputs/` is git-ignored; these commands regenerate it. One ~20 GiB GPU; peak
-12.4 GiB during SDXL, 3.9 GiB during v2 rendering.
-
-## Layout
-
-```
-src/        v1 — cartoon, SDXL generation, glass asset, sunsky, renderer, relighter
-src/v2/     v2 — glass optics, SDF chapel, renderer, viewer export
-viewer/     v1 self-contained WebGL demo
-viewer2/    v2 self-contained WebGL demo
-assets/     the generated window artwork and its structural description
-reports/    both technical reports, all figures, every metric as JSON
+pip install -r requirements.txt
+python tools/window/restore_glass_asset.py                                    # the final window -> outputs/
+python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920   # the four stills (42 s on an A100 slice)
+python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8
 ```
 
 ## Licensing
@@ -196,10 +69,3 @@ reports/    both technical reports, all figures, every metric as JSON
 See **[NOTICE.md](NOTICE.md)**. Generated images derive from SDXL Base 1.0, so
 CreativeML Open RAIL++-M terms follow them. **A code licence has not been chosen
 yet.**
-
-## Known limitations
-
-Browser frame rate on real GPU hardware is unmeasured (only software
-rasterisation was available). One clear-sky model, no cloud. The moon is an
-idealised full moon on the ecliptic. The v1 learned relighter is not valid for
-v2 and was deliberately not retrained — see §9 of the v2 report for why.
