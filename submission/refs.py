@@ -22,7 +22,8 @@ REFS = [
     ("sdedit", "C. Meng, Y. He, Y. Song, J. Song, J. Wu, J.-Y. Zhu, S. Ermon. SDEdit: Guided Image Synthesis and "
                "Editing with Stochastic Differential Equations. ICLR 2022."),
     ("openimages", "A. Kuznetsova et al. The Open Images Dataset V4. International Journal of Computer Vision 128:1956-1981, "
-                   "2020. Training photos: Open Images V7 train split, per-image CC BY 2.0."),
+                   "2020. Training photos: Open Images V7 train split, per-image CC BY 2.0: "
+                   "https://storage.googleapis.com/openimages/web/index.html."),
     ("diffusers", "P. von Platen et al. Diffusers: State-of-the-art diffusion models. https://github.com/huggingface/diffusers, 2022."),
     ("meeus", "J. Meeus. Astronomical Algorithms, 2nd ed. Willmann-Bell, 1998; NOAA Solar Calculator, "
               "https://gml.noaa.gov/grad/solcalc."),
@@ -57,7 +58,8 @@ REFS = [
                     "https://github.com/kemelbaymariyam/living-light (KAIST version: commit af403b6, merged as 63a4fe5); "
                     "fork: https://github.com/ab-rin/living-light."),
     ("narratives", "J. Pont-Tuset, J. Uijlings, S. Changpinyo, R. Soricut, V. Ferrari. Connecting Vision and Language "
-                   "with Localized Narratives. ECCV 2020. Captions used for ControlNet training (CC BY 4.0)."),
+                   "with Localized Narratives. ECCV 2020. Captions used for ControlNet training (CC BY 4.0): "
+                   "https://google.github.io/localized-narratives/."),
     ("claude", "Anthropic. Claude Code (AI coding assistant), https://claude.com/claude-code. Used to write and debug code "
                "and documentation; see Section 4.1."),
     ("xdog", "H. Winnem&ouml;ller, J. E. Kyprianidis, S. C. Olsen. XDoG: An eXtended difference-of-Gaussians compendium "
@@ -72,6 +74,9 @@ REFS = [
               "Music of the film's music version only (24 s excerpt, loudness-normalised, with fades)."),
     ("software", "Other software: imageio and imageio-ffmpeg with FFmpeg/libx264 (H.264 encoding of the films); Matplotlib "
                  "(figures); ReportLab (poster); TeX Live / pdfLaTeX (this write-up)."),
+    ("wikimedia", "Wikimedia Commons (https://commons.wikimedia.org): 92 photos used to train checkpoint A, the starting "
+                  "checkpoint of the team ControlNet. License: CC BY 2.5, 3.0 or 4.0 per photo; the captions are the photos' "
+                  "own file titles, licensed CC BY-SA 4.0."),
 ]
 IDX = {k: i + 1 for i, (k, _) in enumerate(REFS)}
 
