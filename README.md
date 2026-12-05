@@ -6,8 +6,8 @@
 
 | What | Where |
 |---|---|
-| Poster | [`submission/Team_{ID}_poster.pdf`](submission/) (course poster template) |
-| Write-up | [`submission/Team_{ID}_writeup.pdf`](submission/); LaTeX source in [`writeup/`](writeup/) |
+| Poster | [`submission/Team_06_poster.pdf`](submission/) (course poster template) |
+| Write-up | [`submission/Team_06_writeup.pdf`](submission/); LaTeX source in [`writeup/`](writeup/) |
 | What we changed for KAIST, and how to reproduce it | [`README_KAIST.md`](README_KAIST.md) |
 | The team-trained ControlNet: training, data, evaluation, and why it is needed | [`CONTROLNET.md`](CONTROLNET.md) and [`reports/kaist/controlnet_ablation.md`](reports/kaist/controlnet_ablation.md) |
 | Window and painting generation, self-contained | [`tools/window/`](tools/window/) |
@@ -16,7 +16,13 @@
 
 Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` and our team-trained line/sketch ControlNet, included in [`controlnet/`](controlnet/): weights, training code and data manifests, an exact copy of the release used (commit `f198951` of <https://github.com/selim-hk/sdxl-line-sketch-controlnet>).
 
----
+![KAIST, 1 February 2026: 08:30 morning, 12:30 midday, 18:30 evening prayer, 00:30 full-moon night](writeup/figures/fig_four.jpg)
+
+**Films** (24 s = 24 hours, 1920×1080, 60 fps, 08:00 to 07:59): [cinematic exposure](media/church_s3_feb01_24h_cinematic_music.mp4) · [with the clock](media/church_s3_feb01_24h_cinematic_clock_music.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed_music.mp4). **Live viewer:** open `viewer2/index.html` in a browser. Music: “Gregorian Chant” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.
+
+## The base project (before the KAIST version)
+
+*Everything below describes Living Light, the team's base project that the KAIST version extends. The base project's v1 drew the lead lines as a procedural cartoon and tried SDXL img2img relighting; the KAIST version uses neither: its window is generated from text and its light is computed. For the KAIST submission see [README_KAIST.md](README_KAIST.md).*
 
 **A generative stained-glass installation driven by the sun and the moon.**
 
@@ -167,7 +173,7 @@ reports/    both technical reports, all figures, every metric as JSON
 
 See **[NOTICE.md](NOTICE.md)**. Generated images derive from SDXL Base 1.0, so
 CreativeML Open RAIL++-M terms follow them. **A code licence has not been chosen
-yet** — pick one before making this repository public.
+yet.**
 
 ## Known limitations
 
