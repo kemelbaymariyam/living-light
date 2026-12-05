@@ -1,0 +1,22 @@
+# Living Light (KAIST version). Versions this submission was run with (Python 3.10, CUDA 12.4, one A100 20 GB).
+# Renderer + viewer data
+torch==2.6.0            # install the CUDA build: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+numpy==2.2.6
+scipy==1.15.3
+opencv-python==5.0.0
+pillow==12.3.0
+scikit-image==0.25.2
+# Window and chapel paintings (tools/window/sdxl_window.py): SDXL Base 1.0 + the team ControlNet
+diffusers==0.31.0
+transformers==4.46.3
+accelerate==1.15.0
+safetensors==0.8.0
+# Films (src/v2/cycle2.py H.264 writer, tools/film_clock.py)
+imageio==2.38.0
+imageio-ffmpeg==0.8.1
+# Submission figures, poster and write-up (submission/); the write-up also needs pdfLaTeX (TeX Live)
+matplotlib==3.10.9
+reportlab==5.0.1
+# Optional: headless viewer check (tools/viewer_headless.py) and the full-moon date search
+# moderngl
+# ephem

@@ -274,7 +274,32 @@ python tools/viewer_headless.py out/ 12.5 --date winter        # December solsti
 
 ## Reproduce
 
-Steps 1 and 2 run in the `infiniteworld` repository. The team ControlNet is read from `~/.cache/infiniteworld/sdxl-line-sketch-controlnet` (or the path in `INFINITEWORLD_CN_DIR`); the window's detail passes used this original release.
+Setup: Python 3.10 and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python` and `pillow`.
+
+```bash
+pip install -r requirements.txt
+export HF_HOME=~/.cache/huggingface                       # stabilityai/stable-diffusion-xl-base-1.0 is downloaded here
+git submodule update --init controlnet                    # team ControlNet, pinned to the release used (2.4 GB)
+```
+
+**A. The results, from the committed window and paintings** (no generative model needed):
+
+```bash
+python tools/window/restore_glass_asset.py                 # the final window -> outputs/v2/glass/church_s3/
+python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920   # the stills in reports/kaist/
+python src/v2/cycle2.py  --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8   # the 24-hour film
+xdg-open viewer2/index.html                                # the live viewer (already exported)
+```
+
+The stills match `reports/kaist/feb01_*.jpg`. They render in about 45 s; the 60 fps film takes about two hours on one A100.
+
+**B. Regenerating the window and the paintings with SDXL and the team ControlNet**, self-contained: see [`tools/window/README.md`](tools/window/README.md) (`sdxl_window.py`).
+
+**C. Why the ControlNet is needed:** `python tools/window/controlnet_ablation.py` (results in [`reports/kaist/controlnet_ablation.md`](reports/kaist/controlnet_ablation.md)).
+
+**D. The poster and write-up:** see [`submission/README.md`](submission/README.md).
+
+The commands below are the original runs that made the committed window and paintings. They use the team's `infiniteworld` sampler modules, which are not in this repository; `sdxl_window.py` replaces them. The team ControlNet was read from `~/.cache/infiniteworld/sdxl-line-sketch-controlnet` (or `INFINITEWORLD_CN_DIR`), and the window's detail passes used its original release.
 
 ```bash
 # 1. the window from text (infiniteworld; copies of the scripts are in tools/window/)
@@ -321,7 +346,7 @@ Before the windows were made from text, the window was guided by the Canny edges
 ## Credits
 
 - **Living Light** (chapel, PyTorch renderer, sun/moon model, WebGL viewer): the original project by GitHub user kemelbaymariyam.
-- **Team ControlNet:** selim-hk/sdxl-line-sketch-controlnet, original release (checkpoint `step-003459`), trained by our team on Open Images (CC BY 2.0).
+- **Team ControlNet** (trained by our team; architecture, data, training and evaluation in [CONTROLNET.md](CONTROLNET.md)): <https://github.com/selim-hk/sdxl-line-sketch-controlnet>, original release (checkpoint `step-003459`, commit `f198951`), trained on Open Images (CC BY 2.0).
 - **KAIST version** (window from text, glass asset, painted chapel, furnishings, carved frame, light shafts, candles, night vision, fixes above): this branch.
 
 Code licence: not chosen yet. See [NOTICE.md](NOTICE.md).

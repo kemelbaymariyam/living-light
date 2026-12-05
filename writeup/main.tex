@@ -1,170 +1,312 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[a4paper,margin=0.72in,columnsep=0.25in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{mathptmx}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{amsmath}
-\usepackage[font=small,labelfont=bf]{caption}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
-\setlength{\parskip}{0pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+% Living Light at KAIST -- AIC313 Fall 2026 write-up (course template: sections 1-5, <= 4 A4 pages before References)
+% Build: python ../make_latex.py   (writes team.tex and refs.tex from team.json / refs.py, runs pdflatex twice)
+% On Overleaf: upload the zip from out/, it already contains team.tex and refs.tex; edit team.tex there.
+\documentclass[10pt,a4paper]{article}
 
-\title{\vspace{-1.6em}\textbf{Living Light at KAIST: a stained-glass window generated from text,\\ lighting an SDXL-painted chapel for one day}\vspace{-0.4em}}
-\author{Team members (to fill in) \\ \small CreativeGen Challenge 2026, KAIST}
-\date{\vspace{-1.8em}}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}                      % Times, as in the course template
+\usepackage[a4paper,left=0.85in,right=0.85in,top=0.75in,bottom=0.75in,footskip=0.3in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\input{team.tex}                            % \TeamID, \Members, \Contributions
+
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titleformat{\section}{\fontsize{14}{17}\selectfont\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{0pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=2pt}
+\setlist{nosep,leftmargin=1.2em}
+\lstset{basicstyle=\ttfamily\scriptsize,backgroundcolor=\color[HTML]{F3F3F3},frame=none,columns=fullflexible,
+        keepspaces=true,showstringspaces=false,breaklines=true,xleftmargin=3pt,xrightmargin=3pt,
+        aboveskip=3pt,belowskip=3pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\cfoot{\footnotesize\color[HTML]{555555}Team \TeamID\quad|\quad AIC313 Fall 2026\quad|\quad page \thepage}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}   % "5. References" is a numbered section
+\newcommand{\code}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Living Light at KAIST: a stained-glass window generated from text, lit by the real sun and moon}}
 
 \begin{document}
-\maketitle
 
-\begin{abstract}
-\noindent We present a 24-hour film and a live browser viewer of a small chapel at KAIST. Its stained-glass window, frescoes, starry vault, floor, stone and altar cloths are all painted by SDXL base from text. Its light is computed, not painted: the real sun and full moon of 1 February 2026 shine through the generated glass and cast coloured pools on the floor, rays in the candle smoke at dawn and dusk, and a blue moonbeam at night. The window is generated from a text prompt, refined to 2816$\times$5632 with the team ControlNet conditioned on the window's \emph{own} edges, fitted to the opening, and converted into physically based glass. The chapel and its light transport extend our team's \emph{Living Light} renderer. No photograph, fine-tuning or manual compositing is used.
-\end{abstract}
+\begin{center}
+  {\fontsize{17}{21}\selectfont\bfseries Living Light at KAIST: A Stained-Glass Window Generated from Text,
+   Lit by the Real Sun and Moon\par}
+  \vspace{3pt}
+  {\fontsize{10.5}{13}\selectfont \Members\par Team ID: \TeamID\par}
+\end{center}
+\vspace{-6pt}
 
-\section{Idea}
-A stained-glass window is only half an image: the other half is the light it throws into the room, which changes with every hour and with the moon. We let a generative model make everything that is \emph{seen} (the glass and the painted surfaces) and let physics make everything that \emph{moves} (sun, moon, coloured light, shadows). The result is one fixed view of a chapel, lived through a whole day (Fig.~\ref{fig:teaser}). It builds on Living Light~\cite{livinglight}, our team's sphere-traced chapel with astronomical sun and moon, a PyTorch renderer and a WebGL viewer. This write-up covers what we added: the window, the painted chapel, the furnishings, and the light in the air.
+% ===========================================================================
+\section{Brief Description of the Visual Content}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_teaser.jpg}
-\caption{One day at KAIST, 1 February 2026 (full moon), rendered at 1920\,px. \textbf{08:30} morning: golden light crosses the smoke to the left wall. \textbf{12:30} midday: coloured rays fall through the nave onto the floor. \textbf{18:30} evening prayer: the wall sconces and the candlesticks by the altar light the frescoes. \textbf{00:30} the candles are out and the full moon, 71$^\circ$ high, throws a blue-white pool below the window.}
-\label{fig:teaser}
-\end{figure*}
+A small vaulted chapel stands on the KAIST campus (36.37\textdegree\,N, 127.36\textdegree\,E) on \textbf{1 February
+2026}, a real full-moon date. Its single round-arched stained-glass window shows the Madonna in golden rays, in ruby,
+cobalt, emerald and gold glass. The window, the faded fresco that runs round all four walls, the starry vault, the
+floor, the stone, the bronze and the altar cloths are all \textbf{painted by SDXL~\cite{sdxl,ldm} from text}; the
+window's fine detail is added with \textbf{our team-trained line/sketch ControlNet}~\cite{controlnet,teamcn}. The
+\textbf{light is not painted}: the sun and the full moon stand where astronomy puts them on that date, and their light is
+ray-traced through every piece of glass. Coloured pools cross the left wall, the floor and the right wall as the day
+passes; rays appear in the candle smoke at dawn and dusk; candles burn for evening prayer; after 22:00 the
+full moon throws the same window, about 300{,}000 times dimmer, as a blue-white pool seen in night vision
+(Fig.~\ref{fig:four}). The work is a 24-hour film and a live WebGL2 viewer with a time slider; it extends
+\emph{Living Light}~\cite{livinglight}, our team's sun-and-moon stained-glass renderer.
 
-\section{Within the rules}
-Table~\ref{tab:rules} lists what makes each part. Only SDXL base 1.0~\cite{sdxl} and the team line/sketch ControlNet~\cite{controlnet,teamcn} (trained on Open Images~\cite{openimages}, CC BY 2.0) generate images. There is no fine-tuning, LoRA or textual inversion. No photograph is used anywhere, as an input or as a guide. Geometry is code, and every image in the film is either an SDXL output or a render; crops, masks and edge maps are computed, never drawn.
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{fig_four.jpg}
+  \captionof{figure}{1 February 2026 at KAIST (offline renderer, 1920$\times$1080, cinematic exposure). 08:30:
+  low sun crosses the haze to the left wall. 12:30: coloured rays fall onto the
+  floor in front of the altar. 18:30: evening prayer; sconces and candlesticks light the frescoes. 00:30: the full moon,
+  71\textdegree\ high, throws a blue-white pool below the window.}
+  \label{fig:four}
+\end{center}
 
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{@{}p{0.31\columnwidth}p{0.22\columnwidth}X@{}}
+% ===========================================================================
+\section{Technical Details}
+
+The rule of the project is \textbf{generate what is seen, compute what moves}: generative models make the window and the
+painted surfaces; physics makes the sun, the moon and every coloured beam. Only SDXL Base 1.0 and our own ControlNet
+generate images; there is no fine-tuning of SDXL, no LoRA, no photograph and no manual compositing.
+
+\subsection{Our team-trained line/sketch ControlNet}
+
+\noindent
+\begin{minipage}[t]{0.63\linewidth}
+  \vspace{0pt}
+  The ControlNet is the learned module our team added to SDXL. It is a full SDXL ControlNet~\cite{controlnet}
+  (1.25\,B parameters, diffusers~\cite{diffusers} \code{ControlNetModel}) initialised as a copy of SDXL's UNet encoder
+  (\code{from\_unet}) and trained by us while SDXL stays frozen. It makes SDXL follow the main lines of a line drawing
+  or an edge map across styles. No downloaded ControlNet, adapter or LoRA was used or fine-tuned from.
+
+  \textbf{Data.} 38{,}074 photographs from the Open Images V7 train split~\cite{openimages}, each CC\,BY\,2.0 with
+  per-image attribution, captioned by human-written Localized Narratives~\cite{narratives} (CC\,BY\,4.0). Images were deduplicated (pHash/dHash) against all held-out sets, and captions
+  mentioning drawings, paintings or renderings were excluded.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.345\linewidth}
+  \vspace{0pt}
+  \includegraphics[width=\linewidth]{fig_cn.jpg}
+  \captionof{figure}{A code-drawn line drawing and SDXL + our ControlNet with an anime-style prompt (seed 190).}
+  \label{fig:cn}
+\end{minipage}
+
+\textbf{Conditions} are computed on the fly by classical image processing, so the model learns to follow sparse,
+imperfect lines rather than exact photo edges: 40\% Canny~\cite{canny} (four threshold pairs, optional blur), 30\%
+binarised XDoG~\cite{xdog}, and 30\% sketch-like maps (small components removed, 0--40\% of lines dropped, 1--3\,px
+thickening, $\le$1.4\% affine jitter).
+
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\bfseries}p{0.15\linewidth}p{0.81\linewidth}@{}}
 \toprule
-Part & Made by & Inputs \\
-\midrule
-Window painting & SDXL base & text prompt only \\
-Window detail ($\times$2, $\times$4) & SDXL + team ControlNet & the SDXL painting and its own Canny edges \\
-Frescoes, vault, floor, stone, bronze, altar cloths & SDXL base & text prompts only \\
-Lead, border, crop & image processing & the SDXL painting \\
-Chapel, frame, altar, candlesticks, sconces & code (geometry) & none \\
-Light, rays, glow, flames, night & renderer & real sun and moon \\
+Stage 1 & 100{,}000 images at 512$\times$512 (38{,}074 unique photos), 32 images per update \\
+Stage 2 & 4{,}008 images at 1024$\times$768 / 768$\times$1024 (3{,}600 photos, never upscaled), 12 images per update \\
+Objective & $\epsilon$-prediction MSE; timesteps 50\% uniform + 50\% cubic high-noise-biased~\cite{t2iadapter}; 50\% empty
+  prompts so classifier-free guidance keeps working \\
+Optimiser & AdamW 8-bit~\cite{dettmers}, lr $10^{-5}$, 500-update warm-up, weight decay 0.01, gradient clip 1.0, fp32
+  master weights; SDXL UNet frozen in bf16, VAE latents and text embeddings cached \\
+Run & one 20\,GB A100 vGPU, $\approx$13 images/s at 512\,px; kept step 3{,}459 (104{,}008 images seen), chosen by
+  the locked control score below plus visual review \\
 \bottomrule
-\end{tabularx}
-\caption{What makes each part of the film.}
-\label{tab:rules}
-\end{table}
+\end{tabular}}
+\captionof{table}{Training of the team ControlNet (full log and per-image attribution in its repository~\cite{teamcn}).}
+\label{tab:cn}
+\end{center}
 
-\section{The window}
-\textbf{Generation.} SDXL base paints the window from noise at 704$\times$1408 (30 steps, CFG 6.5, seed 3, picked from four) with the prompt \emph{``a gothic church window: saints and angels in flowing robes under arches, a dove and rays of light, deep ruby red, cobalt blue, emerald green and gold glass, front view of one single tall stained glass window with a round arched top, the window fills the whole image, heavy black lead came \dots''} (Fig.~\ref{fig:window}a).
+\textbf{Evaluation.} A probe set locked by SHA-256 holds 8 held-out photos (as Canny and as XDoG), 6 code-drawn line
+drawings and one team photo. The \emph{control score} is the mean of [edge F1(output, its own guide) $-$ edge F1(output,
+an unrelated guide)], comparing Canny of the output with the thinned~\cite{zhangsuen} guide at 3\,px tolerance, so a
+model that ignores the guide scores 0. Plain SDXL scores $-0.002\pm0.008$; our ControlNet scores
+$\mathbf{+0.333\pm0.009}$ (6 seed sets; held-out photos $+0.372$, drawings $+0.219$). All 6 drawings and about 14 of 16
+held-out photo guides visibly follow their main lines. Very sparse, dark guides are
+followed weakly.
 
-\textbf{Detail.} Two passes of Lanczos $\times$2 followed by one joint SDEdit~\cite{sdedit} pass over overlapping 1024-pixel windows (MultiDiffusion~\cite{multidiffusion}), at strength 0.50 and then 0.45. The team ControlNet (conditioning scale 0.8 for the first 80\% of the steps) holds the lead lines and the composition, and an ILVR-style~\cite{ilvr} low-pass lock keeps each pane's colour. The ControlNet's condition is the Canny edge map (100/200, specks under 30\,px removed) of the window's \emph{own} SDXL painting (Fig.~\ref{fig:window}b). The prompt asks for grisaille on faces, hands and drapery (Fig.~\ref{fig:window}c).
+\textbf{Use in this work.} It holds the window's lead lines during the up-scaling passes (Section~2.2, Fig.~\ref{fig:abl});
+in the base Living Light it generated the window from a procedurally drawn lead cartoon.
 
-\textbf{Fitting the opening.} The opening is a semicircle on a rectangle, but the painting has its own arch with a plain blue band and corner figures around it. A naive crop leaves that band as a dead strip at the top. We detect the band (blue-dominant, low local texture) and search for the largest semicircle that stays clear of it; the crop has $w/h = 0.45$, giving a 2.115$\times$4.70\,m window (Fig.~\ref{fig:window}d).
+\subsection{The window: from text to glass}
 
-\textbf{From painting to glass.} The painting's own dark lines are its lead and painted grisaille: at or below sRGB luminance 22 the glass is opaque, at or above 58 it is clear, smoothstepped between and area-averaged from full resolution so edges are anti-aliased. A glazier's border closes the window: a dark came, a band of the painting's deepest blue cut into leaded pieces, and an inner came. Transmittance follows Living Light's physical split: chromaticity from the painting, density from saturation (0.88 for pale to 0.42 for deep glass), $\times$0.916 for two air--glass interfaces and the painting's fine mottle. Wavy-glass normals come from its fine luminance relief. The texture is 2048\,px wide.
+\textbf{Generation.} SDXL paints the window from noise at 704$\times$1408 (30 steps, CFG 6.5, ControlNet scale 0) from
+the text \emph{``a gothic church window: saints and angels in flowing robes under arches, a dove and rays of light, deep
+ruby red, cobalt blue, emerald green and gold glass, \dots\ heavy black lead came between every piece of glass''}; the
+team picked seed 3 of four (Fig.~\ref{fig:window}a). \textbf{Detail.} Two passes, each a Lanczos $\times$2 followed by one
+joint SDEdit~\cite{sdedit} pass over overlapping 1024-px windows (MultiDiffusion~\cite{multidiff}), at strength 0.50 then
+0.45, give 2816$\times$5632. Our ControlNet (scale 0.8 for the first 80\% of the steps) is conditioned on the Canny edges
+(100/200, specks under 30\,px removed) of the window's \emph{own} SDXL painting (Fig.~\ref{fig:window}b), and an
+ILVR-style~\cite{ilvr} low-pass lock keeps each pane's colour until 70\% of the steps; the prompt asks for painted
+grisaille on faces, hands and drapery (Fig.~\ref{fig:window}c).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_window_pipeline.jpg}
-\caption{The window. (a) SDXL from text. (b) Canny edges of (a), the ControlNet condition for the detail passes. (c) Detail of the $\times$4 result (2816$\times$5632). (d) The glass asset: cropped to the largest semicircle clear of the painted blue band, with a leaded border.}
-\label{fig:window}
+\textbf{Why the ControlNet is needed.} SDXL paints at about one megapixel, so its 704$\times$1408 window is too soft for a
+1920-px view: faces smear and the lead blurs (Fig.~\ref{fig:abl}A). Repainting tiles at strength 0.45--0.50 adds the
+missing detail, but without the ControlNet each tile also repaints the content: the figure gets new hair, pose and
+hands, new figures appear above her, and the lead moves (B). With our ControlNet on the window's own edges the design
+is kept while nearly the same detail is added (C). On one regenerated window (\code{controlnet\_ablation.py}), lead lines
+kept rise from 78\% to 85\%, new or moved lines fall from 30\% to 24\%, and colour drift falls from 11.6 to 10.6, for
+3.9$\times$ instead of 4.4$\times$ added fine detail. (The floor light pools of the three look alike at the camera's distance.)
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.60\linewidth]{fig_ablation.jpg}
+  \caption{The same window detailed three ways (crop of the 2816$\times$5632 result). A: SDXL only, upscaled. B: the two
+  detail passes without the ControlNet. C: the same passes with our ControlNet: the recipe used. Lead kept / new lines:
+  lines of the SDXL painting still present / lines not in it (3\,px tolerance); detail: mean $|\nabla^2|$ relative to A;
+  drift: mean colour change from A after a 16-px blur.}
+  \label{fig:abl}
 \end{figure}
 
-\section{The painted chapel}
-\textbf{Paintings.} Every surface is an SDXL painting from a text prompt (Fig.~\ref{fig:paint}), made in one joint MultiDiffusion pass (128-latent windows, stride 96):
-\begin{itemize}\setlength\itemsep{0pt}
-\item one faded medieval fresco strip of 12288$\times$1024 that wraps round all four walls without a seam (circular windows);
-\item an ultramarine vault with gilded stars, mapped by arc length along the pointed vault so it does not streak;
-\item limestone floor and dressed stone;
-\item aged bronze;
-\item a crimson velvet altar frontal with one gold cross, generated as a single window (two windows painted two crosses);
-\item a linen altar top.
-\end{itemize}
-Each painting is scaled so its mean linear luminance matches the albedo the renderer was calibrated for.
-
-\textbf{Geometry.} We added, as signed-distance geometry in code:
-\begin{itemize}\setlength\itemsep{0pt}
-\item a carved frame swept round the opening (a 0.34$\times$0.14\,m band, a roll moulding, a hood moulding, and a 1.8\,cm rebate so the glass sits in a groove);
-\item a stone altar under the window;
-\item two candlesticks on the step;
-\item six candle sconces, one on each pilaster.
-\end{itemize}
-Their surfaces use the paintings above. Stone joints (nine voussoirs round the arch, courses up the jambs) are drawn on the stone painting.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_chapel_paintings.jpg}
-\caption{SDXL paintings for the chapel, all from text: part of the wall fresco strip, the vault, the altar frontal, the linen top, bronze and stone.}
-\label{fig:paint}
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.52\linewidth]{fig_window.jpg}
+  \caption{The window. (a) SDXL from text. (b) Canny edges of (a), the ControlNet condition. (c) Detail of the
+  $\times$4 result. (d) The glass asset: cropped to the largest semicircle clear of the painted blue band, with a
+  leaded border.}
+  \label{fig:window}
 \end{figure}
 
-\section{Light}
-\textbf{One date that shows everything.} The chapel stands at KAIST (36.37$^\circ$N, 127.36$^\circ$E). Living Light's moon is an idealised full moon, so we chose a date with a real one. For a south window, low golden sun (winter) and a low full moon (summer) exclude each other, because the full moon stands opposite the sun. Table~\ref{tab:moon} compares 2026 full moons for our opening (PyEphem~\cite{pyephem}). Only 1--2 February has golden low sun, wide midday rays (sun 37$^\circ$), and a full moon through the glass (22:00--03:15, 71$^\circ$, up to 61\% of the window clear in the model).
+\textbf{Fitting the opening.} The opening is a semicircle on a rectangle; the painting has its own arch inside a plain
+blue band. We detect the band (blue-dominant, low texture) and search for the largest semicircle clear of it. The crop
+has $w/h=0.45$, which fixes the window at 2.115$\times$4.70\,m (Fig.~\ref{fig:window}d). \textbf{From painting to glass.}
+The painting's own dark lines become lead and grisaille: at or below sRGB luminance 22 the glass is opaque, at or above
+58 it is clear, smoothstepped between and area-averaged from full resolution, so edges are anti-aliased. A glazier's
+border closes the window (outer came, a band of the painting's deepest blue cut into leaded pieces, inner came).
+Transmittance takes its \emph{chromaticity} from the painting and its \emph{density} from saturation (0.88 pale to 0.42
+deep), $\times$0.916 for two air--glass interfaces and the painting's fine mottle; wavy-glass normals come from its fine
+luminance relief. The glass texture is 2048\,px wide and mip-mapped.
 
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Full moon 2026 & low sun & noon sun & moon in glass & beam reach \\
-\midrule
-24 Dec & 3.5 h & 30$^\circ$ & 1.25 h, 15\% & 0.7 m \\
-\textbf{1--2 Feb} & \textbf{3.0 h} & \textbf{37$^\circ$} & \textbf{4.5 h, 53\%} & \textbf{1.4 m} \\
-3 Mar$^\dagger$ & -- & 47$^\circ$ & 7.5 h, 77\% & 2.9 m \\
-27 Sep & -- & 52$^\circ$ & 7.75 h, 79\% & 3.1 m \\
-\bottomrule
-\end{tabular}
-\caption{Hours of low sun (below 15$^\circ$, over 25\% of the window clear), noon sun altitude, hours of moonlight through the glass with the best clear fraction, and how far the moonbeam reaches into the room. $^\dagger$Total lunar eclipse that night.}
-\label{tab:moon}
-\end{table}
+\subsection{The chapel: code geometry, SDXL paintings}
 
-\textbf{Rays.} Single scattering is marched along every camera ray (64 jittered steps). At each step the light is what crossed the glass and cleared the 0.6\,m deep reveal, so every pane draws its own coloured shaft. The phase function is Henyey--Greenstein~\cite{hg} with $g=0.45$.
+The chapel (11.2\,m deep, 6.4\,m wide, pointed vault 6.4\,m high, walls 0.6\,m thick) is a signed-distance function
+sphere-traced~\cite{hart} identically in PyTorch~\cite{pytorch} and GLSL. We added, as SDF geometry: a carved frame swept
+round the opening (0.34$\times$0.14\,m band, roll and hood mouldings, a 1.8\,cm rebate so the glass sits in a groove), a
+stone altar, two candlesticks on the step and six sconces, one on each pilaster. Every surface is an SDXL painting made
+from text in one joint MultiDiffusion pass (128-latent windows, stride 96): a 12288$\times$1024
+fresco strip that wraps round all four walls without a seam, an ultramarine vault with gilded stars mapped by arc length
+along the vault, limestone floor, dressed stone, aged bronze, a crimson altar frontal with one gold cross and a linen
+top.
 
-The air holds dust (0.026\,m$^{-1}$) and candle smoke (up to 0.16\,m$^{-1}$, weighted by $1-\mathrm{smoothstep}(-2^\circ,24^\circ,\text{sun altitude})$). Two octaves of value noise, drifting upward through the day, make the smoke uneven, so rays break into wisps. Each step looks back along a slightly different direction within 0.02\,rad, because the glass spreads the beam; the edges soften with distance. The smoke schedule is a stated scene choice: with dust alone only the midday beam shows, because it comes toward the camera, while dawn, dusk and moon beams are seen side-on or steeply. The glass also scatters about 38\% of the light in every direction; we model it as 4$\times$8 Lambertian patches of the window and add their glow in the air.
 
-\textbf{Candles.} Candles burn for evening prayer (16:45--21:30), are lit in daylight and put out over 45 minutes, and are out while the moon shines in; the moonlit night runs straight into dawn. Each flame is a point light (1.5\,cd on the step, 0.6\,cd on the walls) with soft shadows and bounce light, plus a halo in the smoke and a small teardrop flame of about 12\,000\,cd/m$^2$. A lit candle gives about a thousand times the full moon's light in the room, so the exposure meters the candles as a camera would.
+\subsection{Sun, moon and date}
 
-\textbf{Night.} Moonlight is reddish sunlight, but it looks blue-white because rods take over at night. The tone mapper shifts dim pixels toward rod luminance ($0.362Z + 1.182Y - 0.366X$~\cite{larson}), shown in a moonlit blue, with strength $0.9\,\mathrm{smoothstep}(-2^\circ,-12^\circ,\text{sun altitude})$. Bright pixels, such as the window, keep their colour.
+\noindent
+\begin{minipage}[t]{0.40\linewidth}
+  \vspace{0pt}
+  \includegraphics[width=\linewidth]{fig_sunmoon.png}
+  \captionof{figure}{Altitude and direct illuminance on the window plane (project's \code{sunsky.py}); dashed lines
+  mark Fig.~\ref{fig:four}.}
+  \label{fig:sunmoon}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}
+  \vspace{0pt}
+  \raggedright
+  The sun follows the NOAA/Meeus formulation~\cite{meeus}; the moon is an idealised full moon opposite the sun. Direct
+  light uses the Kasten--Young air mass~\cite{kasten} with Meinel attenuation~\cite{meinel}, and per-channel Rayleigh
+  extinction reddens a low sun. The resulting sun-to-moon ratio, about $3\times10^{5}{:}1$, is never altered.
+  \textbf{The date is a design decision.} For a south window at 36.4\textdegree\,N, low golden winter sun and a high
+  full moon through the glass exclude each other. Comparing the 13 full moons of 2026 (PyEphem~\cite{tools}) for our
+  opening, only 1--2 February gives low sun all day (37\textdegree\ at noon), side-wall rays at dawn and dusk, and a
+  full moon through the glass from 22:00 to 03:15 at 71\textdegree.
+\end{minipage}
 
-\section{Image quality}
-\begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{Window.} The glass texture is mip-mapped, sampled one level sharper than its footprint, and each pixel blends glass and lead by coverage, so lead lines neither alias nor pixelate.
-\item \textbf{Bounce light.} The pixel-to-patch bounce gather uses the disc form factor $A/(\pi r^2 + A)$~\cite{wallace} instead of $1/r^2$, which had printed bright dots next to the wall patches.
-\item \textbf{Speed.} Caching the SDF's constant boxes made scene evaluation about six times faster.
-\item \textbf{Viewer.} The WebGL viewer mirrors the offline renderer; we check it headless (moderngl/EGL) against it.
-\end{itemize}
+\subsection{Light transport}
 
-\section{Use of Claude Code}
-Following the course's guidance on AI use, the team decided the scene design: which objects the chapel holds (the carved window frame, the altar, candlesticks on the step, candle sconces on the walls), roughly where they stand and how large they are, the date, and the look of the light. We reviewed the code and every render, and confirmed or changed each choice. Claude Code (an LLM coding assistant) implemented the design: the signed-distance geometry, the renderer and viewer changes, and the generation and asset scripts. It proposed options and exact parameters for the team to accept or reject; for example, a red sanctuary lamp it suggested was removed. It also drafted the SDXL text prompts, and the team picked among the generated images. No image, mesh or layout was produced by an LLM; every image in the film comes from SDXL or the renderer.
+For every shaded point the ray toward the sun or moon is traced back to the window plane and multiplied by the glass
+transmittance at the crossing point $\mathbf{x}_w$; it must also clear the 0.6\,m stone reveal:
+\begin{equation}
+  E(\mathbf{x}) = E_{\mathrm{sun|moon}}\cdot T_{\mathrm{glass}}(\mathbf{x}_w)\cdot\max(0,\mathbf{n}\cdot\mathbf{l})\cdot V(\mathbf{x}).
+\end{equation}
+\textbf{Soft shadows} sample the solar/lunar disc. \textbf{Interreflection} is patch radiosity~\cite{goral} gathered with
+the disc form factor $\cos\theta\cos\theta' A/(\pi r^2+A)$~\cite{wallace}; the floor is a rough dielectric with Schlick
+Fresnel~\cite{schlick} and Smith-GGX masking~\cite{walter}. \textbf{Rays} are single scattering along each camera ray (64
+jittered steps, Henyey--Greenstein $g=0.45$~\cite{hg}) through the same glass/reveal test, so every pane draws its own
+coloured shaft. The air holds dust (0.026\,m$^{-1}$) and candle smoke (up to 0.16\,m$^{-1}$ while the sun is below about
+24\textdegree), made uneven by two octaves of drifting value noise so the rays break into wisps; each step looks back
+within 0.02\,rad, so shaft edges soften with distance. The glass also scatters about 38\% of the beam in every direction,
+modelled as 4$\times$8 Lambertian window patches whose glow is added in the air. \textbf{Candles} burn for evening prayer
+(16:45--21:30) and are put out over 45\,min on a logarithmic curve before the moon shines in: point lights of 1.5\,cd (step) and
+0.6\,cd (sconces), $\sim$1850\,K, with soft shadows, bounce light, a halo in the smoke and a small flame of
+$\sim$12{,}000\,cd/m$^2$. \textbf{Night vision:} below the horizon the tone mapper blends dim pixels toward rod
+luminance $0.362Z+1.182Y-0.366X$~\cite{larson}, shown moonlit blue, while bright pixels such as the window keep their
+colour.
 
-\section{Results and limitations}
-The film runs 24\,s for 24\,h at 1920$\times$1080 and 60\,fps, in two versions: cinematic exposure (adapting like a camera) and fixed exposure (physically comparable across the day). It renders in about two hours on one A100 slice. The browser viewer renders the same chapel live at any time and date.
+\subsection{Real time, verification, and why the light is computed}
 
-\textbf{Limitations.}
-\begin{itemize}\setlength\itemsep{0pt}
-\item Living Light's moon is always full, so we picked a real full-moon date rather than modelling phases.
-\item The smoke and candle schedules are scene choices, not measurements.
-\item The camera is fixed.
-\item At midday the altar is backlit, so its crimson frontal reads dark.
-\item The chapel geometry is hand-written code; only its surfaces are generated.
-\end{itemize}
+The WebGL2 viewer re-implements the scene in one fragment shader, checked headless with ModernGL~\cite{tools}. The four stills of Fig.~\ref{fig:four}
+take 42\,s on one A100 slice; the 60-fps 24-hour film about two hours. We generate the appearance but not the light because, in the base project, refining each physical frame with SDXL
+img2img + our ControlNet eroded the projected glass pattern monotonically with strength (pattern retained: 87\% at 0.22,
+71\% at 0.32, 25\% at 0.60), while the architecture stayed pinned.
 
-\small
-\begin{thebibliography}{99}\setlength\itemsep{0pt}
-\bibitem{livinglight} Living Light: a generative stained-glass installation driven by the sun and the moon. Team repository, \url{https://github.com/kemelbaymariyam/living-light}, 2026.
-\bibitem{sdxl} D.~Podell et al. SDXL: Improving latent diffusion models for high-resolution image synthesis. arXiv:2307.01952, 2023.
-\bibitem{controlnet} L.~Zhang, A.~Rao, M.~Agrawala. Adding conditional control to text-to-image diffusion models. ICCV, 2023.
-\bibitem{teamcn} Team line/sketch ControlNet for SDXL. \url{https://github.com/selim-hk/sdxl-line-sketch-controlnet}, 2026.
-\bibitem{openimages} A.~Kuznetsova et al. The Open Images Dataset V4. IJCV, 128:1956--1981, 2020.
-\bibitem{sdedit} C.~Meng et al. SDEdit: Guided image synthesis and editing with stochastic differential equations. ICLR, 2022.
-\bibitem{multidiffusion} O.~Bar-Tal, L.~Yariv, Y.~Lipman, T.~Dekel. MultiDiffusion: Fusing diffusion paths for controlled image generation. ICML, 2023.
-\bibitem{ilvr} J.~Choi et al. ILVR: Conditioning method for denoising diffusion probabilistic models. ICCV, 2021.
-\bibitem{pyephem} B.~Rhodes. PyEphem: astronomy library for Python. \url{https://rhodesmill.org/pyephem/}.
-\bibitem{hg} L.~G.~Henyey, J.~L.~Greenstein. Diffuse radiation in the galaxy. Astrophysical Journal, 93:70--83, 1941.
-\bibitem{larson} G.~W.~Larson, H.~Rushmeier, C.~Piatko. A visibility matching tone reproduction operator for high dynamic range scenes. IEEE TVCG, 3(4):291--306, 1997.
-\bibitem{wallace} J.~R.~Wallace, K.~A.~Elmquist, E.~A.~Haines. A ray tracing algorithm for progressive radiosity. SIGGRAPH, 1989.
-\end{thebibliography}
+% ===========================================================================
+\section{Artistic and Visual Design Considerations}
+
+\textbf{Time is the medium.} The piece is not one image but a day: the same glass writes a warm pattern at noon, long
+golden rays at dawn and dusk and a faint blue one at midnight, so the window becomes an instrument read by the sky. \textbf{A window that throws light.}
+Of four generated church windows the team chose the Madonna in golden rays: its radiating gold carries the idea of light
+entering the room, and its jewel tones make the coloured pools legible on pale stone. \textbf{A warm room for a cool
+window.} The faded fresco, the gold-starred ultramarine vault and the crimson altar frontal give a warm counterpoint to
+the blue-dominant glass; a glazier's blue border and the carved frame make the window read as made, not pasted.
+\textbf{Atmosphere with a cause.} Visible rays need something in the air, so instead of decorative god-rays the candles
+of evening prayer supply warm light and smoke, and they are out at night so the moonbeam is not drowned. \textbf{Editing.} A red sanctuary lamp and a two-cross altar frontal were rejected.
+
+% ===========================================================================
+\section{How to Reproduce Experiments}
+
+Code and data: \url{https://github.com/kemelbaymariyam/living-light} (\code{README\_KAIST.md}, ``Reproduce''); the team
+ControlNet's weights, training code and per-image data manifests are the submodule \code{controlnet/}, pinned to the
+release used~\cite{teamcn} (\code{CONTROLNET.md}). Environment:
+Python 3.10, PyTorch 2.6 (CUDA 12.4), diffusers, transformers, OpenCV~\cite{opencv}, NumPy~\cite{numpy},
+SciPy~\cite{scipy}, scikit-image~\cite{skimage} (\code{requirements.txt}); one GPU with about 20\,GiB. The final window
+and paintings are committed, so the results reproduce without any generative model (A); \code{sdxl\_window.py}
+regenerates them with SDXL and the team ControlNet from this repository alone (B).\footnote{The committed window was made by the team's earlier sampler with the same prompts and settings; \code{sdxl\_window.py} re-implements it, so a seed gives a new painting of the same design.}
+\begin{lstlisting}
+pip install -r requirements.txt;  git submodule update --init controlnet     # team ControlNet, pinned release
+# A. results: final window -> outputs/; stills of Fig. 1 (45 s); 24-hour film (2 h); live viewer: viewer2/index.html
+python tools/window/restore_glass_asset.py;  python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
+python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8
+# B. window from text -> own edges -> x2, x4 detail with the team ControlNet -> glass; paintings (tools/window/README.md)
+python tools/window/sdxl_window.py gen-text --seeds 3;  python tools/window/sdxl_window.py own-guide church-s3.png
+python tools/window/sdxl_window.py hires church-s3.png --guide church-s3-guide.png --strength 0.50     # then x2 -> x4 at 0.45
+python tools/window/kaist_light_asset.py --project . --lead paint --art church-s3-x4.png --design church_s3 --crop 248,522,2548,5632
+# C. ControlNet ablation (Fig. 3, 4 min): python tools/window/controlnet_ablation.py;  D. this write-up, poster: submission/README.md
+\end{lstlisting}
+
+\subsection{Use of AI tools and authorship of the scene layout}
+
+We used Claude Code~\cite{claude} as a programming assistant. \textbf{The team decided the scene design}: which objects
+the chapel holds (one window, carved frame, altar, step candlesticks, wall sconces), roughly where and how large, the date
+and the look of the light. Claude Code implemented it (SDF geometry, renderer and viewer, generation scripts) and proposed
+exact values (below), which the team accepted or rejected after reviewing code and renders (e.g.\ a red
+sanctuary lamp it suggested was removed); it drafted the SDXL prompts, the team picked among the images, and it helped
+write this documentation. No image, texture, mesh or layout was produced by an LLM.
+
+{\small\textbf{Layout} (\code{src/v2/scene2.py}; proposed by Claude Code, confirmed by the team): room 11.2\,m deep
+$\times$ 6.4\,m wide, vault apex 6.4\,m; window 2.115$\times$4.70\,m round arch, centred, sill 0.70\,m, frame band 0.34\,m;
+step 1.70\,m deep, 0.32\,m high; altar 1.50$\times$0.62$\times$0.92\,m, 0.95\,m from the window wall; candlesticks at
+$\pm$1.80\,m, 0.55\,m from the wall; a sconce on each of six pilasters, 2.05\,m high; camera eye (0.80, 1.58, 9.60)\,m
+toward (0.22, 2.56, 0.60)\,m, 70\textdegree\ field of view.\par}
+
+\textbf{Acknowledgements.} \Contributions
+
+% ===========================================================================
+\section{References}
+{\small
+\input{refs.tex}
+}
 
 \end{document}

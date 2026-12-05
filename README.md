@@ -2,6 +2,22 @@
 
 > **KAIST version (this branch):** a church window generated from text, lighting an SDXL-painted chapel at KAIST for one day. See [README_KAIST.md](README_KAIST.md) and the write-up in [writeup/](writeup/).
 
+## KAIST AIC313 submission
+
+| What | Where |
+|---|---|
+| Poster | [`submission/Team_{ID}_poster.pdf`](submission/) (course poster template) |
+| Write-up | [`submission/Team_{ID}_writeup.pdf`](submission/); LaTeX source in [`writeup/`](writeup/) |
+| What we changed for KAIST, and how to reproduce it | [`README_KAIST.md`](README_KAIST.md) |
+| The team-trained ControlNet: training, data, evaluation, and why it is needed | [`CONTROLNET.md`](CONTROLNET.md) and [`reports/kaist/controlnet_ablation.md`](reports/kaist/controlnet_ablation.md) |
+| Window and painting generation, self-contained | [`tools/window/`](tools/window/) |
+| Python packages | [`requirements.txt`](requirements.txt) |
+| Building the poster and write-up | [`submission/README.md`](submission/README.md) |
+
+Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` and our team-trained line/sketch ControlNet, included as the submodule [`controlnet/`](controlnet/) (<https://github.com/selim-hk/sdxl-line-sketch-controlnet> at the release used, `f198951`). Clone with `git clone --recurse-submodules`, or run `git submodule update --init controlnet`.
+
+---
+
 **A generative stained-glass installation driven by the sun and the moon.**
 
 A gothic chapel with one tall stained-glass window. The window's artwork is

@@ -11,3 +11,10 @@ __pycache__/
 # Editor / OS
 .DS_Store
 *.swp
+
+# LaTeX build files (the submitted PDF is copied to submission/)
+writeup/*.aux
+writeup/*.log
+writeup/*.out
+writeup/main.pdf
+submission/*.zip
