@@ -124,7 +124,13 @@ def figure(m):
 
 
 if __name__ == "__main__":
-    base, guide = generate()
+    if "--generate-only" in sys.argv:            # child process: SDXL + ControlNet, freed on exit
+        generate()
+        sys.exit(0)
+    # generate in a separate process so the GPU memory of SDXL + ControlNet (~15 GB) is released before the
+    # light renders below start (on a 20 GB GPU they would not fit side by side)
+    subprocess.run([sys.executable, __file__, "--generate-only"], check=True)
+    base, guide = OUT / "church-s3.png", OUT / "church-s3-guide.png"
     m = metrics(guide)
     glass_and_light()
     (OUT / "metrics.json").write_text(json.dumps(m, indent=1))
