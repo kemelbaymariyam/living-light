@@ -70,7 +70,10 @@ LOCK = {
 
 def checksum(path):
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        h = hashlib.sha256()                              # (hashlib.file_digest needs Python 3.11)
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+        return h.hexdigest()
 
 
 def verify(folder=CACHE):
