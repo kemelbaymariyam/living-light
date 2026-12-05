@@ -20,6 +20,28 @@ Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` 
 
 **Films** (24 s = 24 hours, 1920×1080, 60 fps, 08:00 to 07:59): [cinematic exposure](media/church_s3_feb01_24h_cinematic_music.mp4) · [with the clock](media/church_s3_feb01_24h_cinematic_clock_music.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed_music.mp4). **Live viewer:** open `viewer2/index.html` in a browser. Music: “Gregorian Chant” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.
 
+## How the project got here
+
+1. **Ideation: the base project (Living Light v1, v2).** The window's lead lines were drawn procedurally as a cartoon
+   (326 glass cells) and SDXL with our ControlNet painted inside them; a ray tracer written from scratch computed the
+   light. We also tried repainting each lit frame with SDXL img2img: the more it repaints, the more of the
+   projected light pattern it loses, so the light stayed physical. v2 rebuilt the room as a vaulted SDF chapel
+   with physical glass optics and a live WebGL2 viewer.
+2. **The KAIST version (this submission).** To fit the CreativeGen rules, everything visible has to come from the
+   generative pipeline, so the code-drawn cartoon was dropped: SDXL paints the window from text (seed 3 of 4), our
+   ControlNet only follows that painting's own edges while adding ×4 detail, and every chapel surface is an SDXL
+   painting. The light is still computed, now for KAIST's location on 1 February 2026.
+
+| Folder | Stage | Used for the KAIST result |
+|---|---|---|
+| `tools/window/`, `controlnet/` | KAIST | yes: the window and chapel paintings; the team ControlNet |
+| `src/v2/`, `viewer2/` | v2, extended for KAIST | yes: renderer, stills, film, live viewer |
+| `assets/chapel/` | KAIST | yes: the SDXL chapel paintings |
+| `media/`, `writeup/`, `submission/`, `reports/kaist/` | KAIST | films, write-up, poster, measurements |
+| `src/` | v1 (ideation) | partly: `sunsky.py` (sun and moon) and `glass_asset.py` (colour conversion) are used by `src/v2/`; `refine_sdxl.py` made the img2img baseline on the poster |
+| `assets/window_*`, `assets/glass_palette_*` | v1 (ideation) | no: the v1 window and its code-drawn cartoon |
+| `viewer/`, `reports/` (v1), `reports/v2/` | v1, v2 (ideation) | no: kept as the project's history |
+
 ## The base project (before the KAIST version)
 
 *Everything below describes Living Light, the team's base project that the KAIST version extends. The base project's v1 drew the lead lines as a procedural cartoon and tried SDXL img2img relighting; the KAIST version uses neither: its window is generated from text and its light is computed. For the KAIST submission see [README_KAIST.md](README_KAIST.md).*
