@@ -70,6 +70,8 @@ REFS = [
     ("music", "K. MacLeod. Gregorian Chant. incompetech.com, licensed CC BY 3.0 (creativecommons.org/licenses/by/3.0/); "
               "via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:KevinMacLeod_-_Gregorian_Chant.ogg. "
               "Music of the film's music version only (24 s excerpt, loudness-normalised, with fades)."),
+    ("software", "Other software: imageio and imageio-ffmpeg with FFmpeg/libx264 (H.264 encoding of the films); Matplotlib "
+                 "(figures); ReportLab (poster); TeX Live / pdfLaTeX (this write-up)."),
 ]
 IDX = {k: i + 1 for i, (k, _) in enumerate(REFS)}
 
