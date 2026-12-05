@@ -8,7 +8,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-REP = os.path.join(ROOT, "reports")
+REP = os.path.join(ROOT, "ideation", "reports_v1")
 os.makedirs(REP, exist_ok=True)
 F = cv2.FONT_HERSHEY_SIMPLEX
 

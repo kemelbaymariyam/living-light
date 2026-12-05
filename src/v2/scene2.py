@@ -20,7 +20,7 @@ from dataclasses import dataclass, field, asdict
 
 @dataclass
 class Camera:
-    # chosen from four rendered candidates (reports/v2/fig_composition.png):
+    # chosen from four rendered candidates (ideation/reports_v2/fig_composition.png):
     # closer than v1 so the window reads as the centrepiece, slightly off axis,
     # low enough that the light pool on the step and floor stays in frame.
     eye: tuple = (0.80, 1.58, 9.60)      # KAIST version: 0.9 m further back and tilted up ~6 deg so the whole

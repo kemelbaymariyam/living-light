@@ -4,7 +4,7 @@ This repository is a modified copy of [Living Light](https://github.com/kemelbay
 
 We moved the chapel to KAIST and made its stained-glass window with SDXL from text alone. The chapel is painted by SDXL (frescoes, vault, floor, stone, altar cloths) around code-built geometry: a carved stone frame, an altar, candlesticks and wall sconces. We also added light shafts, candles and night vision.
 
-The chapel, light transport, sun/moon model and viewer are the original project's work. This file lists only what we changed. For how the original works, see [README.md](README.md) and [reports/v2/TECHNICAL_REPORT_V2.md](reports/v2/TECHNICAL_REPORT_V2.md).
+The chapel, light transport, sun/moon model and viewer are the original project's work. This file lists only what we changed. For how the original works, see [ideation/README.md](ideation/README.md) and [ideation/reports_v2/TECHNICAL_REPORT_V2.md](ideation/reports_v2/TECHNICAL_REPORT_V2.md).
 
 | Morning (08:30, Feb 1, 2026) | Midday (12:30) |
 |---|---|

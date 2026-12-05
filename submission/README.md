@@ -31,7 +31,7 @@
   - the four stills come from `reports/kaist/` (rendered by `src/v2/render2.py`)
   - the sun/moon chart is computed with the project's `src/sunsky.py`
   - the baseline refinement chart comes from `assets/gate4_strength_sweep.json`
-  - the window and painting figures are the team's, from `writeup/draft_two_column/figures/`
+  - the window and painting figures are the team's, from `submission/assets/`
   - the ControlNet example comes from the ControlNet release's `examples/`
   - the ablation figure comes from `reports/kaist/` (made by `tools/window/controlnet_ablation.py`)
 - **`refs.py`:** the single reference list. The poster and the write-up use the same numbers.

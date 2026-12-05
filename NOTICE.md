@@ -26,12 +26,12 @@ SDXL outputs produced here.
 
 ## Generated images
 
-`assets/window_sdxl_artwork.png`, the glass assets derived from it, and every
+`ideation/window_v1/window_sdxl_artwork.png`, the glass assets derived from it, and every
 render in `outputs/` derive from SDXL Base 1.0, so the **CreativeML Open
 RAIL++-M** use restrictions follow them.
 
-`assets/window_cartoon.png`, `assets/window_controlnet_guide.png` and
-`assets/window_cells.json` are procedurally authored by `src/window_cartoon.py`
+`ideation/window_v1/window_cartoon.png`, `ideation/window_v1/window_controlnet_guide.png` and
+`ideation/window_v1/window_cells.json` are procedurally authored by `src/window_cartoon.py`
 and contain no model output.
 
 ## Generated images in this repository
