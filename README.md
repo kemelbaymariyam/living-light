@@ -5,8 +5,11 @@ over the KAIST campus on 1 February 2026 are ray-traced through every piece of g
 CreativeGen challenge.
 
 > **Submitted version:** the tag [`submitted-2026-12-05`](https://github.com/kemelbaymariyam/living-light/tree/submitted-2026-12-05)
-> is exactly the code we submitted on 5 December 2026. After the deadline the repository was tidied (the base project's history moved
-> into [`ideation/`](ideation/)); no result changed.
+> is the code we submitted on 5 December 2026. Since then the repository was tidied (the base project's history moved
+> into [`ideation/`](ideation/)) and the reproduction notes from our submission comment are fixed here: exact package
+> versions in `requirements.txt` (Python 3.12), a one-command Fig. 2 (`tools/window/fig2_house.py`), a font fallback for
+> the Fig. 3 figure, and `kaist_glass.py texture` creating its output folder. Every result was re-run from this
+> repository and matches; no result changed.
 
 ![1 February 2026: 08:30 morning, 12:30 midday, 18:30 evening prayer, 00:30 full-moon night](writeup/figures/fig_four.jpg)
 

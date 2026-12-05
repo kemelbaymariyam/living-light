@@ -1,4 +1,4 @@
-# Living Light (KAIST version). The exact versions the results were made with (Python 3.10 or 3.12, CUDA 12.4, one A100 20 GB).
+# Living Light (KAIST version). The exact versions the results were made with (Python 3.12, CUDA 12.4, one A100 20 GB).
 # Renderer + viewer data
 torch==2.6.0            # install the CUDA build: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 numpy==2.4.6

@@ -274,7 +274,7 @@ python tools/viewer_headless.py out/ 12.5 --date winter        # December solsti
 
 ## Reproduce
 
-Setup: Python 3.10 or 3.12 and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python` and `pillow`.
+Setup: Python 3.12 (what we used) and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python-headless` and `pillow`.
 
 ```bash
 pip install -r requirements.txt
