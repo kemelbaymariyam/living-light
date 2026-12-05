@@ -202,6 +202,7 @@ NEG["chapel_stone"] = "joints, mortar, bricks, blocks, cracks, holes, window, te
 def cmd_texture(a):
     """Wide wall and floor paintings for the chapel: one joint MultiDiffusion pass each (1024 windows); the wall
     wraps around horizontally so it can run along all three walls without a seam."""
+    OUT.mkdir(parents=True, exist_ok=True)
     smp = _sampler()
     for name in a.names:
         W, Hh = TEX_SIZE[name]

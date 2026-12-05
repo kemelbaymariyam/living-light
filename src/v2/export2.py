@@ -131,7 +131,7 @@ def main():
                     os.path.join(vdir, dd["texture"]))
         shutil.copy(os.path.join(gd, "glass_surface_web.png"),
                     os.path.join(vdir, dd["surface"]))
-    shutil.copy(os.path.join(ROOT, "viewer", "sunsky.js"), os.path.join(vdir, "sunsky.js"))
+    # viewer2/sunsky.js is kept by hand (JS mirror of sunsky.py, incl. the 2-degree horizon fade); not copied from v1
     # each chapel setting's own SDXL paintings (the wall strip is cut to 8192 px for WebGL)
     import cv2
     for v in __import__("scene2").VARIANTS:
