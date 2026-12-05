@@ -8,7 +8,7 @@
 |---|---|
 | Poster | [`submission/Team_06_poster.pdf`](submission/) (course poster template) |
 | Write-up | [`submission/Team_06_writeup.pdf`](submission/); LaTeX source in [`writeup/`](writeup/) |
-| What we changed for KAIST, and how to reproduce it | [`README_KAIST.md`](README_KAIST.md) |
+| What changed for this submission, and how to reproduce it | [`README_KAIST.md`](README_KAIST.md) |
 | The team-trained ControlNet: training, data, evaluation, and why it is needed | [`CONTROLNET.md`](CONTROLNET.md) and [`reports/kaist/controlnet_ablation.md`](reports/kaist/controlnet_ablation.md) |
 | Window and painting generation, self-contained | [`tools/window/`](tools/window/) |
 | Python packages | [`requirements.txt`](requirements.txt) |
