@@ -50,7 +50,7 @@ Claude Code (an LLM coding assistant) implemented it:
 - the renderer and viewer changes;
 - the generation and asset scripts.
 
-It proposed options and exact parameters, and the team accepted or rejected each one; for example, a red sanctuary lamp it suggested was removed. It also drafted the SDXL text prompts, and the team picked among the generated images. No image, mesh or layout was produced by an LLM.
+It proposed options and exact parameters, and the team accepted or rejected each one; for example, a red sanctuary lamp it suggested was removed. It also drafted the SDXL text prompts, and the team picked among the generated images. No image, texture or mesh was produced by an LLM; the layout's exact numbers were proposed by Claude Code and confirmed by the team.
 
 ## Summary of changes
 
@@ -274,7 +274,7 @@ python tools/viewer_headless.py out/ 12.5 --date winter        # December solsti
 
 ## Reproduce
 
-Setup: Python 3.10 and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python` and `pillow`.
+Setup: Python 3.10 or 3.12 and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python` and `pillow`.
 
 ```bash
 pip install -r requirements.txt

@@ -1,13 +1,23 @@
 {
   "team_id": "{ID}",
   "members": [
-    {"name": "{Student 1 Name}", "id": "{Student 1 ID}"},
-    {"name": "{Student 2 Name}", "id": "{Student 2 ID}"},
-    {"name": "{Student 3 Name}", "id": "{Student 3 ID}"}
+    {
+      "name": "Rinat Amankos",
+      "id": "20250949"
+    },
+    {
+      "name": "Mariyam Kemelbay",
+      "id": "20230967"
+    },
+    {
+      "name": "Selim Halykov",
+      "id": "20240960"
+    }
   ],
   "acknowledgements": [
-    "{Student 1}: {contribution}",
-    "{Student 2}: {contribution}",
-    "{Student 3}: {contribution}"
-  ]
+    "Rinat Amankos: the SDXL window (generation, detail passes, glass asset), scene texturing with SDXL, lighting optimisation",
+    "Mariyam Kemelbay: baseline creation (the base Living Light project), write-up",
+    "Selim Halykov: training and optimisation of the team line/sketch ControlNet"
+  ],
+  "poster_acknowledgements": "Rinat Amankos: SDXL window, texturing, lighting · Mariyam Kemelbay: baseline, write-up · Selim Halykov: ControlNet training"
 }
