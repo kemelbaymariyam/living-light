@@ -14,7 +14,7 @@
 | Python packages | [`requirements.txt`](requirements.txt) |
 | Building the poster and write-up | [`submission/README.md`](submission/README.md) |
 
-Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` and our team-trained line/sketch ControlNet, included as the submodule [`controlnet/`](controlnet/) (<https://github.com/selim-hk/sdxl-line-sketch-controlnet> at the release used, `f198951`). Clone with `git clone --recurse-submodules`, or run `git submodule update --init controlnet`.
+Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` and our team-trained line/sketch ControlNet, included in [`controlnet/`](controlnet/): weights, training code and data manifests, an exact copy of the release used (commit `f198951` of <https://github.com/selim-hk/sdxl-line-sketch-controlnet>).
 
 ---
 

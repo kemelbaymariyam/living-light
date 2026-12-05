@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "captioned_train": 504413,
+    "already_in_team_manifests": 10053,
+    "non_photo_caption": 39725,
+    "heldout_creator": 5619,
+    "heldout_id": 100,
+    "heldout_title_or_landmark": 42,
+    "pool_architecture": 117691,
+    "pool_landscape": 108890,
+    "pool_other": 222293,
+    "queue": 366309
+  },
+  "quotas": {
+    "architecture": 16000,
+    "landscape": 9000,
+    "other": 5700
+  },
+  "per_creator_cap": 40,
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "heldout_manifests": [
+    "/root/creative_gen/outputs/controlnet-canny-fresh/data/validation-native.jsonl",
+    "/root/creative_gen/outputs/controlnet-canny-fresh/data/validation-cached.jsonl",
+    "/root/creative_gen/outputs/controlnet-canny-fresh/data/validation-mid.jsonl",
+    "/root/creative_gen/outputs/controlnet-canny/data/validation.jsonl",
+    "/root/creative_gen/outputs/controlnet-canny-fresh/evaluation/denoising-1600.json"
+  ]
+}

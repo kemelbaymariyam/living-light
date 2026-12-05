@@ -279,7 +279,7 @@ Setup: Python 3.10 or 3.12 and one GPU with about 20 GB of memory. The renderer 
 ```bash
 pip install -r requirements.txt
 export HF_HOME=~/.cache/huggingface                       # stabilityai/stable-diffusion-xl-base-1.0 is downloaded here
-git submodule update --init controlnet                    # team ControlNet, pinned to the release used (2.4 GB)
+# the team ControlNet is in controlnet/ (release f198951, weights included); no download needed
 ```
 
 **A. The results, from the committed window and paintings** (no generative model needed):

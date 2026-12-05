@@ -1,0 +1,52 @@
+{
+  "A (start)": {
+    "n_seed_sets": 4,
+    "mean": 0.3348,
+    "se": 0.0115,
+    "by_group": {
+      "drawing": 0.465,
+      "heldout": 0.287,
+      "kaist": 0.313
+    }
+  },
+  "plain SDXL": {
+    "n_seed_sets": 4,
+    "mean": -0.0021,
+    "se": 0.0077,
+    "by_group": {
+      "drawing": 0.002,
+      "heldout": -0.008,
+      "kaist": 0.063
+    }
+  },
+  "step 3125": {
+    "n_seed_sets": 4,
+    "mean": 0.3229,
+    "se": 0.0093,
+    "by_group": {
+      "drawing": 0.249,
+      "heldout": 0.347,
+      "kaist": 0.372
+    }
+  },
+  "step 3459": {
+    "n_seed_sets": 6,
+    "mean": 0.3329,
+    "se": 0.0091,
+    "by_group": {
+      "drawing": 0.219,
+      "heldout": 0.372,
+      "kaist": 0.389
+    }
+  },
+  "step 3792": {
+    "n_seed_sets": 4,
+    "mean": 0.3058,
+    "se": 0.0133,
+    "by_group": {
+      "drawing": 0.232,
+      "heldout": 0.333,
+      "kaist": 0.309
+    }
+  }
+}

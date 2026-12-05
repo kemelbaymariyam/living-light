@@ -1,0 +1,469 @@
+{
+  "created_utc": "2026-11-27T13:38:08Z",
+  "settings": {
+    "steps": 20,
+    "scheduler": "DPM++ 2M Karras",
+    "cfg": 5.4,
+    "conditioning_scale": 1.0,
+    "control_guidance_start": 0.0,
+    "control_guidance_end": 0.91,
+    "negative": "zeros (force_zeros_for_empty_prompt)",
+    "f1_tolerance_px_per_1024": 3,
+    "output_canny": [
+      100,
+      200
+    ],
+    "xdog_probe": {
+      "sigma": 1.6,
+      "k": 1.6,
+      "eps": 0.0,
+      "phi": 100.0
+    }
+  },
+  "styles": {
+    "watercolor": "a watercolor painting of {}, soft washes of color on textured paper",
+    "anime": "anime style illustration of {}, clean cel shading, vibrant colors",
+    "photo": "a professional photograph of {}, natural light, sharp focus"
+  },
+  "precision": "UNet bf16, ControlNet fp32 params under bf16 autocast, VAE fp32 decode",
+  "baseline_control_score": 0.0009,
+  "probes": [
+    {
+      "name": "heldout-270f25208f428a20-canny",
+      "group": "heldout",
+      "source": "270f25208f428a20",
+      "scene": "boats on a lake with houses, trees and hills behind",
+      "index": 0,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of boats on a lake with houses, trees and hills behind, soft washes of color on textured paper",
+      "seed": 5000,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-270f25208f428a20-canny.png",
+      "guide_sha256": "8617a9d6e571e67848fc9f3a0edb7f8da472b8949f8669da9773c17d144eb4c9",
+      "other": "heldout-439fcfdab8ec81a6-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-270f25208f428a20-canny.png",
+      "baseline_sha256": "4c11b0bdbf26e7f339a7a890462369076371c6bd8ac5a97d95c1c9981a90bfe0"
+    },
+    {
+      "name": "heldout-270f25208f428a20-xdog",
+      "group": "heldout",
+      "source": "270f25208f428a20",
+      "scene": "boats on a lake with houses, trees and hills behind",
+      "index": 1,
+      "style": "anime",
+      "prompt": "anime style illustration of boats on a lake with houses, trees and hills behind, clean cel shading, vibrant colors",
+      "seed": 5001,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-270f25208f428a20-xdog.png",
+      "guide_sha256": "391e92c2621ce950511a0ce58a07edb1eb38510035ac91eaabf40a7aed80d4fd",
+      "other": "heldout-439fcfdab8ec81a6-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-270f25208f428a20-xdog.png",
+      "baseline_sha256": "7c5f798293430e9fbfab511458b94616e0456f5f52c6e74557fc25b354df4755"
+    },
+    {
+      "name": "heldout-439fcfdab8ec81a6-canny",
+      "group": "heldout",
+      "source": "439fcfdab8ec81a6",
+      "scene": "white and brown buildings with green trees in front",
+      "index": 2,
+      "style": "photo",
+      "prompt": "a professional photograph of white and brown buildings with green trees in front, natural light, sharp focus",
+      "seed": 5002,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-439fcfdab8ec81a6-canny.png",
+      "guide_sha256": "e7fc686ec3cc229e1b9ab60c39b3f34eda46c2a5b0c2f3eb3cb4c19f3836acd6",
+      "other": "heldout-60354d45994ccf4c-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-439fcfdab8ec81a6-canny.png",
+      "baseline_sha256": "bf7a47315f04dc98b903bb2a0a054981c4d0c78c0c7e50b5fea813e2e5079f41"
+    },
+    {
+      "name": "heldout-439fcfdab8ec81a6-xdog",
+      "group": "heldout",
+      "source": "439fcfdab8ec81a6",
+      "scene": "white and brown buildings with green trees in front",
+      "index": 3,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of white and brown buildings with green trees in front, soft washes of color on textured paper",
+      "seed": 5003,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-439fcfdab8ec81a6-xdog.png",
+      "guide_sha256": "fc6057948ec875a751b1502e81a67929c96fec300c587b361403174ef6f27772",
+      "other": "heldout-60354d45994ccf4c-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-439fcfdab8ec81a6-xdog.png",
+      "baseline_sha256": "bc4fdb2e8f1b87780a27058e1248fe753d4fbd558feba18e2fcf1370e6ea3f4e"
+    },
+    {
+      "name": "heldout-60354d45994ccf4c-canny",
+      "group": "heldout",
+      "source": "60354d45994ccf4c",
+      "scene": "a building behind a wall with plants beside a path",
+      "index": 4,
+      "style": "anime",
+      "prompt": "anime style illustration of a building behind a wall with plants beside a path, clean cel shading, vibrant colors",
+      "seed": 5004,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-60354d45994ccf4c-canny.png",
+      "guide_sha256": "c710e919a1130958d8bf864b0a86914ad6da8e41e4d516f2c48e15fb473f98bf",
+      "other": "heldout-96dc04e48c612ce5-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-60354d45994ccf4c-canny.png",
+      "baseline_sha256": "08a536c36f760d13552bce0a1f80a9ce4e392045439e8551554aaf069d189d7f"
+    },
+    {
+      "name": "heldout-60354d45994ccf4c-xdog",
+      "group": "heldout",
+      "source": "60354d45994ccf4c",
+      "scene": "a building behind a wall with plants beside a path",
+      "index": 5,
+      "style": "photo",
+      "prompt": "a professional photograph of a building behind a wall with plants beside a path, natural light, sharp focus",
+      "seed": 5005,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-60354d45994ccf4c-xdog.png",
+      "guide_sha256": "19dd943743cc68b48037dd566e01255c25d35c433e941dd764ee96fe02a5f9ea",
+      "other": "heldout-96dc04e48c612ce5-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-60354d45994ccf4c-xdog.png",
+      "baseline_sha256": "c3d6af4fbc66cd4126a80cc514dd84c0f02301b3ae482441536d825d02dc6cf5"
+    },
+    {
+      "name": "heldout-96dc04e48c612ce5-canny",
+      "group": "heldout",
+      "source": "96dc04e48c612ce5",
+      "scene": "houses and buildings along a road with cars and electric poles",
+      "index": 6,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of houses and buildings along a road with cars and electric poles, soft washes of color on textured paper",
+      "seed": 5006,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-96dc04e48c612ce5-canny.png",
+      "guide_sha256": "e53a2ccd26f186b9fe00a89b7e9468d03511df204e2a5f75223dace16d0694b0",
+      "other": "heldout-9f1c0207eb9f019e-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-96dc04e48c612ce5-canny.png",
+      "baseline_sha256": "f95540cf5761e152b2a3ff176ada2ac7f4a006d7a65cad113dd1abaf3088aca9"
+    },
+    {
+      "name": "heldout-96dc04e48c612ce5-xdog",
+      "group": "heldout",
+      "source": "96dc04e48c612ce5",
+      "scene": "houses and buildings along a road with cars and electric poles",
+      "index": 7,
+      "style": "anime",
+      "prompt": "anime style illustration of houses and buildings along a road with cars and electric poles, clean cel shading, vibrant colors",
+      "seed": 5007,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-96dc04e48c612ce5-xdog.png",
+      "guide_sha256": "87999fd5053654c9690f63d3e8d14a972c91522d173e325b182a71f9fc3b0bd7",
+      "other": "heldout-9f1c0207eb9f019e-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-96dc04e48c612ce5-xdog.png",
+      "baseline_sha256": "54450dbbaae0d82fe0c9a2b5cde0e375070dfd2a0e78ceb4ec0d800c57008eb8"
+    },
+    {
+      "name": "heldout-9f1c0207eb9f019e-canny",
+      "group": "heldout",
+      "source": "9f1c0207eb9f019e",
+      "scene": "a river with trees, poles and a bridge",
+      "index": 8,
+      "style": "photo",
+      "prompt": "a professional photograph of a river with trees, poles and a bridge, natural light, sharp focus",
+      "seed": 5008,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-9f1c0207eb9f019e-canny.png",
+      "guide_sha256": "263ec5456ca9f09290e4041d391a7d8655b213e9e54b85903154e00f418f990b",
+      "other": "heldout-cb5dd1e549840b89-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-9f1c0207eb9f019e-canny.png",
+      "baseline_sha256": "ab8230857b5a7309fe4f4de8f8d289676f0df33e04c2e8a372d73123e13a6f71"
+    },
+    {
+      "name": "heldout-9f1c0207eb9f019e-xdog",
+      "group": "heldout",
+      "source": "9f1c0207eb9f019e",
+      "scene": "a river with trees, poles and a bridge",
+      "index": 9,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of a river with trees, poles and a bridge, soft washes of color on textured paper",
+      "seed": 5009,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-9f1c0207eb9f019e-xdog.png",
+      "guide_sha256": "62a7c40a416eb9f2b5eaba391ee7b01ba49dc0a03c2c405257e805782a8b7db3",
+      "other": "heldout-cb5dd1e549840b89-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-9f1c0207eb9f019e-xdog.png",
+      "baseline_sha256": "a27f95162dbabd3ee4bcb10a0ac854c0bce5037b1ede43404ed64a37ce94c8dd"
+    },
+    {
+      "name": "heldout-cb5dd1e549840b89-canny",
+      "group": "heldout",
+      "source": "cb5dd1e549840b89",
+      "scene": "trees in front of buildings with arches",
+      "index": 10,
+      "style": "anime",
+      "prompt": "anime style illustration of trees in front of buildings with arches, clean cel shading, vibrant colors",
+      "seed": 5010,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-cb5dd1e549840b89-canny.png",
+      "guide_sha256": "ef0f15efa6bcca6d4939469cd6eb2ce719d9664eace9472bbc7dfaa48e4e43d9",
+      "other": "heldout-f3831823c2dfbec2-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-cb5dd1e549840b89-canny.png",
+      "baseline_sha256": "dfed237b5926545923879bf9178246900c5e12c19e59c114dd10b0f63b833c0f"
+    },
+    {
+      "name": "heldout-cb5dd1e549840b89-xdog",
+      "group": "heldout",
+      "source": "cb5dd1e549840b89",
+      "scene": "trees in front of buildings with arches",
+      "index": 11,
+      "style": "photo",
+      "prompt": "a professional photograph of trees in front of buildings with arches, natural light, sharp focus",
+      "seed": 5011,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-cb5dd1e549840b89-xdog.png",
+      "guide_sha256": "faac4db1804a797f9920c66dcd75cd555d23b35275ce4270ba0964443297bc92",
+      "other": "heldout-f3831823c2dfbec2-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-cb5dd1e549840b89-xdog.png",
+      "baseline_sha256": "8e8d5b52a86ed4ab339476d58a8fba45687608796f595e1c288f47aaa7cc2664"
+    },
+    {
+      "name": "heldout-f3831823c2dfbec2-canny",
+      "group": "heldout",
+      "source": "f3831823c2dfbec2",
+      "scene": "a building against the sky",
+      "index": 12,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of a building against the sky, soft washes of color on textured paper",
+      "seed": 5012,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-f3831823c2dfbec2-canny.png",
+      "guide_sha256": "9810a3c2b2d0001f173f1e884e1b9fd301b03dccd73d7490d9a6cda59da85b6d",
+      "other": "heldout-270f25208f428a20-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-f3831823c2dfbec2-canny.png",
+      "baseline_sha256": "c358d503b72568ae764e9c6ff9834954f497cee09593d0c087e02a5eae4ac779"
+    },
+    {
+      "name": "heldout-f3831823c2dfbec2-xdog",
+      "group": "heldout",
+      "source": "f3831823c2dfbec2",
+      "scene": "a building against the sky",
+      "index": 13,
+      "style": "anime",
+      "prompt": "anime style illustration of a building against the sky, clean cel shading, vibrant colors",
+      "seed": 5013,
+      "size": [
+        1024,
+        768
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-f3831823c2dfbec2-xdog.png",
+      "guide_sha256": "5f519808e8362b6670b89d1fb8b08fabe6df039b25f0bfde7eed542d9dd0aa83",
+      "other": "heldout-270f25208f428a20-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-f3831823c2dfbec2-xdog.png",
+      "baseline_sha256": "201d9186e0928ad9cd6170f52c7f33ef7f581012d3cba246e4d4c81e9dbec9d8"
+    },
+    {
+      "name": "heldout-705e481c2cac611f-canny",
+      "group": "heldout",
+      "source": "705e481c2cac611f",
+      "scene": "a snowy street with lamp poles, signboards, buildings and trees",
+      "index": 14,
+      "style": "photo",
+      "prompt": "a professional photograph of a snowy street with lamp poles, signboards, buildings and trees, natural light, sharp focus",
+      "seed": 5014,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-705e481c2cac611f-canny.png",
+      "guide_sha256": "797afa7aa096e3ba1978fa91245e20798a7c88532b97ab62b114317b9eec8e68",
+      "other": "kaist-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-705e481c2cac611f-canny.png",
+      "baseline_sha256": "18710b20c1664366896399df9c55ce687c30c0f8f48a9f0a2fef3afa4d6e1aa7"
+    },
+    {
+      "name": "heldout-705e481c2cac611f-xdog",
+      "group": "heldout",
+      "source": "705e481c2cac611f",
+      "scene": "a snowy street with lamp poles, signboards, buildings and trees",
+      "index": 15,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of a snowy street with lamp poles, signboards, buildings and trees, soft washes of color on textured paper",
+      "seed": 5015,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/heldout-705e481c2cac611f-xdog.png",
+      "guide_sha256": "dc4b92089c4b25f4a1c6a13ec633b2e09eb769f0f72bc193a27279e9a314c425",
+      "other": "kaist-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/heldout-705e481c2cac611f-xdog.png",
+      "baseline_sha256": "24a4a71163bdf35db885a399616becc50a70ab4e64cbfa790b677ebda391835b"
+    },
+    {
+      "name": "drawing-building-window-grid",
+      "group": "drawing",
+      "source": "building-window-grid",
+      "scene": "a tall apartment building with a grid of windows",
+      "index": 16,
+      "style": "anime",
+      "prompt": "anime style illustration of a tall apartment building with a grid of windows, clean cel shading, vibrant colors",
+      "seed": 5016,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/drawing-building-window-grid.png",
+      "guide_sha256": "18e353004a05fec79dc1b9df51d2475951634b5f957aab3b3bcca1d1d743aa7e",
+      "other": "drawing-two-buildings-horizon",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/drawing-building-window-grid.png",
+      "baseline_sha256": "0717b7a8b37dc65b2f52a93940b99ea5dd795d6ea809e520ad2592b1259df9b5"
+    },
+    {
+      "name": "drawing-two-buildings-horizon",
+      "group": "drawing",
+      "source": "two-buildings-horizon",
+      "scene": "two buildings on the shore with the sea horizon behind them",
+      "index": 17,
+      "style": "photo",
+      "prompt": "a professional photograph of two buildings on the shore with the sea horizon behind them, natural light, sharp focus",
+      "seed": 5017,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/drawing-two-buildings-horizon.png",
+      "guide_sha256": "0e30462548397b7dc0fa40be6282b8606296aab577e51173f415e2f1048a7036",
+      "other": "drawing-tree-pond",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/drawing-two-buildings-horizon.png",
+      "baseline_sha256": "0e16066de177def9bec61d67a0b54ff981997185449657c4739199ac4bd198ee"
+    },
+    {
+      "name": "drawing-tree-pond",
+      "group": "drawing",
+      "source": "tree-pond",
+      "scene": "a large tree beside a pond in a quiet park",
+      "index": 18,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of a large tree beside a pond in a quiet park, soft washes of color on textured paper",
+      "seed": 5018,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/drawing-tree-pond.png",
+      "guide_sha256": "6531968eaade83371efdaf831e149578749e8a44749496e4b48ab6fa08e60e4c",
+      "other": "drawing-perspective-street",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/drawing-tree-pond.png",
+      "baseline_sha256": "ecd5ed4afcbf98ced4c0d7ace84b8c6ffa527d2b159d93eec7e14d60be885800"
+    },
+    {
+      "name": "drawing-perspective-street",
+      "group": "drawing",
+      "source": "perspective-street",
+      "scene": "a city street in perspective with buildings on both sides",
+      "index": 19,
+      "style": "anime",
+      "prompt": "anime style illustration of a city street in perspective with buildings on both sides, clean cel shading, vibrant colors",
+      "seed": 5019,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/drawing-perspective-street.png",
+      "guide_sha256": "6f0633cb24bbf4dd239c8498543635ea2fcf5e6910d68c4cea31eda2b3d69a46",
+      "other": "drawing-bridge",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/drawing-perspective-street.png",
+      "baseline_sha256": "d284067f9b16e87518b8fa3401538e00c8411fce4ec7d7fa28eecee7862b6b2d"
+    },
+    {
+      "name": "drawing-bridge",
+      "group": "drawing",
+      "source": "bridge",
+      "scene": "an arched stone bridge over a river",
+      "index": 20,
+      "style": "photo",
+      "prompt": "a professional photograph of an arched stone bridge over a river, natural light, sharp focus",
+      "seed": 5020,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/drawing-bridge.png",
+      "guide_sha256": "654f6c83a8ed79ece31480096d65d67f30267450344a6c54702db397f36e6a67",
+      "other": "drawing-house",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/drawing-bridge.png",
+      "baseline_sha256": "07795c16ecbed1e8f5a739cfbdd8564d1c3f3d79d068a75aa3572bcb555d851f"
+    },
+    {
+      "name": "drawing-house",
+      "group": "drawing",
+      "source": "house",
+      "scene": "a small house with a pitched roof and a chimney",
+      "index": 21,
+      "style": "watercolor",
+      "prompt": "a watercolor painting of a small house with a pitched roof and a chimney, soft washes of color on textured paper",
+      "seed": 5021,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/drawing-house.png",
+      "guide_sha256": "6970e06aec20eca99277b9082b085a762b7c6be9ac90ffe51c4c7f226a7ea8be",
+      "other": "drawing-building-window-grid",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/drawing-house.png",
+      "baseline_sha256": "c0ae12c5049600b9016920181c15a5a9f9f5d961d522069c5b35e5305c8563e9"
+    },
+    {
+      "name": "kaist-canny",
+      "group": "kaist",
+      "source": "kaist.jpg",
+      "scene": "a modern university campus building with trees in front",
+      "index": 22,
+      "style": "anime",
+      "prompt": "anime style illustration of a modern university campus building with trees in front, clean cel shading, vibrant colors",
+      "seed": 5022,
+      "size": [
+        768,
+        1024
+      ],
+      "guide_path": "outputs/controlnet-strong/probes/guides/kaist-canny.png",
+      "guide_sha256": "c6efe610ff23243f6e5a258a78cf409ba528f53ffc7b079cd3b9365173a06c98",
+      "other": "heldout-705e481c2cac611f-canny",
+      "baseline_path": "outputs/controlnet-strong/probes/baseline/kaist-canny.png",
+      "baseline_sha256": "ef029d51a5a6ada020d0312056cf525173b31cc7b5564cf6a405c0afbf668cb0"
+    }
+  ]
+}
