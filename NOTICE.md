@@ -15,7 +15,7 @@ This project uses only models permitted by the assignment:
 | | |
 |---|---|
 | `stabilityai/stable-diffusion-xl-base-1.0` | CreativeML Open RAIL++-M |
-| team-trained line/sketch ControlNet | <https://github.com/selim-hk/sdxl-line-sketch-controlnet> — **not vendored here**, clone it separately |
+| team-trained line/sketch ControlNet | <https://github.com/selim-hk/sdxl-line-sketch-controlnet> — **not vendored here**, clone it separately; trained by our team on Open Images photos (CC BY 2.0) with Localized Narratives captions (CC BY 4.0); see [CONTROLNET.md](CONTROLNET.md) |
 
 `Manojb/stable-diffusion-2-base` was permitted but is not used.
 
@@ -33,6 +33,11 @@ RAIL++-M** use restrictions follow them.
 `assets/window_cartoon.png`, `assets/window_controlnet_guide.png` and
 `assets/window_cells.json` are procedurally authored by `src/window_cartoon.py`
 and contain no model output.
+
+## Generated images in this repository
+
+`viewer2/glass_church_s3.png`, `viewer2/surf_church_s3.png`, `assets/chapel/` and `reports/kaist/` derive from SDXL Base 1.0
+(with the team ControlNet for the window), so the CreativeML Open RAIL++-M use restrictions apply to them too.
 
 ## Third-party code
 

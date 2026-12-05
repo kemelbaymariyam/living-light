@@ -1,0 +1,52 @@
+{
+ "design": "rose_celestial",
+ "times": [
+  8.5,
+  13.0,
+  17.75,
+  1.0
+ ],
+ "note": "Spearman is invariant to monotone tone changes, so rank_retained isolates whether the projected pattern itself survived the refinement.",
+ "rows": [
+  {
+   "strength": 0.15,
+   "pearson_physical": 0.4908830937018283,
+   "pearson_refined": 0.4293884002207289,
+   "spearman_physical": 0.46113357340747824,
+   "spearman_refined": 0.4224288109790971,
+   "rank_retained": 0.9160660497079447
+  },
+  {
+   "strength": 0.22,
+   "pearson_physical": 0.4908830937018283,
+   "pearson_refined": 0.3984550850847905,
+   "spearman_physical": 0.46113357340747824,
+   "spearman_refined": 0.3993226904070112,
+   "rank_retained": 0.865958831529605
+  },
+  {
+   "strength": 0.32,
+   "pearson_physical": 0.4908830937018283,
+   "pearson_refined": 0.32261306843686804,
+   "spearman_physical": 0.46113357340747824,
+   "spearman_refined": 0.3253091622713338,
+   "rank_retained": 0.7054553843640355
+  },
+  {
+   "strength": 0.45,
+   "pearson_physical": 0.4908830937018283,
+   "pearson_refined": 0.22042598063620397,
+   "spearman_physical": 0.46113357340747824,
+   "spearman_refined": 0.22814344742980228,
+   "rank_retained": 0.49474482142770493
+  },
+  {
+   "strength": 0.6,
+   "pearson_physical": 0.4908830937018283,
+   "pearson_refined": 0.13157479509624448,
+   "spearman_physical": 0.46113357340747824,
+   "spearman_refined": 0.11732959770836195,
+   "rank_retained": 0.2544373354587311
+  }
+ ]
+}

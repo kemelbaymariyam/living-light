@@ -19,7 +19,7 @@ from PIL import Image
 from scipy import ndimage
 
 Image.MAX_IMAGE_PIXELS = None
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]      # repository root (this file is tools/window/)
 WAVE_AMPL = 0.055
 
 
@@ -92,9 +92,10 @@ def main():
     s0 = (rgb.max(-1) - rgb.min(-1)) / np.maximum(rgb.max(-1), 1)
     # lead came from the photo's lead skeleton (scripts/glass_lead.py: black-hat + thinning, one centre line per
     # came), mapped photo -> guide frame (crop + resize) -> painting (x4) -> texture, drawn at an even width
-    sk = np.asarray(Image.open(ROOT / "outputs/kaist-glass/lead-skeleton.png").convert("L")) > 127
     if a.lead == "paint":
-        sk = np.zeros_like(sk)                                     # no photo: no skeleton
+        sk = np.zeros((1, 1), bool)                                # no photo: no skeleton (nothing to load)
+    else:
+        sk = np.asarray(Image.open(ROOT / "outputs/kaist-glass/lead-skeleton.png").convert("L")) > 127
     def to_tex(py_, px_):
         gx = (px_ - 150) * 704 / 680 * k                                # k: painting px per guide px (4)
         gyy = (py_ - 30) * 1408 / 1360 * k
