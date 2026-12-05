@@ -44,7 +44,7 @@ class SceneGuide:
         if self._static is not None:
             return self._static
         sc, glass = self.sc, self.glass
-        import sunsky
+        import sunsky_v1 as sunsky
         st = sunsky.state(13.0)
         _, aux = R.render(glass, st, sc, dict(shadow_samples=4, area_samples=16))
         face = aux["face"].cpu().numpy()
@@ -93,7 +93,7 @@ class SceneGuide:
 
     def dynamic(self, t, mode="cinematic", cfg=None):
         """Physical render plus the lighting buffers at time `t`."""
-        import sunsky
+        import sunsky_v1 as sunsky
         cfg = cfg or dict(shadow_samples=20, area_samples=121)
         st = sunsky.state(float(t))
         lin, aux = R.render(self.glass, st, self.sc, cfg)

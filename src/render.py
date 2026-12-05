@@ -51,7 +51,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-import sunsky
+import sunsky_v1 as sunsky
 from scene import SCENE, Scene
 
 EXPOSURE_FIXED = 38.0        # one constant for every time of day

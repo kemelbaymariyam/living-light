@@ -8,7 +8,8 @@ CreativeGen challenge.
 > is the code we submitted on 5 December 2026. Since then the repository was tidied (the base project's history moved
 > into [`ideation/`](ideation/)) and the reproduction notes from our submission comment are fixed here: exact package
 > versions in `requirements.txt` (Python 3.12), a one-command Fig. 2 (`tools/window/fig2_house.py`), a font fallback for
-> the Fig. 3 figure, and `kaist_glass.py texture` creating its output folder. Every result was re-run from this
+> the Fig. 3 figure, `kaist_glass.py texture` creating its output folder, and the base project's own sky
+> (`src/sunsky_v1.py`) for its experiments, such as the poster's img2img chart. Every result was re-run from this
 > repository and matches; no result changed.
 
 ![1 February 2026: 08:30 morning, 12:30 midday, 18:30 evening prayer, 00:30 full-moon night](writeup/figures/fig_four.jpg)

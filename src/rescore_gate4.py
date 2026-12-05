@@ -21,7 +21,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import render as R
-import sunsky
+import sunsky_v1 as sunsky
 from scene import Scene
 from scene_guide import SceneGuide
 
