@@ -29,11 +29,10 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-os.environ.setdefault("HF_HOME", "/root/CreativeGen/checkpoints/hf")
 sys.path.insert(0, HERE)
 
 SDXL = "stabilityai/stable-diffusion-xl-base-1.0"
-CNET = "/root/CreativeGen/sdxl-line-sketch-controlnet"
+CNET = os.environ.get("LIVINGLIGHT_CN_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "controlnet"))   # team ControlNet
 
 NEG = ("blurry, out of focus, washed out, grey, desaturated, monochrome, flat, "
        "text, watermark, signature, frame, border, photograph of a building, "

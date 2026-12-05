@@ -1,7 +1,7 @@
-"""Self-contained SDXL generation for the KAIST window and the chapel paintings (no `infiniteworld` needed).
+"""Self-contained SDXL generation for the KAIST window and the chapel paintings, with plain diffusers.
 
-The original scripts in this folder (`kaist_glass.py`) import SDXL samplers from the team's `infiniteworld`
-repository. This file re-implements the same steps with diffusers only, using the two allowed models:
+The scripts that made the committed assets are kaist_glass.py + glass_sampler.py in this folder. This file is an
+independent re-implementation of the same steps with diffusers pipelines only, using the two allowed models:
 
     stabilityai/stable-diffusion-xl-base-1.0      (Hugging Face; set HF_HOME to reuse a local cache)
     the team line/sketch ControlNet               (controlnet/ in this repository, or LIVINGLIGHT_CN_DIR)
@@ -26,8 +26,8 @@ Commands (outputs go to outputs/kaist-glass/repro/):
 
 Sampler: DDIM (30 steps, trailing spacing, eta 0) with classifier-free guidance; tiles of 128 latents at stride 96,
 their noise predictions averaged where they overlap. The prompts, sizes, strengths, ControlNet schedule and lock are
-those of kaist_glass.py. The sampler's internals differ from infiniteworld's, so a given seed gives a different
-(not the identical) painting; the committed window asset in viewer2/ is the one used for the results.
+those of kaist_glass.py. The sampler's internals differ from glass_sampler.py's, so a given seed gives a different
+(not the identical) painting (kaist_glass.py regenerates the identical one); the committed window asset in viewer2/ is the one used for the results.
 """
 import argparse
 import json
@@ -95,12 +95,11 @@ TEX_NEG_DEFAULT = "window, door, people, text, watermark, blurry, perspective, v
 
 
 def cn_dir():
-    for env in ("LIVINGLIGHT_CN_DIR", "INFINITEWORLD_CN_DIR"):
-        if os.environ.get(env):
-            return Path(os.environ[env])
-    for p in (ROOT / "controlnet", Path.home() / ".cache/infiniteworld/sdxl-line-sketch-controlnet"):
-        if (p / "config.json").exists():               # the copy in this repository
-            return p
+    if os.environ.get("LIVINGLIGHT_CN_DIR"):
+        return Path(os.environ["LIVINGLIGHT_CN_DIR"])
+    p = ROOT / "controlnet"                             # the copy in this repository (release f198951)
+    if (p / "config.json").exists():
+        return p
     sys.exit("The team ControlNet was not found in controlnet/ (or LIVINGLIGHT_CN_DIR)")
 
 

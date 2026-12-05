@@ -7,11 +7,9 @@ These scripts make the stained-glass window and the chapel's SDXL paintings. The
 | `sdxl_window.py` | **Self-contained**, diffusers only. Commands: `gen-text` (the window from text), `own-guide` (Canny edges of that window), `hires` (the ×2 and ×4 detail passes with the team ControlNet; `--cn-scale 0` turns it off), `texture` (the chapel paintings). | SDXL Base 1.0 (Hugging Face) and `controlnet/` |
 | `controlnet_ablation.py` | The same window without and with the ControlNet: measures and light-pool renders | as above |
 | `kaist_light_asset.py --lead paint --crop ...` | Turns a ×4 painting into the Living Light glass asset (`outputs/v2/glass/<design>/`) | NumPy, SciPy, Pillow |
-| `kaist_glass.py` | The original scripts that made the committed window and paintings | the team's `infiniteworld` samplers (`campus_grand_zoom`, `grand_zoom_cn`, `campus_panorama_cn`), which are not in this repository |
+| `kaist_glass.py` + `glass_sampler.py` | **The scripts that made the committed window and paintings** (`gen-text`, `own-guide`, `hires`, `texture`). Deterministic: seed 3 regenerates the committed window pixel for pixel | SDXL Base 1.0, pinned revision (`python tools/window/glass_sampler.py --download`), and `controlnet/` |
 
-`sdxl_window.py` re-implements `kaist_glass.py` with the same prompts, sizes, strengths, tiles, ControlNet schedule and colour lock, so the window and paintings can be regenerated from this repository alone.
-
-Its sampler internals (DDIM, trailing spacing) differ from `infiniteworld`'s, so a seed gives a new painting of the same design, not the identical image. The exact assets used for the results are committed:
+`sdxl_window.py` is an independent re-implementation of the same steps with plain diffusers (same prompts, sizes, strengths, tiles, ControlNet schedule and colour lock). Its sampler internals differ, so a seed gives a new painting of the same design; for the identical images use `kaist_glass.py` (README_KAIST.md, "Reproduce"). The exact assets used for the results are committed:
 - the window: `viewer2/glass_church_s3.png` and `viewer2/surf_church_s3.png`
 - the paintings: `assets/chapel/`
 
