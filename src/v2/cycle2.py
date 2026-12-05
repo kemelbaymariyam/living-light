@@ -56,7 +56,7 @@ def hud(img,st,t,mode,ev,sc,date):
     cv2.line(img,(x0,y),(x1,y),(70,70,70),max(1,int(2*s)))
     pxp=int(x0+(x1-x0)*(t/24.0)); cv2.line(img,(pxp,y-int(6*s)),(pxp,y+int(6*s)),(255,255,255),max(1,int(2*s)))
     T((int(26*s),int(30*s)),"LIVING LIGHT  v2",0.55,(230,225,215))
-    T((int(26*s),int(50*s)),f"KAIST winter window | {sunsky.SITE['name']} | {'-'.join(str(x) for x in date)} | south-facing window",0.40,(150,148,142))
+    T((int(26*s),int(50*s)),f"KAIST Living Light | {sunsky.SITE['name']} | {'-'.join(str(x) for x in date)} | south-facing window",0.40,(150,148,142))
     return img
 
 def main():

@@ -78,7 +78,7 @@
     const cdSum = (Wv.candles ? 2 * Wv.candle_cd : 0) + (Wv.sconces ? 2 * Wv.n_pilasters * Wv.sconce_cd : 0)
                 + (Wv.votives ? 2 * 3 * 5 * Wv.votive_cd : 0);
     const eTot = st.window_incidence + cOn * 4 * Math.PI * cdSum * 1e-5 / (0.5 * aWin);
-    const evC = Math.max(0, Math.min(16.7, L.cinematic_gamma * Math.log2(L.e_noon_reference / Math.max(eTot, 1e-9))));
+    const evC = Math.max(0, Math.min(19.0, L.cinematic_gamma * Math.log2(L.e_noon_reference / Math.max(eTot, 1e-9))));
     const ev = S.cinematic ? evC : 0;
     const q = S.quality;
     const t0 = performance.now();

@@ -194,7 +194,8 @@ def candle_lights(sc, st, device):
     return out
 
 
-EV_MAX = 16.7     # the original capped the artistic exposure at +16 EV; a little more lets the moonlit room show
+EV_MAX = 19.0     # the original capped the artistic exposure at +16 EV. Before dawn the moon has left the south window and
+                  # only moonlit sky reaches the glass (0.01-0.02 lx); the camera needs up to +19 EV there, or the room goes black.
 
 
 def cinematic_ev(st, sc=None):

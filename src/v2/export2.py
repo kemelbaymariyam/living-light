@@ -77,7 +77,8 @@ def main():
         num = den = 0.0
         ratios = []
         import dataclasses
-        sc_nc = dataclasses.replace(sc, candles=False)     # calibrate the window's ambient on window light only
+        # calibrate the window's ambient on window light only: every flame off
+        sc_nc = dataclasses.replace(sc, candles=False, sconces=False, votives=False, lamp=False)
         for t in times:
             st = sunsky.state(float(t))
             _, passes, gb = R2.render(g, st, sc_nc, dict(shadow_samples=8, area_n=8))

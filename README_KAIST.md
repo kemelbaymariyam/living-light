@@ -8,9 +8,11 @@ The chapel, light transport, sun/moon model and viewer are the original project'
 
 | Morning (08:30, Feb 1, 2026) | Midday (12:30) |
 |---|---|
-| ![sunrise](reports/kaist/feb01_0830_morning.png) | ![noon](reports/kaist/feb01_1230_midday.png) |
+| ![sunrise](reports/kaist/feb01_0830_morning.jpg) | ![noon](reports/kaist/feb01_1230_midday.jpg) |
 | **Evening prayer, candles lit (18:30)** | **Full-moon night (00:30)** |
-| ![evening](reports/kaist/feb01_1830_evening.png) | ![moon](reports/kaist/feb01_0030_fullmoon.png) |
+| ![evening](reports/kaist/feb01_1830_evening.jpg) | ![moon](reports/kaist/feb01_0030_fullmoon.jpg) |
+
+**Film (24 h in 24 s, 1920 px, 30 fps):** [cinematic exposure](media/church_s3_feb01_24h_cinematic.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed.mp4) · [contact sheet](reports/kaist/film_contact_sheet.jpg)
 
 ## Open the demo
 
@@ -31,7 +33,7 @@ The time slider drives a live ray trace in a WebGL2 shader. The date menu opens 
 | Chapel, carved frame, altar, candlesticks, sconces | Code (geometry) | None. No image model, no image input. |
 | Light, rays, glow, candle flames, moon, night vision | The renderer (physics) | Real sun and moon positions. |
 
-- Allowed models only: `stabilityai/stable-diffusion-xl-base-1.0` (CreativeML Open RAIL++-M) and the team line/sketch ControlNet: <https://github.com/selim-hk/sdxl-line-sketch-controlnet> (the original release; the updated release is trained on the same data). The ControlNet is trained on Open Images (CC BY 2.0) and is not vendored here. It is used only in the window's two detail passes.
+- Allowed models only: `stabilityai/stable-diffusion-xl-base-1.0` (CreativeML Open RAIL++-M) and the team line/sketch ControlNet: <https://github.com/selim-hk/sdxl-line-sketch-controlnet> (the original release: checkpoint `step-003459`, commit `f198951`; the updated release is trained on the same data). The ControlNet is trained on Open Images (CC BY 2.0) and is not vendored here. It is used only in the window's two detail passes.
 - No fine-tuning, no LoRA, no textual inversion.
 - **No photo is used anywhere.** An earlier version guided the window with the Canny edges of a stained-glass photo (see "Earlier version" at the end). It is no longer part of the result.
 - No manual compositing. Every image is either an SDXL output or a render; all crops, masks and edge maps are computed by code.
@@ -135,7 +137,7 @@ Set `frame = False` to get the original flat band back.
 
 **Window size and camera.** An earlier, taller window (5.10 m) put the frame's head 13 cm under the vault's apex, and the original camera's view stopped at 5.6 m on the window wall, so the arch was cut off. The window is now 4.70 m tall, so the frame tops out at 5.87 m with about half a metre of lunette above. The camera eye moved from z = 8.70 to 9.60 m and tilts up about 6°: the view now reaches 6.6 m on the window wall, and the floor stays in frame up to 3.8 m from the wall, as before.
 
-![frame close-up](reports/kaist/frame_closeup.png)
+![frame close-up](reports/kaist/frame_closeup.jpg)
 
 ## 3. Painted chapel
 
@@ -230,7 +232,7 @@ Sun and moon light arrive in parallel, so at any moment all their beams go one w
 Moonlight is sunlight reflected by a slightly reddish moon. It looks blue-white because at night the eye switches to the rods, which are most sensitive to blue-green and blind to colour (the Purkinje shift). `render2.scotopic` and `shader.js scotopic` model this in the tone mapper:
 
 - **Rod luminance** from CIE XYZ: 0.36169 Z + 1.18214 Y − 0.36633 X, shown moonlit blue (tint 0.50 / 0.72 / 1.35, normalised to unit luminance).
-- The night exposure cap is raised from +16 to +16.7 EV (`render2.EV_MAX`), so the moonlit room just shows.
+- The night exposure cap is raised from +16 to +19 EV (`render2.EV_MAX`, and `app.js`). From about 03:30 the moon has moved west, out of the south window, and only moonlit sky reaches the glass (0.01–0.02 lux, against 0.14 lux at 01:00). The camera needs up to +19 EV there; with the old cap the room went black until the candles were lit at 05:30. Hours where the moon shines in are unchanged (about +16 EV).
 - **Strength:** `0.9 · smoothstep(−2°, −12°, sun altitude)`.
 - **Bright pixels keep their colour:** the effect fades out between exposed luminance 0.03 and 0.30, so the window stays in cone vision while the room, the moon's light pool and the moonbeam turn blue-white.
 
@@ -244,7 +246,7 @@ Two candlesticks stand on the sanctuary step either side of the window (`scene2.
   - The viewer adds the candles' flux to its ambient term with the same calibration as the window.
 - **Halo:** each flame lights the smoke around it (inverse square, the same phase function), in the shafts pass.
 - **Flame:** a small teardrop, 1.3 × 4 cm, of about 12,000 cd/m². It is widened to at least 0.7 pixel and energy-normalised, so it never aliases.
-- **Exposure:** a lit candle inside the room gives about 1000× the light of the full moon, and a camera or the eye adapts to it. `render2.cinematic_ev` (and `app.js`) therefore meters every flame as well. Their flux is expressed as the window illuminance that would put the same flux into the room through glass of transmittance 0.5. With the candles lit, the night exposure drops from +16.7 EV to about +10 EV.
+- **Exposure:** a lit candle inside the room gives about 1000× the light of the full moon, and a camera or the eye adapts to it. `render2.cinematic_ev` (and `app.js`) therefore meters every flame as well. Their flux is expressed as the window illuminance that would put the same flux into the room through glass of transmittance 0.5. With the candles lit, the night exposure drops from about +16 EV to about +10 EV.
 - **Viewer:** the two step candles cast soft shadows; the sconces light unshadowed, to keep the browser fast. Offline, every light has shadows, started 3 cm off the surface with a tight penumbra, and no light is closer than 20 cm in the falloff.
 
 Turn the shafts off with `cfg={"shafts": False}` in `render2.render`, or `shaftSteps: 0` in the viewer. Turn the candles off with `candles = False` in `scene2`.
@@ -301,7 +303,7 @@ python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 19
 python src/v2/cycle2.py  --design church_s3 --date fullmoon --seconds 24 --width 1920
 ```
 
-Films are written to `outputs/v2/video/church_s3_v2_fullmoon_{cinematic,fixed}.mp4`. At 1920 px a 24-hour film takes about an hour on one A100 slice. `outputs/` is not committed.
+Films are written to `outputs/v2/video/church_s3_v2_fullmoon_{cinematic,fixed}.mp4`. At 1920 px a 24-hour film takes about an hour on one A100 slice. `outputs/` is not committed; the two final films are copied to `media/`. The caption in these films still reads "KAIST winter window"; `cycle2.py` now writes "KAIST Living Light".
 
 ## Earlier version (not part of the result)
 
@@ -310,7 +312,7 @@ Before the windows were made from text, the window was guided by the Canny edges
 ## Credits
 
 - **Living Light** (chapel, PyTorch renderer, sun/moon model, WebGL viewer): the original project by GitHub user kemelbaymariyam.
-- **Team ControlNet:** selim-hk/sdxl-line-sketch-controlnet-updated.
+- **Team ControlNet:** selim-hk/sdxl-line-sketch-controlnet, original release (checkpoint `step-003459`), trained by our team on Open Images (CC BY 2.0).
 - **KAIST version** (window from text, glass asset, painted chapel, furnishings, carved frame, light shafts, candles, night vision, fixes above): this branch.
 
 Code licence: not chosen yet. See [NOTICE.md](NOTICE.md).
