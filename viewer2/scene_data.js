@@ -7,12 +7,22 @@ window.LL = {
   "rise": 3.6,
   "depth": 11.2,
   "wall_thickness": 0.6,
-  "win_w": 3.4,
-  "win_h": 5.1,
+  "win_w": 2.115,
+  "win_h": 4.7,
   "win_cx": 0.0,
   "win_sill": 0.7,
+  "win_shape": "round",
   "surround_w": 0.26,
   "surround_d": 0.1,
+  "frame": true,
+  "frame_rebate": 0.018,
+  "frame_w": 0.34,
+  "frame_d": 0.14,
+  "frame_round": 0.04,
+  "roll_r": 0.085,
+  "roll_s": 0.09,
+  "hood_r": 0.045,
+  "hood_s": 0.44,
   "pilaster_w": 0.46,
   "pilaster_d": 0.17,
   "pilaster_spacing": 2.2,
@@ -27,6 +37,31 @@ window.LL = {
   "niche_h": 1.55,
   "step_depth": 1.7,
   "step_h": 0.32,
+  "candles": true,
+  "candle_x": 1.8,
+  "candle_z": 0.55,
+  "candle_cd": 1.5,
+  "sconces": true,
+  "sconce_y": 2.05,
+  "sconce_cd": 0.6,
+  "altar": true,
+  "altar_w": 1.5,
+  "altar_d": 0.62,
+  "altar_h": 0.92,
+  "altar_z": 0.95,
+  "lamp": false,
+  "variant": "a",
+  "votives": false,
+  "votive_x": 2.3,
+  "votive_z": 2.35,
+  "votive_cd": 0.25,
+  "carpet": false,
+  "lamp_pos": [
+   -1.55,
+   3.55,
+   1.45
+  ],
+  "lamp_cd": 0.2,
   "albedo_floor": [
    0.4,
    0.372,
@@ -65,11 +100,11 @@ window.LL = {
    "eye": [
     0.8,
     1.58,
-    8.7
+    9.6
    ],
    "target": [
     0.22,
-    2.05,
+    2.56,
     0.6
    ],
    "up": [
@@ -82,24 +117,24 @@ window.LL = {
    "height": 360
   },
   "window_rect": [
-   -1.7,
+   -1.0575,
    0.7,
-   1.7,
-   5.8
+   1.0575,
+   5.4
   ],
   "apex": 6.4,
   "arc_c": 0.4249999999999998,
   "arc_R": 3.625
  },
  "site": {
-  "name": "Chartres, France",
-  "lat_deg": 48.4475,
-  "lon_deg": 1.4878,
-  "tz_hours": 1.0,
+  "name": "KAIST, Daejeon, Korea",
+  "lat_deg": 36.3721,
+  "lon_deg": 127.3604,
+  "tz_hours": 9.0,
   "date": [
    2026,
-   3,
-   20
+   2,
+   1
   ],
   "window_faces": "south"
  },
@@ -133,7 +168,29 @@ window.LL = {
  "solar_constant": 1361.0,
  "luminous_efficacy": 105.0,
  "area_total": 346.4208541587954,
+ "tex_gain": {
+  "wall": 1.7764,
+  "floor": 1.1026,
+  "vault": 2.3428,
+  "fresco": 2.0344,
+  "stone": 0.8999,
+  "altar_frontal": 1.7124,
+  "altar_linen": 1.2245,
+  "bronze": 2.6529
+ },
+ "variants": {},
+ "variant_gains": {},
  "dates": [
+  {
+   "key": "fullmoon",
+   "label": "Feb 1, 2026 - full moon",
+   "date": [
+    2026,
+    2,
+    1
+   ],
+   "note": "KAIST, Daejeon (36.4 N). Low winter sun all day (37 deg at noon): golden rays at sunrise and sunset, wide rays through the nave at midday. The full moon (exact at 07:09 on Feb 2) shines through the glass from about 22:00 to 03:00."
+  },
   {
    "key": "equinox",
    "label": "March equinox",
@@ -142,7 +199,7 @@ window.LL = {
     3,
     20
    ],
-   "note": "Sun and full moon both culminate ~41.5 deg due south - too high to appear in the window."
+   "note": "KAIST, Daejeon (36.4 N): the noon sun stands at about 53.6 deg - the light pool stays close to the window wall."
   },
   {
    "key": "winter",
@@ -152,7 +209,7 @@ window.LL = {
     12,
     21
    ],
-   "note": "Noon sun sits at 18.0 deg due south: the solar disc appears in the glass."
+   "note": "Noon sun at about 30.2 deg due south: the low winter light reaches deep into the chapel."
   },
   {
    "key": "summer",
@@ -162,42 +219,316 @@ window.LL = {
     6,
     21
    ],
-   "note": "Midnight full moon sits at 17.7 deg due south: the lunar disc appears in the glass."
+   "note": "Noon sun at about 77 deg, almost overhead; the midnight full moon is low (~30 deg) and throws the window's pattern at night."
   }
  ],
  "designs": [
   {
-   "name": "rose_celestial",
-   "candidate": "jewel_s2024",
-   "texture": "glass_rose_celestial.png",
-   "surface": "surf_rose_celestial.png",
+   "name": "church_s3",
+   "candidate": "church-s3-x4",
+   "variant": "a",
+   "texture": "glass_church_s3.png",
+   "surface": "surf_church_s3.png",
    "mean_tau_rgb": [
-    0.30446,
-    0.18678,
-    0.19349
+    0.29769,
+    0.26991,
+    0.21588
    ],
-   "ambient_calibration": 0.84701,
+   "ambient_calibration": 0.82244,
+   "glow_cells": [
+    [
+     -0.79313,
+     5.10625,
+     0.0,
+     0.11159,
+     0.19899,
+     0.21859,
+     0.22814
+    ],
+    [
+     -0.26437,
+     5.10625,
+     0.0,
+     0.28635,
+     0.35657,
+     0.30707,
+     0.22388
+    ],
+    [
+     0.26437,
+     5.10625,
+     0.0,
+     0.28635,
+     0.34949,
+     0.30654,
+     0.21502
+    ],
+    [
+     0.79313,
+     5.10625,
+     0.0,
+     0.11159,
+     0.19516,
+     0.21552,
+     0.21895
+    ],
+    [
+     -0.79313,
+     4.51875,
+     0.0,
+     0.29363,
+     0.27753,
+     0.27824,
+     0.25091
+    ],
+    [
+     -0.26437,
+     4.51875,
+     0.0,
+     0.31064,
+     0.45248,
+     0.36742,
+     0.27078
+    ],
+    [
+     0.26437,
+     4.51875,
+     0.0,
+     0.31064,
+     0.46286,
+     0.36006,
+     0.24886
+    ],
+    [
+     0.79313,
+     4.51875,
+     0.0,
+     0.29363,
+     0.31938,
+     0.29076,
+     0.25515
+    ],
+    [
+     -0.79313,
+     3.93125,
+     0.0,
+     0.31064,
+     0.33365,
+     0.30678,
+     0.18711
+    ],
+    [
+     -0.26437,
+     3.93125,
+     0.0,
+     0.31064,
+     0.46915,
+     0.36541,
+     0.28968
+    ],
+    [
+     0.26437,
+     3.93125,
+     0.0,
+     0.31064,
+     0.45932,
+     0.33869,
+     0.26217
+    ],
+    [
+     0.79313,
+     3.93125,
+     0.0,
+     0.31064,
+     0.38785,
+     0.32506,
+     0.21224
+    ],
+    [
+     -0.79313,
+     3.34375,
+     0.0,
+     0.31064,
+     0.3495,
+     0.27683,
+     0.14436
+    ],
+    [
+     -0.26437,
+     3.34375,
+     0.0,
+     0.31064,
+     0.24642,
+     0.24584,
+     0.29353
+    ],
+    [
+     0.26437,
+     3.34375,
+     0.0,
+     0.31064,
+     0.33799,
+     0.27923,
+     0.25689
+    ],
+    [
+     0.79313,
+     3.34375,
+     0.0,
+     0.31064,
+     0.33075,
+     0.24552,
+     0.13313
+    ],
+    [
+     -0.79313,
+     2.75625,
+     0.0,
+     0.31064,
+     0.33077,
+     0.26144,
+     0.13824
+    ],
+    [
+     -0.26437,
+     2.75625,
+     0.0,
+     0.31064,
+     0.1634,
+     0.20507,
+     0.24283
+    ],
+    [
+     0.26437,
+     2.75625,
+     0.0,
+     0.31064,
+     0.20968,
+     0.21347,
+     0.22323
+    ],
+    [
+     0.79313,
+     2.75625,
+     0.0,
+     0.31064,
+     0.31831,
+     0.22549,
+     0.14054
+    ],
+    [
+     -0.79313,
+     2.16875,
+     0.0,
+     0.31064,
+     0.32145,
+     0.2775,
+     0.18743
+    ],
+    [
+     -0.26437,
+     2.16875,
+     0.0,
+     0.31064,
+     0.17771,
+     0.22333,
+     0.23494
+    ],
+    [
+     0.26437,
+     2.16875,
+     0.0,
+     0.31064,
+     0.22409,
+     0.24814,
+     0.24975
+    ],
+    [
+     0.79313,
+     2.16875,
+     0.0,
+     0.31064,
+     0.29647,
+     0.24153,
+     0.17924
+    ],
+    [
+     -0.79313,
+     1.58125,
+     0.0,
+     0.31064,
+     0.22858,
+     0.24529,
+     0.19701
+    ],
+    [
+     -0.26437,
+     1.58125,
+     0.0,
+     0.31064,
+     0.20105,
+     0.29304,
+     0.26844
+    ],
+    [
+     0.26437,
+     1.58125,
+     0.0,
+     0.31064,
+     0.23131,
+     0.24459,
+     0.26814
+    ],
+    [
+     0.79313,
+     1.58125,
+     0.0,
+     0.31064,
+     0.23742,
+     0.26808,
+     0.19373
+    ],
+    [
+     -0.79313,
+     0.99375,
+     0.0,
+     0.31064,
+     0.24574,
+     0.21825,
+     0.16315
+    ],
+    [
+     -0.26437,
+     0.99375,
+     0.0,
+     0.31064,
+     0.24878,
+     0.27274,
+     0.22923
+    ],
+    [
+     0.26437,
+     0.99375,
+     0.0,
+     0.31064,
+     0.23942,
+     0.21951,
+     0.16841
+    ],
+    [
+     0.79313,
+     0.99375,
+     0.0,
+     0.31064,
+     0.21707,
+     0.20324,
+     0.15649
+    ]
+   ],
    "ambient_fit": {
     "n_times": 24,
-    "rel_err_mean_abs_pct": 8.06,
-    "rel_err_max_pct": 38.92
-   }
-  },
-  {
-   "name": "tree_celestial",
-   "candidate": "forest_s190",
-   "texture": "glass_tree_celestial.png",
-   "surface": "surf_tree_celestial.png",
-   "mean_tau_rgb": [
-    0.3002,
-    0.32526,
-    0.15884
-   ],
-   "ambient_calibration": 0.83064,
-   "ambient_fit": {
-    "n_times": 24,
-    "rel_err_mean_abs_pct": 7.83,
-    "rel_err_max_pct": 42.62
+    "rel_err_mean_abs_pct": 14.28,
+    "rel_err_max_pct": 37.47
    }
   }
  ]

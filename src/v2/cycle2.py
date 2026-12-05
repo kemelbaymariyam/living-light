@@ -56,7 +56,7 @@ def hud(img,st,t,mode,ev,sc,date):
     cv2.line(img,(x0,y),(x1,y),(70,70,70),max(1,int(2*s)))
     pxp=int(x0+(x1-x0)*(t/24.0)); cv2.line(img,(pxp,y-int(6*s)),(pxp,y+int(6*s)),(255,255,255),max(1,int(2*s)))
     T((int(26*s),int(30*s)),"LIVING LIGHT  v2",0.55,(230,225,215))
-    T((int(26*s),int(50*s)),f"rose celestial | {sunsky.SITE['name']} | {'-'.join(str(x) for x in date)} | south-facing window",0.40,(150,148,142))
+    T((int(26*s),int(50*s)),f"KAIST winter window | {sunsky.SITE['name']} | {'-'.join(str(x) for x in date)} | south-facing window",0.40,(150,148,142))
     return img
 
 def main():
@@ -66,26 +66,29 @@ def main():
     ap.add_argument("--fps",type=int,default=30)
     ap.add_argument("--seconds",type=float,default=24.0)
     ap.add_argument("--date",default="equinox")
+    ap.add_argument("--no-candles",action="store_true",help="leave the candles out (window light only)")
     a=ap.parse_args()
-    dates={"equinox":(2026,3,20),"winter":(2026,12,21),"summer":(2026,6,21)}
+    dates={"equinox":(2026,3,20),"winter":(2026,12,21),"summer":(2026,6,21),"fullmoon":(2026,2,1)}
     date=dates[a.date]; site=dict(sunsky.SITE); site["date"]=date
-    sc=Scene2(); sc.camera.width=a.width; sc.camera.height=int(round(a.width*9/16))
+    import scene2 as _S2
+    sc=_S2.for_design(a.design); sc.camera.width=a.width; sc.camera.height=int(round(a.width*9/16))
+    if a.no_candles: sc.candles=False
     glass=R2.Glass2(a.design)
     n=int(round(a.fps*a.seconds))
     vd=os.path.join(ROOT,"outputs","v2","video"); os.makedirs(vd,exist_ok=True)
     wr={}
     for mode in ("cinematic","fixed"):
-        p=os.path.join(vd,f"{a.design}_v2_{a.date}_{mode}.mp4")
+        p=os.path.join(vd,f"{a.design}_v2_{a.date}{'_nocandles' if a.no_candles else ''}_{mode}.mp4")
         w=cv2.VideoWriter(p,cv2.VideoWriter_fourcc(*"mp4v"),a.fps,(sc.camera.width,sc.camera.height))
         assert w.isOpened(),p; wr[mode]=(w,p)
     t0=time.time()
     for i in range(n):
         t=24.0*i/n; st=sunsky.state(t,site)
         lin,_,_=R2.render(glass,st,sc,dict(shadow_samples=10,area_n=9))
-        ev=float(sunsky.cinematic_ev(st))
+        ev=R2.cinematic_ev(st,sc)
         for mode in ("cinematic","fixed"):
             e=R2.EXPOSURE_FIXED*(2.0**(ev if mode=="cinematic" else 0.0))
-            wr[mode][0].write(hud(R2.to_png(R2.tonemap(lin,e)),st,t,mode,ev,sc,date))
+            wr[mode][0].write(hud(R2.to_png(R2.tonemap(lin,e,night=R2.night_weight(st))),st,t,mode,ev,sc,date))
         if i%60==0: print(f"  {i:4d}/{n} t={t:5.2f} {str(st['dominant']):>4} ({time.time()-t0:.0f}s)")
     for m,(w,p) in wr.items():
         w.release(); print(f"video -> {p} ({os.path.getsize(p)/1e6:.1f} MB)")

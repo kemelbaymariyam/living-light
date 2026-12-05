@@ -28,20 +28,32 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
                                                preserveDrawingBuffer: true });
       if (!gl) throw new Error("WebGL2 is not available in this browser.");
       this.gl = gl; this.canvas = canvas;
-      const prog = gl.createProgram();
-      gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
-      gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, window.LLShader(window.LL)));
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
-        throw new Error(gl.getProgramInfoLog(prog));
-      this.prog = prog; gl.useProgram(prog);
-      this.u = {};
-      for (const n of ["uRes","uEye","uFwd","uRight","uUp","uTanX","uTanY","uSunDir",
+      // one program per chapel setting ("a", and each entry of LL.variants): the same room with its own
+      // furnishings and the window it belongs to (that design's glow cells go first)
+      const LL = window.LL;
+      const NAMES = ["uRes","uEye","uFwd","uRight","uUp","uTanX","uTanY","uSunDir",
                        "uMoonDir","uSunRGB","uMoonRGB","uSkyRGB","uSunE","uMoonE",
                        "uSkyE","uSunAlt","uExposure","uAmbK","uMoonOn","uGlassScatter",
-                       "uMeanTau","uGlass","uSurf","uShadowSteps","uMarchSteps",
-                       "uBeamSamples","uAreaN"])
-        this.u[n] = gl.getUniformLocation(prog, n);
+                       "uMeanTau","uGlass","uSurf","uWallTex","uFloorTex","uVaultTex","uStoneTex","uBronzeTex","uFrontalTex","uLinenTex","uCarpetTex","uShadowSteps","uMarchSteps",
+                       "uBeamSamples","uAreaN","uShaftSteps","uHazeSun","uHazeMoon","uNight","uCandleOn","uTime"];
+      this.progs = {};
+      for (const v of ["a"].concat(Object.keys(LL.variants || {}))) {
+        const d = LL.designs.find(x => (x.variant || "a") === v) || LL.designs[0];
+        const C = Object.assign({}, LL, { designs: [d].concat(LL.designs.filter(x => x !== d)),
+                                          scene: Object.assign({}, LL.scene, v === "a" ? {} : LL.variants[v]),
+                                          tex_gain: Object.assign({}, LL.tex_gain, (LL.variant_gains || {})[v] || {}) });
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
+        gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, window.LLShader(C)));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+          throw new Error(gl.getProgramInfoLog(prog));
+        const u = {};
+        for (const n of NAMES) u[n] = gl.getUniformLocation(prog, n);
+        this.progs[v] = { prog, u };
+      }
+      this.prog = this.progs.a.prog; this.u = this.progs.a.u;
+      gl.useProgram(this.prog);
       this.vao = gl.createVertexArray();
       const cam = window.LL.scene.camera;
       const e = cam.eye, f = norm([cam.target[0]-e[0], cam.target[1]-e[1], cam.target[2]-e[2]]);
@@ -49,7 +61,9 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
       this.cam = { e, f, r, up: cross(r, f), tanx: Math.tan(cam.fov_h_deg*Math.PI/360) };
       this.tex = {};
     }
-    loadTexture(name, url) {
+    // a texture that may not exist (a setting's own paintings): resolves to null instead of failing the page
+    loadOptional(name, url, mip) { return this.loadTexture(name, url, mip).catch(() => null); }
+    loadTexture(name, url, mip) {
       const gl = this.gl;
       return new Promise((res, rej) => {
         const img = new Image();
@@ -57,7 +71,17 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
           const t = gl.createTexture();
           gl.bindTexture(gl.TEXTURE_2D, t);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          // painted chapel textures are mip-mapped (and anisotropically filtered where the GPU allows):
+          // walls seen at a grazing angle would otherwise alias into streaks
+          if (mip) {
+            gl.generateMipmap(gl.TEXTURE_2D);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+            const an = gl.getExtension("EXT_texture_filter_anisotropic");
+            if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT,
+                                     Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+          } else {
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          }
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -68,18 +92,37 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
       });
     }
     draw(st, o) {
-      const gl = this.gl, u = this.u, c = this.cam;
+      const v = (o.variant && this.progs[o.variant]) ? o.variant : "a";
+      const P = this.progs[v];
+      const gl = this.gl, u = P.u, c = this.cam;
+      const T = n => (v !== "a" && this.tex[n + "_" + v]) || this.tex[n];     // the setting's own painting
       const w = Math.max(16, Math.round(this.canvas.clientWidth * o.scale));
       const h = Math.max(16, Math.round(this.canvas.clientHeight * o.scale));
       if (this.canvas.width !== w || this.canvas.height !== h) {
         this.canvas.width = w; this.canvas.height = h;
       }
       gl.viewport(0, 0, w, h);
-      gl.useProgram(this.prog); gl.bindVertexArray(this.vao);
+      gl.useProgram(P.prog); gl.bindVertexArray(this.vao);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex[o.design]);
       gl.uniform1i(u.uGlass, 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tex[o.design + "_s"]);
       gl.uniform1i(u.uSurf, 1);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T("chapel_wall"));
+      gl.uniform1i(u.uWallTex, 2);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.tex["chapel_floor"]);
+      gl.uniform1i(u.uFloorTex, 3);
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, T("chapel_vault"));
+      gl.uniform1i(u.uVaultTex, 4);
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.tex["chapel_stone"]);
+      gl.uniform1i(u.uStoneTex, 5);
+      gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, this.tex["bronze"]);
+      gl.uniform1i(u.uBronzeTex, 6);
+      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, T("altar_frontal"));
+      gl.uniform1i(u.uFrontalTex, 7);
+      gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, this.tex["altar_linen"]);
+      gl.uniform1i(u.uLinenTex, 8);
+      gl.activeTexture(gl.TEXTURE9); gl.bindTexture(gl.TEXTURE_2D, T("carpet") || this.tex["chapel_floor"]);
+      gl.uniform1i(u.uCarpetTex, 9);
       gl.uniform2f(u.uRes, w, h);
       gl.uniform3fv(u.uEye, c.e); gl.uniform3fv(u.uFwd, c.f);
       gl.uniform3fv(u.uRight, c.r); gl.uniform3fv(u.uUp, c.up);
@@ -97,6 +140,17 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
       gl.uniform1i(u.uMarchSteps, o.marchSteps);
       gl.uniform1i(u.uBeamSamples, o.beamSamples);
       gl.uniform1i(u.uAreaN, o.areaN);
+      // haze for the light shafts (render2.haze_k): thicker at sunrise / sunset, night mist for the moonbeam
+      const sm = (a, b, x) => { const q = Math.min(Math.max((x - a) / (b - a), 0), 1); return q * q * (3 - 2 * q); };
+      gl.uniform1i(u.uShaftSteps, o.shaftSteps === undefined ? 40 : o.shaftSteps);
+      // dust (same at every hour) + candle smoke from dusk to after dawn (render2.haze_k); night vision as the
+      // sun sinks (render2.night_weight)
+      const haze = 0.026 + 0.16 * (1 - sm(-2, 24, st.sun_alt));
+      gl.uniform1f(u.uHazeSun, haze);
+      gl.uniform1f(u.uHazeMoon, haze);
+      gl.uniform1f(u.uNight, 0.9 * sm(-2, -12, st.sun_alt));
+      gl.uniform1f(u.uCandleOn, o.candleOn || 0);
+      gl.uniform1f(u.uTime, st.t);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.finish();
     }
