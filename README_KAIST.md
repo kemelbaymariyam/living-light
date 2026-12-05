@@ -297,6 +297,8 @@ The stills match `reports/kaist/feb01_*.jpg`. They render in about 45 s; the 60 
 
 **C. Why the ControlNet is needed:** `python tools/window/controlnet_ablation.py` (results in [`reports/kaist/controlnet_ablation.md`](reports/kaist/controlnet_ablation.md)).
 
+**Fig. 2 (the team ControlNet on a code-drawn line drawing, anime prompt, seed 190):** `python tools/window/fig2_house.py` (the committed image is [`controlnet/examples/house-sketch-anime-seed190.png`](controlnet/examples/house-sketch-anime-seed190.png)).
+
 **D. The poster and write-up:** see [`submission/README.md`](submission/README.md).
 
 The commands below are the runs that made the committed window and paintings. `tools/window/kaist_glass.py` and its samplers (`tools/window/glass_sampler.py`) are in this repository and load only SDXL Base 1.0 (pinned revision, SHA-256 checked; `python tools/window/glass_sampler.py --download` fetches it) and the team ControlNet in `controlnet/` (release f198951, the same weights that made the window). The sampler runs deterministically: on our A100 slice, `gen-text --seeds 3` gives the committed seed-3 window pixel for pixel, and the first detail pass with the ControlNet gives the committed x2 image.

@@ -33,7 +33,18 @@ import sdxl_window as SW                                          # noqa: E402
 ROOT = SW.ROOT
 OUT = ROOT / "outputs" / "kaist-glass" / "ablation"
 CROP = "248,522,2548,5632"           # the final window's crop (w/h 0.45, the 2.115 x 4.70 m opening)
-FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+FONTS = ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",     # the font of the committed figure
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf", "Arial Bold.ttf")
+
+
+def label_font(size):
+    """The first bold sans font this machine has (only the figure's labels depend on it), else Pillow's own."""
+    for f in FONTS:
+        try:
+            return ImageFont.truetype(f, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
 
 
 def generate():
@@ -99,7 +110,7 @@ def glass_and_light():
 def figure(m):
     """Window crops (the lower figure's face and hands) with the measures. The 12:30 floor pools are rendered too
     (outputs/v2/renders/ablation_*/) but at the camera's distance they look alike, so they are not in the figure."""
-    fs = ImageFont.truetype(FONT, 34)
+    fs = label_font(34)
     names = {"A": "A  SDXL only (x4 upscale)", "B": "B  detail passes, no ControlNet",
              "C": "C  detail passes + our ControlNet"}
     box = (940, 3300, 1800, 4160)
