@@ -40,7 +40,6 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-os.environ.setdefault("HF_HOME", "/root/CreativeGen/checkpoints/hf")
 sys.path.insert(0, HERE)
 
 import render as R
@@ -49,7 +48,7 @@ from scene import Scene
 from scene_guide import SceneGuide, light_phrase
 
 SDXL = "stabilityai/stable-diffusion-xl-base-1.0"
-CNET = "/root/CreativeGen/sdxl-line-sketch-controlnet"
+CNET = os.environ.get("LIVINGLIGHT_CN_DIR", os.path.join(ROOT, "controlnet"))   # the team ControlNet (release f198951)
 
 BASE_PROMPT = (
     "interior photograph of a small gothic stone chapel, one tall stained glass "

@@ -8,7 +8,7 @@ density from the colour's saturation (pale glass ~0.88, deep pot-metal ~0.42), t
 painting's fine mottle; the lead came is the painting's dark lines. The texture covers the glass opening exactly
 (its bounding box), which sets the window's width / height in scene2.
 
-    .venv/bin/python -I scripts/kaist_light_asset.py --project /root/team/kaist-light
+    python tools/window/kaist_light_asset.py --project .
 """
 import argparse
 import json

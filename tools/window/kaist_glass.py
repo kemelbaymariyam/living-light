@@ -1,12 +1,15 @@
-"""KAIST stained-glass windows: SDXL base + team line/sketch ControlNet on Canny edges of two given images.
+"""The scripts that made the committed KAIST church window and chapel paintings (SDXL Base 1.0 + the team
+line/sketch ControlNet only).
 
-    guide   Canny (100/200) of the stained-glass window photo (lead lines, arch, frame) with its glass-texture specks
-            removed (small connected components), and Canny of the KAIST logo set into the central medallion (the
-            window's own lines are cleared behind it). Classical image processing only; no drawing.
-    gen     SDXL base 1.0 from noise, team ControlNet on the guide, one prompt per theme; several seeds.
+    gen-text   SDXL base 1.0 from noise, from text only (ControlNet scale 0); the team picked church seed 3
+    own-guide  Canny (100/200) of that generated window, specks removed: the ControlNet's condition
+    hires      x2 detail pass (Lanczos + one joint SDEdit / MultiDiffusion pass, team ControlNet on the own guide)
+    texture    the chapel paintings (one joint MultiDiffusion pass each)
+    recolor, upscale   other experiments with the same models
 
-    .venv/bin/python -I scripts/kaist_glass.py guide
-    .venv/bin/python -I scripts/kaist_glass.py gen --themes autumn --seeds 1 2 3 4
+The samplers are in glass_sampler.py (SDXL Base 1.0 at a pinned revision + the team ControlNet in controlnet/); they
+run deterministically, so a seed gives the same image on the same GPU and library versions. Commands used for the results: see README.md in this folder.
+This copy keeps only the commands that work from text or from the team's own generated images.
 """
 import argparse
 import json
@@ -19,19 +22,13 @@ import torch
 from PIL import Image
 from scipy import ndimage
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
-import campus_grand_zoom as G                                          # noqa: E402
-import grand_zoom_cn as C                                              # noqa: E402
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]                                                  # the repository root
+sys.path.insert(0, str(HERE))                                          # glass_sampler.py (this folder)
+import glass_sampler as S                                              # noqa: E402
 
 OUT = ROOT / "outputs/kaist-glass"
-WIN = ROOT / "assets/glass/window_photo.png"
-LOGO = ROOT / "assets/glass/kaist_logo.png"
 SIZE = (704, 1408)                      # an SDXL training size with the window's 1:2 aspect
-CROP = (150, 30, 830, 1390)             # window photo: arch, glass, frame and sill (x0, y0, x1, y1)
-LOGO_CENTRE = (490, 700)                # in the photo: the central flower medallion
-LOGO_WIDTH = 440                        # photo px
 
 TAIL = ("heavy black lead came between every piece of glass, backlit by brilliant light, luminous, richly saturated "
         "jewel-toned glass, intricate, masterpiece, sharp detail, set in a dark stone wall of a dim chapel at night")
@@ -53,56 +50,6 @@ def prompt(theme):
     return f"a magnificent stained glass window, {THEMES[theme]}, {TAIL}"
 
 
-def cmd_guide(a):
-    OUT.mkdir(parents=True, exist_ok=True)
-    win = Image.open(WIN).convert("RGB")
-    e = np.asarray(C.edges(win, 100, 200))[..., 0] > 0
-    lab, n = ndimage.label(e, structure=np.ones((3, 3)))
-    sizes = ndimage.sum(e, lab, range(1, n + 1))
-    keep = np.isin(lab, 1 + np.where(sizes >= a.min_len)[0])            # glass-texture specks out, lead lines in
-    logo = Image.open(LOGO).convert("RGB")
-    le = np.asarray(C.edges(logo, 100, 200))[..., 0] > 0
-    ys, xs = np.where(le)
-    le = le[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    s = LOGO_WIDTH / le.shape[1]
-    lw, lh = LOGO_WIDTH, int(round(le.shape[0] * s))
-    lim = np.asarray(Image.fromarray((le * 255).astype(np.uint8)).resize((lw, lh), Image.BILINEAR)) > 60
-    x0, y0 = LOGO_CENTRE[0] - lw // 2, LOGO_CENTRE[1] - lh // 2
-    pad = a.clear_pad
-    if a.logo:                                                          # optional; the window alone by default
-        keep[y0 - pad:y0 + lh + pad, x0 - pad:x0 + lw + pad] = False     # the window's own lines cleared behind it
-        keep[y0:y0 + lh, x0:x0 + lw] |= lim
-    g = Image.fromarray((keep * 255).astype(np.uint8)).crop(CROP).resize(SIZE, Image.BILINEAR)
-    g = Image.fromarray(((np.asarray(g) > 50) * 255).astype(np.uint8)).convert("RGB")
-    g.save(OUT / "guide.png")
-    G.write_json(OUT / "guide.json", {
-        "sources": {"window": WIN.name, "logo": LOGO.name}, "canny": [100, 200], "min_component_px": a.min_len,
-        "logo": bool(a.logo), "logo_centre_px": LOGO_CENTRE, "logo_width_px": LOGO_WIDTH, "clear_pad_px": pad, "crop": CROP,
-        "size": SIZE, "note": "classical image processing only (Canny, connected components, resize)"})
-    print("guide", g.size, int(keep.sum()), "edge px", flush=True)
-
-
-def cmd_gen(a):
-    guide = Image.open(OUT / "guide.png").convert("RGB")
-    smp = C.CNSampler()
-    W, H = SIZE
-    for theme in a.themes:
-        for seed in a.seeds:
-            f = OUT / f"{theme}-s{seed}.png"
-            if f.exists() and not a.force:
-                continue
-            t0 = time.time()
-            z = smp.run_cn(prompt(theme), NEG, seed, torch.zeros(1, 4, H // 8, W // 8, device="cuda"), 1.0,
-                           control=guide, cn_scale=a.cn_scale,
-                           cn_end=a.cn_end, steps=a.steps, cfg=a.cfg)
-            smp.decode(z).save(f)
-            G.write_json(f.with_suffix(".json"), {"theme": theme, "seed": seed, "prompt": prompt(theme),
-                                                  "negative": NEG, "cn_scale": a.cn_scale, "cn_end": a.cn_end,
-                                                  "steps": a.steps, "cfg": a.cfg, "controlnet": str(C.CN_DIR.name),
-                                                  "elapsed_seconds": round(time.time() - t0, 1)})
-            print(f.name, f"{time.time() - t0:.0f}s", flush=True)
-
-
 # windows from text alone: no photo, no edge map, no ControlNet (cn_scale 0). The lead lines are later taken
 # from the generated image itself (glass_lead.py --src)
 TEXT_TAIL = ("front view of one single tall stained glass window with a round arched top, the window fills the whole "
@@ -120,7 +67,7 @@ TEXT_NEG = ("wall, stone, brick, room, interior, floor, curtains, perspective, t
 
 def cmd_gen_text(a):
     from PIL import Image as _I
-    smp = C.CNSampler()
+    smp = S.CNSampler()
     W, H = SIZE
     black = _I.new("RGB", (W, H))
     for theme in a.themes:
@@ -133,7 +80,7 @@ def cmd_gen_text(a):
             z = smp.run_cn(prompt, neg, seed, torch.zeros(1, 4, H // 8, W // 8, device="cuda"), 1.0,
                            control=black, cn_scale=0.0, cn_end=0.0, steps=a.steps, cfg=a.cfg)
             smp.decode(z).save(f)
-            G.write_json(f.with_suffix(".json"), {"theme": theme, "seed": seed, "prompt": prompt, "negative": neg,
+            S.write_json(f.with_suffix(".json"), {"theme": theme, "seed": seed, "prompt": prompt, "negative": neg,
                                                   "controlnet": None, "photo": None, "steps": a.steps, "cfg": a.cfg})
             print(f.name, f"{time.time() - t0:.0f}s", flush=True)
 
@@ -153,7 +100,7 @@ def own_guide(src_path, min_len=30):
     """ControlNet guide from a generated window's own edges (our output, no photo): Canny 100/200 at the SDXL size,
     specks under min_len px removed. Saved next to the recolours as <name>-guide.png."""
     src = Image.open(src_path).convert("RGB").resize(SIZE, Image.LANCZOS)
-    e = np.asarray(C.edges(src, 100, 200))[..., 0] > 0
+    e = np.asarray(S.edges(src, 100, 200))[..., 0] > 0
     lab, n = ndimage.label(e, structure=np.ones((3, 3)))
     sizes = ndimage.sum(e, lab, range(1, n + 1))
     keep = np.isin(lab, 1 + np.where(sizes >= min_len)[0])
@@ -173,7 +120,7 @@ def cmd_recolor(a):
     """Repaint a generated window in other colours: Canny edges of the generated window itself (our own output,
     no photo) as the team ControlNet's condition, SDXL from noise, one prompt per palette."""
     src = Image.open(a.src).convert("RGB").resize(SIZE, Image.LANCZOS)
-    e = np.asarray(C.edges(src, 100, 200))[..., 0] > 0
+    e = np.asarray(S.edges(src, 100, 200))[..., 0] > 0
     lab, n = ndimage.label(e, structure=np.ones((3, 3)))
     sizes = ndimage.sum(e, lab, range(1, n + 1))
     keep = np.isin(lab, 1 + np.where(sizes >= a.min_len)[0])
@@ -182,7 +129,7 @@ def cmd_recolor(a):
     out = OUT / "text" / "recolor"
     out.mkdir(parents=True, exist_ok=True)
     guide.save(out / f"{stem}-guide.png")
-    smp = C.CNSampler()
+    smp = S.CNSampler()
     W, H = SIZE
     for pal in a.palettes:
         for seed in a.seeds:
@@ -192,98 +139,17 @@ def cmd_recolor(a):
             z = smp.run_cn(prompt, TEXT_NEG, seed, torch.zeros(1, 4, H // 8, W // 8, device="cuda"), 1.0,
                            control=guide, cn_scale=a.cn_scale, cn_end=0.9, steps=30, cfg=6.5)
             smp.decode(z).save(f)
-            G.write_json(f.with_suffix(".json"), {"source": Path(a.src).name, "palette": pal, "seed": seed,
+            S.write_json(f.with_suffix(".json"), {"source": Path(a.src).name, "palette": pal, "seed": seed,
                                                   "prompt": prompt, "cn_scale": a.cn_scale,
                                                   "guide": "Canny 100/200 of the generated window, specks < "
                                                            f"{a.min_len} px removed"})
             print(f.name, f"{time.time() - t0:.0f}s", flush=True)
 
 
-def cmd_letters(a):
-    """Zoomed lettering pass on the KAIST medallion: the logo box (+ margin) is cropped from a generated window and
-    upscaled ~2.5x, SDEdit inside the letters' area with the ControlNet on the guide's own logo edges (Canny of the
-    logo) plus the crop's lines around it, then blended back with a soft mask."""
-    meta = json.loads((OUT / "guide.json").read_text())
-    guide = np.asarray(Image.open(OUT / "guide.png").convert("L")) > 127
-    sx, sy = SIZE[0] / (CROP[2] - CROP[0]), SIZE[1] / (CROP[3] - CROP[1])
-    lw = LOGO_WIDTH
-    logo = Image.open(LOGO).convert("RGB")
-    le = np.asarray(C.edges(logo, 100, 200))[..., 0] > 0
-    ys, xs = np.where(le)
-    lh = int(round((ys.max() - ys.min() + 1) * lw / (xs.max() - xs.min() + 1)))
-    x0 = (LOGO_CENTRE[0] - lw / 2 - CROP[0]) * sx
-    y0 = (LOGO_CENTRE[1] - lh / 2 - CROP[1]) * sy
-    x1, y1 = x0 + lw * sx, y0 + lh * sy
-    m = 30
-    box = (int(x0 - m), int(y0 - m), int(x1 + m), int(y1 + m))
-    smp = C.CNSampler()
-    for f in a.images:
-        img = Image.open(f).convert("RGB")
-        crop = img.crop(box)
-        k = a.scale
-        cw, ch = int(round(crop.width * k / 8)) * 8, int(round(crop.height * k / 8)) * 8
-        init = crop.resize((cw, ch), Image.LANCZOS)
-        g = Image.fromarray((guide[box[1]:box[3], box[0]:box[2]] * 255).astype(np.uint8)).resize((cw, ch),
-                                                                                              Image.BILINEAR)
-        gl = np.asarray(g) > 60
-        inner = np.zeros((ch, cw), bool)
-        inner[int(m * ch / crop.height):ch - int(m * ch / crop.height), int(m * cw / crop.width):cw - int(m * cw / crop.width)] = True
-        soft = np.clip(ndimage.gaussian_filter(inner.astype(np.float32), 10) * 1.4, 0, 1)
-        edges = np.asarray(C.edges(init))[..., 0] > 0
-        lines = (gl & inner) | (edges & ~ndimage.binary_dilation(inner, iterations=6))
-        ctl = Image.fromarray((lines * 255).astype(np.uint8)).convert("RGB")
-        smap = torch.from_numpy(np.ascontiguousarray((soft * a.strength)[4::8, 4::8]))[None, None].cuda()
-        lock = torch.from_numpy(np.ascontiguousarray((1 - soft)[4::8, 4::8]))[None, None].cuda()
-        theme = json.loads(Path(f).with_suffix(".json").read_text())["theme"]
-        p = ("close-up of a stained glass panel: the letters KAIST in bold solid deep blue glass, each letter one "
-             f"piece of glass outlined by black lead came, a curved blue glass swoosh below, {THEMES[theme]}, backlit, "
-             "luminous, sharp clean letter shapes")
-        z = smp.run_cn(p, NEG, a.seed, smp.encode(init), smap, control=ctl, cn_scale=1.0, cn_end=0.9,
-                       steps=30, cfg=6.0, gain=0.5, lock_until=0.6, lock=lock)
-        out = smp.decode(z)
-        back = np.asarray(out.resize(crop.size, Image.LANCZOS), np.float32)
-        al = np.asarray(Image.fromarray((soft * 255).astype(np.uint8)).resize(crop.size, Image.BILINEAR),
-                        np.float32)[..., None] / 255
-        arr = np.asarray(img, np.float32).copy()
-        arr[box[1]:box[3], box[0]:box[2]] = arr[box[1]:box[3], box[0]:box[2]] * (1 - al) + back * al
-        res = Path(f).with_name(Path(f).stem + "-L.png")
-        Image.fromarray(arr.clip(0, 255).round().astype(np.uint8)).save(res)
-        print(res.name, flush=True)
-
-
 # ------------------------------------------------------------------------------------------- the chapel assets
 
 def _sampler():
-    import campus_panorama_cn as CP
-    return CP.PanoSampler()
-
-
-def cmd_emblem(a):
-    """The KAIST logo as its own stained-glass panel: SDXL + team ControlNet on the Canny edges of the logo only
-    (centred on a 1344 x 768 canvas, an SDXL training size)."""
-    logo = Image.open(LOGO).convert("RGB")
-    le = np.asarray(C.edges(logo, 100, 200))[..., 0] > 0
-    ys, xs = np.where(le)
-    le = le[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    W, H = 1344, 768
-    lw = int(W * 0.78)
-    lh = int(round(le.shape[0] * lw / le.shape[1]))
-    lim = np.asarray(Image.fromarray((le * 255).astype(np.uint8)).resize((lw, lh), Image.BILINEAR)) > 60
-    g = np.zeros((H, W), bool)
-    y0, x0 = (H - lh) // 2, (W - lw) // 2
-    g[y0:y0 + lh, x0:x0 + lw] = lim
-    guide = Image.fromarray((g * 255).astype(np.uint8)).convert("RGB")
-    guide.save(OUT / "emblem-guide.png")
-    smp = C.CNSampler()
-    p = ("a stained glass panel: the letters KAIST in bold solid deep cobalt blue glass, each letter one piece of "
-         "glass outlined by black lead came, a curved sky blue glass swoosh below the letters, background of pale "
-         "white and ivory glass panes, backlit by brilliant light, luminous, sharp clean letter shapes, masterpiece")
-    for seed in a.seeds:
-        z = smp.run_cn(p, NEG.replace(", letters, text, words", ""), seed,
-                       torch.zeros(1, 4, H // 8, W // 8, device="cuda"), 1.0, control=guide,
-                       cn_scale=1.0, cn_end=0.9, steps=30, cfg=6.0)
-        smp.decode(z).save(OUT / f"emblem-s{seed}.png")
-        print(f"emblem-s{seed}.png", flush=True)
+    return S.TiledSampler()
 
 
 TEX_SIZE = {"wall": (4096, 1536), "floor": (2048, 2048), "chapel_wall": (4096, 1024), "chapel_floor": (1152, 2048),
@@ -340,9 +206,8 @@ def cmd_texture(a):
     for name in a.names:
         W, Hh = TEX_SIZE[name]
         th, tw = min(128, Hh // 8), min(128, W // 8)        # small textures: one window covers them
-        import campus_panorama_cn as CP
-        ys = CP.starts(Hh // 8, th, 96)
-        xs = CP.starts(W // 8, tw, 96) if name not in CIRCULAR else \
+        ys = S.starts(Hh // 8, th, 96)
+        xs = S.starts(W // 8, tw, 96) if name not in CIRCULAR else \
             [round(k * (W // 8) / int(np.ceil((W // 8) / 96))) for k in range(int(np.ceil((W // 8) / 96)))]
         origins = [(y, x) for y in ys for x in xs]
         known = torch.zeros(1, 4, Hh // 8, W // 8, device="cuda")
@@ -359,7 +224,6 @@ def cmd_texture(a):
 def cmd_upscale(a):
     """2x pass for the chosen windows: Lanczos + unsharp, then joint SDEdit (strength a.strength) with 1024 windows
     and the team ControlNet on the upscaled picture's own lines."""
-    import campus_panorama_cn as CP
     from PIL import ImageFilter
     smp = _sampler()
     for f in a.images:
@@ -369,10 +233,10 @@ def cmd_upscale(a):
         big = big0.filter(ImageFilter.UnsharpMask(radius=4, percent=80, threshold=2))
         W, H = big.size
         th = tw = 128
-        origins = [(y, x) for y in CP.starts(H // 8, th, 96) for x in CP.starts(W // 8, tw, 96)]
+        origins = [(y, x) for y in S.starts(H // 8, th, 96) for x in S.starts(W // 8, tw, 96)]
         lat = smp.joint(smp.encode(big), [prompt(theme)] * len(origins), origins, win=(th, tw), seed=a.seed,
                         steps=30, cfg=6.0, strength_map=torch.full((H // 8, W // 8), a.strength), negative=NEG,
-                        control=C.edges(big0), cn_scale=0.8, cn_end=0.8, gain=0.5, lock_until=0.7)
+                        control=S.edges(big0), cn_scale=0.8, cn_end=0.8, gain=0.5, lock_until=0.7)
         out = Path(f).with_name(Path(f).stem + "-2x.png")
         smp.decode(lat).save(out)
         print(out.name, flush=True)
@@ -389,9 +253,8 @@ PAINT = {
 
 def cmd_hires(a):
     """Paint inside the panes at a higher resolution: Lanczos x2 (+ unsharp), then one joint SDEdit pass with 1024
-    windows; the team ControlNet holds the lead lines (the Canny guide of the window photo, resized), the low-pass
+    windows; the team ControlNet holds the lead lines (--guide: Canny of the window's own SDXL painting, resized), the low-pass
     lock keeps each pane's colour, and the prompt asks for painted detail inside every pane."""
-    import campus_panorama_cn as CP
     from PIL import ImageFilter
     src = Image.open(a.image).convert("RGB")
     if abs(src.width / src.height - SIZE[0] / SIZE[1]) > 0.02:
@@ -402,14 +265,14 @@ def cmd_hires(a):
     big0 = src.resize((src.width * 2, src.height * 2), Image.LANCZOS)
     big = big0.filter(ImageFilter.UnsharpMask(radius=4, percent=70, threshold=2))
     W, H = big.size
-    guide_path = Path(a.guide) if a.guide else OUT / "guide.png"
+    guide_path = Path(a.guide)
     g = np.asarray(Image.open(guide_path).convert("L").resize((W, H), Image.NEAREST)) > 127
     if a.thin:                                   # nearest upscaling thickens the 1 px guide; thin it back a little
         g = ndimage.binary_erosion(g, iterations=a.thin) | (g & ~ndimage.binary_erosion(g, iterations=1)
                                                              & (ndimage.uniform_filter(g.astype(np.float32), 3) < 0.4))
     ctl = Image.fromarray((g * 255).astype(np.uint8)).convert("RGB")
     th = tw = 128
-    origins = [(y, x) for y in CP.starts(H // 8, th, 96) for x in CP.starts(W // 8, tw, 96)]
+    origins = [(y, x) for y in S.starts(H // 8, th, 96) for x in S.starts(W // 8, tw, 96)]
     if theme in TEXT_THEMES:          # windows from text: their own prompt, tail and negative (no photo anywhere)
         p = f"{TEXT_THEMES[theme]}, {PAINT.get(theme, '')}, {TEXT_TAIL}"
         neg = TEXT_NEG
@@ -423,28 +286,16 @@ def cmd_hires(a):
                     cn_scale=a.cn_scale, cn_end=0.8, gain=a.gain, lock_until=0.7, sigma=2.0)
     out = Path(a.out) if a.out else Path(a.image).with_name(Path(a.image).stem + f"-x{W // SIZE[0]}.png")
     smp.decode(lat).save(out)
-    G.write_json(out.with_suffix(".json"), {"source": Path(a.image).name, "theme": theme, "size": [W, H],
+    S.write_json(out.with_suffix(".json"), {"source": Path(a.image).name, "theme": theme, "size": [W, H],
                                             "prompt": p, "strength": a.strength, "cn_scale": a.cn_scale,
                                             "lock_gain": a.gain, "seed": a.seed, "windows": len(origins), "guide": guide_path.name,
-                                            "controlnet": C.CN_DIR.name, "elapsed_seconds": round(time.time() - t0, 1)})
+                                            "controlnet": S.CN_DIR.name, "elapsed_seconds": round(time.time() - t0, 1)})
     print(out.name, f"{time.time() - t0:.0f}s", flush=True)
 
 
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
-    g = sub.add_parser("guide")
-    g.add_argument("--min-len", type=int, default=30)
-    g.add_argument("--clear-pad", type=int, default=14)
-    g.add_argument("--logo", action="store_true", help="set the KAIST logo edges into the medallion (off by default)")
-    n = sub.add_parser("gen")
-    n.add_argument("--themes", nargs="+", default=["autumn"])
-    n.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4])
-    n.add_argument("--cn-scale", type=float, default=1.0)
-    n.add_argument("--cn-end", type=float, default=0.9)
-    n.add_argument("--steps", type=int, default=30)
-    n.add_argument("--cfg", type=float, default=6.0)
-    n.add_argument("--force", action="store_true")
     gt = sub.add_parser("gen-text")
     gt.add_argument("--themes", nargs="+", default=["church"])
     gt.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4])
@@ -469,9 +320,7 @@ def main():
     hr.add_argument("--thin", type=int, default=0, help="erode the nearest-upscaled guide (0 = keep)")
     hr.add_argument("--seed", type=int, default=5)
     hr.add_argument("--out", default=None)
-    hr.add_argument("--guide", default=None, help="ControlNet guide (default: the photo's Canny guide)")
-    em = sub.add_parser("emblem")
-    em.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4])
+    hr.add_argument("--guide", required=True, help="ControlNet guide: own-guide output for the image")
     tx = sub.add_parser("texture")
     tx.add_argument("--names", nargs="+", default=["wall", "floor"])
     tx.add_argument("--seed", type=int, default=3)
@@ -480,14 +329,8 @@ def main():
     up.add_argument("images", nargs="+")
     up.add_argument("--strength", type=float, default=0.45)
     up.add_argument("--seed", type=int, default=5)
-    lt = sub.add_parser("letters")
-    lt.add_argument("images", nargs="+")
-    lt.add_argument("--scale", type=float, default=2.5)
-    lt.add_argument("--strength", type=float, default=0.6)
-    lt.add_argument("--seed", type=int, default=7)
     a = p.parse_args()
-    {"guide": cmd_guide, "gen": cmd_gen, "letters": cmd_letters, "emblem": cmd_emblem,
-     "texture": cmd_texture, "gen-text": cmd_gen_text, "recolor": cmd_recolor, "own-guide": cmd_own_guide, "upscale": cmd_upscale, "hires": cmd_hires}[a.cmd](a)
+    {"texture": cmd_texture, "gen-text": cmd_gen_text, "recolor": cmd_recolor, "own-guide": cmd_own_guide, "upscale": cmd_upscale, "hires": cmd_hires}[a.cmd](a)
 
 
 if __name__ == "__main__":

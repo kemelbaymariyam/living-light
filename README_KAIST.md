@@ -73,7 +73,7 @@ It proposed options and exact parameters, and the team accepted or rejected each
 
 ## 1. The window
 
-The window is made in our main project repository (`infiniteworld`): `scripts/kaist_glass.py` (`gen-text`, `hires`, `texture`) and `scripts/kaist_light_asset.py` (builds the glass asset in this repository).
+The window is made by `tools/window/kaist_glass.py` (`gen-text`, `own-guide`, `hires`, `texture`; its samplers are in `tools/window/glass_sampler.py`) and `tools/window/kaist_light_asset.py` (builds the glass asset).
 
 ### 1.1 Generation from text (`kaist_glass.py gen-text`)
 
@@ -143,7 +143,7 @@ Set `frame = False` to get the original flat band back.
 
 ### 3.1 Textures
 
-All textures come from `kaist_glass.py texture --names ...` in `infiniteworld`: SDXL base from noise with a text prompt, one joint MultiDiffusion pass (windows of up to 128 latents at stride 96; a texture smaller than that is one window), 30 steps, CFG 6.0. They are stored in `assets/chapel/`, with viewer copies in `viewer2/`.
+All textures come from `tools/window/kaist_glass.py texture --names ...`: SDXL base from noise with a text prompt, one joint MultiDiffusion pass (windows of up to 128 latents at stride 96; a texture smaller than that is one window), 30 steps, CFG 6.0. They are stored in `assets/chapel/`, with viewer copies in `viewer2/`.
 
 | File | Size | Seed | Content |
 |---|---|---|---|
@@ -299,26 +299,26 @@ The stills match `reports/kaist/feb01_*.jpg`. They render in about 45 s; the 60 
 
 **D. The poster and write-up:** see [`submission/README.md`](submission/README.md).
 
-The commands below are the original runs that made the committed window and paintings. They use the team's `infiniteworld` sampler modules, which are not in this repository; `sdxl_window.py` replaces them. The team ControlNet was read from `~/.cache/infiniteworld/sdxl-line-sketch-controlnet` (or `INFINITEWORLD_CN_DIR`), and the window's detail passes used its original release.
+The commands below are the runs that made the committed window and paintings. `tools/window/kaist_glass.py` and its samplers (`tools/window/glass_sampler.py`) are in this repository and load only SDXL Base 1.0 (pinned revision, SHA-256 checked; `python tools/window/glass_sampler.py --download` fetches it) and the team ControlNet in `controlnet/` (release f198951, the same weights that made the window). The sampler runs deterministically: on our A100 slice, `gen-text --seeds 3` gives the committed seed-3 window pixel for pixel, and the first detail pass with the ControlNet gives the committed x2 image.
 
 ```bash
-# 1. the window from text (infiniteworld; copies of the scripts are in tools/window/)
-python scripts/kaist_glass.py gen-text --themes church --seeds 1 2 3 4
+# 1. the window from text (seed 3 was picked from seeds 1-4)
+python tools/window/kaist_glass.py gen-text --themes church --seeds 1 2 3 4
 # its own edges as the ControlNet guide (Canny 100/200 of the generated window, specks < 30 px removed)
-python scripts/kaist_glass.py own-guide outputs/kaist-glass/text/church-s3.png
-python scripts/kaist_glass.py hires outputs/kaist-glass/text/church-s3.png --theme church \
+python tools/window/kaist_glass.py own-guide outputs/kaist-glass/text/church-s3.png
+python tools/window/kaist_glass.py hires outputs/kaist-glass/text/church-s3.png --theme church \
        --guide outputs/kaist-glass/text/recolor/church-s3-guide.png --strength 0.5
-python scripts/kaist_glass.py hires outputs/kaist-glass/text/church-s3-x2.png --theme church \
+python tools/window/kaist_glass.py hires outputs/kaist-glass/text/church-s3-x2.png --theme church \
        --guide outputs/kaist-glass/text/recolor/church-s3-guide.png --strength 0.45 \
        --out outputs/kaist-glass/text/church-s3-x4.png
-python scripts/kaist_light_asset.py --project /path/to/this/repo --lead paint \
+python tools/window/kaist_light_asset.py --project . --lead paint \
        --art outputs/kaist-glass/text/church-s3-x4.png --design church_s3 --crop 248,522,2548,5632
 
-# 2. chapel paintings (infiniteworld); copy tex-<name>.jpg to assets/chapel/tex_<name>.jpg
-python scripts/kaist_glass.py texture --names chapel_vault chapel_floor
-python scripts/kaist_glass.py texture --names chapel_fresco --seed 7
-python scripts/kaist_glass.py texture --names chapel_stone altar_linen bronze --seed 3
-python scripts/kaist_glass.py texture --names altar_frontal --seed 2
+# 2. chapel paintings; copy tex-<name>.jpg to assets/chapel/tex_<name>.jpg
+python tools/window/kaist_glass.py texture --names chapel_vault chapel_floor
+python tools/window/kaist_glass.py texture --names chapel_fresco --seed 7
+python tools/window/kaist_glass.py texture --names chapel_stone altar_linen bronze --seed 3
+python tools/window/kaist_glass.py texture --names altar_frontal --seed 2
 
 # 3. this repository
 cp outputs/v2/glass/church_s3/glass_rgba.png    outputs/v2/glass/church_s3/glass_rgba_web.png
