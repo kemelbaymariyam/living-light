@@ -165,7 +165,7 @@ kept rise from 78\% to 85\%, new or moved lines fall from 30\% to 24\%, and colo
   \includegraphics[width=0.55\linewidth]{fig_ablation.jpg}
   \caption{The same window detailed three ways (crop of the 2816$\times$5632 result). A: SDXL only, upscaled. B: the two
   detail passes without the ControlNet. C: the same passes with our ControlNet: the recipe used. Lead kept / new lines: lines of the SDXL painting kept / lines not in it (3\,px); detail: mean
-  $|\nabla^2|$ vs A; drift: colour change vs A (16-px blur). A's own line scores reflect only the upscaling blur.}
+  $|\nabla^2|$ vs A; drift: colour change vs A (16-px blur). A's line scores reflect only upscaling blur.}
   \label{fig:abl}
 \end{figure}
 
@@ -197,9 +197,8 @@ stone altar, two candlesticks on the step and six sconces, one on each pilaster.
 from text in one joint MultiDiffusion pass (128-latent windows, stride 96): a 12288$\times$1024
 fresco strip that wraps round all four walls without a seam, an ultramarine vault with gilded stars mapped by arc length
 along the vault, limestone floor, dressed stone, aged bronze, a crimson altar frontal with one gold cross and a linen
-top. \textbf{Samples} (30 steps, CFG 6.0, picked by the team by eye): the vault, floor, stone, bronze and altar linen are
-one sample each (seed 3); the fresco was picked from two test strips (seeds 3 and 7; kept 7) and the altar frontal from
-four samples (seeds 1, 2 and 4 and an earlier, wider version that painted two crosses; kept 2).
+top. \textbf{Samples} (30 steps, CFG 6.0, picked by eye): one each for the vault, floor, stone, bronze and linen (seed 3);
+the fresco from two test strips (seeds 3, 7; kept 7); the frontal from four (seeds 1, 2, 4 and an earlier two-cross version; kept 2).
 
 
 \subsection{Sun, moon and date}
@@ -208,8 +207,7 @@ four samples (seeds 1, 2 and 4 and an earlier, wider version that painted two cr
 \begin{minipage}[t]{0.40\linewidth}
   \vspace{0pt}
   \includegraphics[width=\linewidth]{fig_sunmoon.png}
-  \captionof{figure}{Altitude and direct illuminance on the window plane (project's \code{sunsky.py}); dashed lines
-  mark Fig.~\ref{fig:four}.}
+  \captionof{figure}{Altitude and direct illuminance on the window (\code{sunsky.py}); dashed: Fig.~\ref{fig:four}.}
   \label{fig:sunmoon}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.57\linewidth}
@@ -250,8 +248,8 @@ colour.
 The WebGL2 viewer re-implements the scene in one fragment shader, checked headless with ModernGL~\cite{tools}. The four stills of Fig.~\ref{fig:four}
 take 42\,s on one A100 slice; the 60-fps 24-hour film about two hours. Its music version uses ``Gregorian Chant''
 by Kevin MacLeod (CC\,BY\,3.0)~\cite{music}, as presentation material only. We generate the appearance but not the light because, in the base project, refining each physical frame with SDXL
-img2img + our ControlNet eroded the projected glass pattern monotonically with strength (pattern retained: 87\% at 0.22,
-71\% at 0.32, 25\% at 0.60), while the architecture stayed pinned.
+img2img + our ControlNet eroded the projected glass pattern monotonically with strength (87\% retained at 0.22,
+71\% at 0.32, 25\% at 0.60), with the architecture pinned.
 
 % ===========================================================================
 \section{Artistic and Visual Design Considerations}
@@ -275,17 +273,17 @@ release used~\cite{teamcn} (\code{CONTROLNET.md}). Environment:
 Python 3.10 or 3.12, PyTorch 2.6 (CUDA 12.4), diffusers, transformers, OpenCV~\cite{opencv}, NumPy~\cite{numpy},
 SciPy~\cite{scipy}, scikit-image~\cite{skimage}; films, figures and documents: \cite{software} (\code{requirements.txt}); one GPU with about 20\,GiB. The final window
 and paintings are committed, so the results reproduce without any generative model (A); \code{sdxl\_window.py}
-regenerates them with SDXL and the team ControlNet from this repository alone (B). (with the same settings; a seed gives a new painting of the same design)
+repaints them with SDXL and the team ControlNet, same settings (B; a seed gives a new painting of the same design).
 \begin{lstlisting}
-pip install -r requirements.txt     # the team ControlNet (release used) is included in controlnet/
+pip install -r requirements.txt;  python tools/window/restore_glass_asset.py     # team ControlNet: included in controlnet/
 # A. results: final window -> outputs/; stills of Fig. 1 (42 s); 24-hour film (2 h); live viewer: viewer2/index.html
-python tools/window/restore_glass_asset.py;  python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
+python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
 python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8
 # B. window from text -> own edges -> x2, x4 detail with the team ControlNet -> glass; paintings (tools/window/README.md)
 python tools/window/sdxl_window.py gen-text --seeds 3;  python tools/window/sdxl_window.py own-guide church-s3.png
 python tools/window/sdxl_window.py hires church-s3.png --guide church-s3-guide.png --strength 0.50     # then x2 -> x4 at 0.45
 python tools/window/kaist_light_asset.py --project . --lead paint --art church-s3-x4.png --design church_s3 --crop 248,522,2548,5632
-# C. ControlNet ablation (Fig. 3, 4 min): python tools/window/controlnet_ablation.py;  D. this write-up, poster: submission/README.md
+# C. Fig. 3 ablation (4 min): python tools/window/controlnet_ablation.py;  D. write-up, poster: submission/README.md
 \end{lstlisting}
 
 \subsection{Use of AI tools and authorship of the scene layout}
