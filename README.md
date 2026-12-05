@@ -27,17 +27,17 @@ Only two generative models are used: `stabilityai/stable-diffusion-xl-base-1.0` 
    light. We also tried repainting each lit frame with SDXL img2img: the more it repaints, the more of the
    projected light pattern it loses, so the light stayed physical. v2 rebuilt the room as a vaulted SDF chapel
    with physical glass optics and a live WebGL2 viewer.
-2. **The KAIST version (this submission).** To fit the CreativeGen rules, everything visible has to come from the
-   generative pipeline, so the code-drawn cartoon was dropped: SDXL paints the window from text (seed 3 of 4), our
-   ControlNet only follows that painting's own edges while adding ×4 detail, and every chapel surface is an SDXL
-   painting. The light is still computed, now for KAIST's location on 1 February 2026.
+2. **This submission.** The idea was to build the window from existing images (a real stained-glass window as the
+   ControlNet's guide), but the rules do not allow existing images as inputs. So SDXL now generates the window from
+   text (seed 3 of 4), our ControlNet only follows that painting's own edges while adding ×4 detail, and every chapel
+   surface is an SDXL painting. The light is still computed, for the KAIST campus on 1 February 2026.
 
-| Folder | Stage | Used for the KAIST result |
+| Folder | Stage | Used for the result |
 |---|---|---|
-| `tools/window/`, `controlnet/` | KAIST | yes: the window and chapel paintings; the team ControlNet |
-| `src/v2/`, `viewer2/` | v2, extended for KAIST | yes: renderer, stills, film, live viewer |
-| `assets/chapel/` | KAIST | yes: the SDXL chapel paintings |
-| `media/`, `writeup/`, `submission/`, `reports/kaist/` | KAIST | films, write-up, poster, measurements |
+| `tools/window/`, `controlnet/` | this submission | yes: the window and chapel paintings; the team ControlNet |
+| `src/v2/`, `viewer2/` | v2, extended for this submission | yes: renderer, stills, film, live viewer |
+| `assets/chapel/` | this submission | yes: the SDXL chapel paintings |
+| `media/`, `writeup/`, `submission/`, `reports/kaist/` | this submission | films, write-up, poster, measurements |
 | `src/` | v1 (ideation) | partly: `sunsky.py` (sun and moon) and `glass_asset.py` (colour conversion) are used by `src/v2/`; `refine_sdxl.py` made the img2img baseline on the poster |
 | `assets/window_*`, `assets/glass_palette_*` | v1 (ideation) | no: the v1 window and its code-drawn cartoon |
 | `viewer/`, `reports/` (v1), `reports/v2/` | v1, v2 (ideation) | no: kept as the project's history |
