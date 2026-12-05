@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-11-27T14:02:29Z",
+  "counts": {
+    "heldout_rows_hashed": 279,
+    "download_ok": 30735,
+    "download_grayscale": 970,
+    "download_short_side_lt_512": 510,
+    "new_dropped_near_duplicate_train": 7
+  },
+  "stage1": {
+    "rows": 38074,
+    "categories": {
+      "architecture": 22900,
+      "landscape": 9472,
+      "other": 5702
+    },
+    "creators": 13496,
+    "licenses": {
+      "https://creativecommons.org/licenses/by/2.0/": 38074
+    },
+    "caption_licenses": {
+      "https://creativecommons.org/licenses/by/4.0/": 38074
+    }
+  },
+  "stage1_new": {
+    "rows": 30728,
+    "categories": {
+      "architecture": 16018,
+      "landscape": 9008,
+      "other": 5702
+    },
+    "creators": 11893,
+    "licenses": {
+      "https://creativecommons.org/licenses/by/2.0/": 30728
+    },
+    "caption_licenses": {
+      "https://creativecommons.org/licenses/by/4.0/": 30728
+    }
+  },
+  "stage1_legacy": {
+    "rows": 7346,
+    "categories": {
+      "architecture": 6882,
+      "landscape": 464
+    },
+    "creators": 4280,
+    "licenses": {
+      "https://creativecommons.org/licenses/by/2.0/": 7346
+    },
+    "caption_licenses": {
+      "https://creativecommons.org/licenses/by/4.0/": 7346
+    }
+  },
+  "stage2": {
+    "rows": 3600,
+    "categories": {
+      "architecture": 1855,
+      "landscape": 1100,
+      "other": 645
+    },
+    "creators": 2420,
+    "licenses": {
+      "https://creativecommons.org/licenses/by/2.0/": 3600
+    },
+    "caption_licenses": {
+      "https://creativecommons.org/licenses/by/4.0/": 3600
+    }
+  },
+  "new_image_bytes": 4408414363,
+  "heldout_manifests": [
+    "outputs/controlnet-canny-fresh/data/validation-native.jsonl",
+    "outputs/controlnet-canny-fresh/data/validation-cached.jsonl",
+    "outputs/controlnet-canny-fresh/data/validation-mid.jsonl",
+    "outputs/controlnet-canny/data/validation.jsonl",
+    "outputs/controlnet-canny-fresh/evaluation/denoising-1600.json"
+  ],
+  "dedupe_rule": "pHash Hamming <= 8 and dHash Hamming <= 11 (scripts/controlnet_canny/prepare_fresh.py)"
+}

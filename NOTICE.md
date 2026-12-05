@@ -15,7 +15,7 @@ This project uses only models permitted by the assignment:
 | | |
 |---|---|
 | `stabilityai/stable-diffusion-xl-base-1.0` | CreativeML Open RAIL++-M |
-| team-trained line/sketch ControlNet | <https://github.com/selim-hk/sdxl-line-sketch-controlnet> — included as the git submodule `controlnet/` (pinned to `f198951`, the release used); trained by our team on Open Images photos (CC BY 2.0) with Localized Narratives captions (CC BY 4.0); see [CONTROLNET.md](CONTROLNET.md) |
+| team-trained line/sketch ControlNet | <https://github.com/selim-hk/sdxl-line-sketch-controlnet> — included in this repository as `controlnet/` (an exact copy of commit `f198951`, the release used: weights, training code, data manifests); trained by our team on Open Images photos (CC BY 2.0) with Localized Narratives captions (CC BY 4.0); see [CONTROLNET.md](CONTROLNET.md) |
 
 `Manojb/stable-diffusion-2-base` was permitted but is not used.
 

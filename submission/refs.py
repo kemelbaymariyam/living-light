@@ -16,7 +16,7 @@ REFS = [
     ("controlnet", "L. Zhang, A. Rao, M. Agrawala. Adding Conditional Control to Text-to-Image Diffusion Models. ICCV 2023."),
     ("teamcn", "Team-trained line/sketch ControlNet for SDXL (this team): https://github.com/selim-hk/sdxl-line-sketch-controlnet, "
                "release used: commit f198951, checkpoint step-003459 (weights SHA-256 fb0e3723...); included in our "
-               "repository as the submodule controlnet/."),
+               "repository as controlnet/ (weights, training code, data manifests)."),
     ("multidiff", "O. Bar-Tal, L. Yariv, Y. Lipman, T. Dekel. MultiDiffusion: Fusing Diffusion Paths for Controlled "
                   "Image Generation. ICML 2023."),
     ("sdedit", "C. Meng, Y. He, Y. Song, J. Song, J. Wu, J.-Y. Zhu, S. Ermon. SDEdit: Guided Image Synthesis and "

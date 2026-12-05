@@ -1,3 +1,0 @@
-[submodule "controlnet"]
-	path = controlnet
-	url = https://github.com/selim-hk/sdxl-line-sketch-controlnet.git

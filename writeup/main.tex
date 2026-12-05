@@ -268,14 +268,14 @@ moonbeam is not drowned. \textbf{Editing.} A red sanctuary lamp and a two-cross 
 \section{How to Reproduce Experiments}
 
 Code and data: \url{https://github.com/kemelbaymariyam/living-light} (\code{README\_KAIST.md}, ``Reproduce''); the team
-ControlNet's weights, training code and per-image data manifests are the submodule \code{controlnet/}, pinned to the
+ControlNet's weights, training code and per-image data manifests are included in \code{controlnet/}: the
 release used~\cite{teamcn} (\code{CONTROLNET.md}). Environment:
 Python 3.10 or 3.12, PyTorch 2.6 (CUDA 12.4), diffusers, transformers, OpenCV~\cite{opencv}, NumPy~\cite{numpy},
 SciPy~\cite{scipy}, scikit-image~\cite{skimage}; films, figures and documents: \cite{software} (\code{requirements.txt}); one GPU with about 20\,GiB. The final window
 and paintings are committed, so the results reproduce without any generative model (A); \code{sdxl\_window.py}
 regenerates them with SDXL and the team ControlNet from this repository alone (B). (with the same settings; a seed gives a new painting of the same design)
 \begin{lstlisting}
-pip install -r requirements.txt;  git submodule update --init controlnet     # team ControlNet, pinned release
+pip install -r requirements.txt     # the team ControlNet (release used) is included in controlnet/
 # A. results: final window -> outputs/; stills of Fig. 1 (42 s); 24-hour film (2 h); live viewer: viewer2/index.html
 python tools/window/restore_glass_asset.py;  python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
 python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8

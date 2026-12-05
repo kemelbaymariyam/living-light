@@ -1,0 +1,177 @@
+{
+  "step": 3459,
+  "images_seen": 104008,
+  "stage": 2,
+  "label": null,
+  "init": "/root/creative_gen/outputs/controlnet-canny-fresh/checkpoint",
+  "manifest": "/root/creative_gen/outputs/controlnet-strong/data/train-1024.jsonl",
+  "utc": "2026-11-28T05:40:16Z",
+  "selected_from": "outputs/controlnet-strong/checkpoints/step-003459",
+  "selection_reason": "Stage 2 midpoint (104,008 images): best 3-seed locked control score among trained checkpoints (0.330\u00b10.020) and visual review; not worse than Stage 1 final (0.323\u00b10.013)",
+  "weights_sha256": "fb0e372383a88e3cb9007fbe18bf59425b683f3fa0a49dcbf53b4e3b27192436",
+  "finalized_utc": "2026-11-28T06:10:45Z",
+  "base_model": "models/stable-diffusion-xl-base-1.0 (stabilityai/stable-diffusion-xl-base-1.0)",
+  "probe_history": [
+    {
+      "step": 0,
+      "images_seen": 0,
+      "control_score": 0.3129,
+      "control_by_group": {
+        "drawing": 0.4251,
+        "heldout": 0.2713,
+        "kaist": 0.3045
+      }
+    },
+    {
+      "step": 250,
+      "images_seen": 8000,
+      "control_score": 0.2944,
+      "control_by_group": {
+        "drawing": 0.362,
+        "heldout": 0.2658,
+        "kaist": 0.3464
+      }
+    },
+    {
+      "step": 500,
+      "images_seen": 16000,
+      "control_score": 0.2573,
+      "control_by_group": {
+        "drawing": 0.2985,
+        "heldout": 0.2435,
+        "kaist": 0.2294
+      }
+    },
+    {
+      "step": 750,
+      "images_seen": 24000,
+      "control_score": 0.2308,
+      "control_by_group": {
+        "drawing": 0.2706,
+        "heldout": 0.2165,
+        "kaist": 0.2208
+      }
+    },
+    {
+      "step": 1000,
+      "images_seen": 32000,
+      "control_score": 0.2412,
+      "control_by_group": {
+        "drawing": 0.2866,
+        "heldout": 0.2283,
+        "kaist": 0.1742
+      }
+    },
+    {
+      "step": 1250,
+      "images_seen": 40000,
+      "control_score": 0.2773,
+      "control_by_group": {
+        "drawing": 0.3102,
+        "heldout": 0.2671,
+        "kaist": 0.2429
+      }
+    },
+    {
+      "step": 1500,
+      "images_seen": 48000,
+      "control_score": 0.2886,
+      "control_by_group": {
+        "drawing": 0.2731,
+        "heldout": 0.2928,
+        "kaist": 0.3155
+      }
+    },
+    {
+      "step": 1750,
+      "images_seen": 56000,
+      "control_score": 0.2295,
+      "control_by_group": {
+        "drawing": 0.2552,
+        "heldout": 0.2229,
+        "kaist": 0.1821
+      }
+    },
+    {
+      "step": 2000,
+      "images_seen": 64000,
+      "control_score": 0.2914,
+      "control_by_group": {
+        "drawing": 0.2969,
+        "heldout": 0.2887,
+        "kaist": 0.3003
+      }
+    },
+    {
+      "step": 2250,
+      "images_seen": 72000,
+      "control_score": 0.2527,
+      "control_by_group": {
+        "drawing": 0.1968,
+        "heldout": 0.2672,
+        "kaist": 0.3569
+      }
+    },
+    {
+      "step": 2500,
+      "images_seen": 80000,
+      "control_score": 0.2873,
+      "control_by_group": {
+        "drawing": 0.2103,
+        "heldout": 0.3103,
+        "kaist": 0.3815
+      }
+    },
+    {
+      "step": 2750,
+      "images_seen": 88000,
+      "control_score": 0.299,
+      "control_by_group": {
+        "drawing": 0.2849,
+        "heldout": 0.3,
+        "kaist": 0.3668
+      }
+    },
+    {
+      "step": 3000,
+      "images_seen": 96000,
+      "control_score": 0.2729,
+      "control_by_group": {
+        "drawing": 0.1666,
+        "heldout": 0.3097,
+        "kaist": 0.3222
+      }
+    },
+    {
+      "step": 3125,
+      "images_seen": 100000,
+      "control_score": 0.3216,
+      "control_by_group": {
+        "drawing": 0.2592,
+        "heldout": 0.3427,
+        "kaist": 0.3592
+      }
+    },
+    {
+      "step": 3459,
+      "images_seen": 104008,
+      "control_score": 0.3288,
+      "control_by_group": {
+        "drawing": 0.2146,
+        "heldout": 0.3654,
+        "kaist": 0.4281
+      }
+    },
+    {
+      "step": 3792,
+      "images_seen": 108004,
+      "control_score": 0.3199,
+      "control_by_group": {
+        "drawing": 0.2741,
+        "heldout": 0.3402,
+        "kaist": 0.2708
+      }
+    }
+  ],
+  "recipe": "see outputs/controlnet-strong/README.md"
+}
