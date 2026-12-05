@@ -67,6 +67,9 @@ REFS = [
     ("dettmers", "T. Dettmers, M. Lewis, S. Shleifer, L. Zettlemoyer. 8-bit Optimizers via Block-wise Quantization. ICLR 2022."),
     ("wallace", "J. R. Wallace, K. A. Elmquist, E. A. Haines. A ray tracing algorithm for progressive radiosity. "
                 "SIGGRAPH 1989."),
+    ("music", "K. MacLeod. Gregorian Chant. incompetech.com, licensed CC BY 3.0 (creativecommons.org/licenses/by/3.0/); "
+              "via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:KevinMacLeod_-_Gregorian_Chant.ogg. "
+              "Music of the film's music version only (24 s excerpt, loudness-normalised, with fades)."),
 ]
 IDX = {k: i + 1 for i, (k, _) in enumerate(REFS)}
 

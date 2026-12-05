@@ -59,13 +59,13 @@
 \section{Brief Description of the Visual Content}
 
 A small vaulted chapel stands on the KAIST campus (36.37\textdegree\,N, 127.36\textdegree\,E) on \textbf{1 February
-2026}, a real full-moon date. Its single round-arched stained-glass window shows the Madonna in golden rays, in ruby,
+2026}, a real full-moon date. Its single round-arched stained-glass window shows the Virgin Mary (Madonna) in golden rays, in ruby,
 cobalt, emerald and gold glass. The window, the faded fresco that runs round all four walls, the starry vault, the
 floor, the stone, the bronze and the altar cloths are all \textbf{painted by SDXL~\cite{sdxl,ldm} from text}; the
 window's fine detail is added with \textbf{our team-trained line/sketch ControlNet}~\cite{controlnet,teamcn}. The
 \textbf{light is not painted}: the sun and the full moon stand where astronomy puts them on that date, and their light is
 ray-traced through every piece of glass. Coloured pools cross the left wall, the floor and the right wall as the day
-passes; rays appear in the candle smoke at dawn and dusk; candles burn for evening prayer; after 22:00 the
+passes; rays appear in lingering incense and candle smoke at dawn and dusk; candles burn for evening prayer; after 22:00 the
 full moon throws the same window, about 300{,}000 times dimmer, as a blue-white pool seen in night vision
 (Fig.~\ref{fig:four}). The work is a 24-hour film and a live WebGL2 viewer with a time slider; it extends
 \emph{Living Light}~\cite{livinglight}, our team's sun-and-moon stained-glass renderer.
@@ -135,11 +135,10 @@ drawings and one team photo. The \emph{control score} is the mean of [edge F1(ou
 an unrelated guide)], comparing Canny of the output with the thinned~\cite{zhangsuen} guide at 3\,px tolerance, so a
 model that ignores the guide scores 0. Plain SDXL scores $-0.002\pm0.008$; our ControlNet scores
 $\mathbf{+0.333\pm0.009}$ (6 seed sets; held-out photos $+0.372$, drawings $+0.219$). All 6 drawings and about 14 of 16
-held-out photo guides visibly follow their main lines. Very sparse, dark guides are
-followed weakly.
+held-out photo guides visibly follow their main lines.
 
-\textbf{Use in this work.} It holds the window's lead lines during the up-scaling passes (Section~2.2, Fig.~\ref{fig:abl});
-in the base Living Light it generated the window from a procedurally drawn lead cartoon.
+\textbf{Use in this work.} It holds the window's lead lines during the up-scaling passes (Section~2.2, Fig.~\ref{fig:abl}).
+The code-drawn line drawings (Fig.~\ref{fig:cn}, probe set) only test the ControlNet; none is an input to this work.
 
 \subsection{The window: from text to glass}
 
@@ -163,11 +162,10 @@ kept rise from 78\% to 85\%, new or moved lines fall from 30\% to 24\%, and colo
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=0.60\linewidth]{fig_ablation.jpg}
+  \includegraphics[width=0.55\linewidth]{fig_ablation.jpg}
   \caption{The same window detailed three ways (crop of the 2816$\times$5632 result). A: SDXL only, upscaled. B: the two
-  detail passes without the ControlNet. C: the same passes with our ControlNet: the recipe used. Lead kept / new lines:
-  lines of the SDXL painting still present / lines not in it (3\,px tolerance); detail: mean $|\nabla^2|$ relative to A;
-  drift: mean colour change from A after a 16-px blur.}
+  detail passes without the ControlNet. C: the same passes with our ControlNet: the recipe used. Lead kept / new lines: lines of the SDXL painting kept / lines not in it (3\,px); detail: mean
+  $|\nabla^2|$ vs A; drift: colour change vs A (16-px blur). A's own line scores reflect only the upscaling blur.}
   \label{fig:abl}
 \end{figure}
 
@@ -235,8 +233,8 @@ transmittance at the crossing point $\mathbf{x}_w$; it must also clear the 0.6\,
 the disc form factor $\cos\theta\cos\theta' A/(\pi r^2+A)$~\cite{wallace}; the floor is a rough dielectric with Schlick
 Fresnel~\cite{schlick} and Smith-GGX masking~\cite{walter}. \textbf{Rays} are single scattering along each camera ray (64
 jittered steps, Henyey--Greenstein $g=0.45$~\cite{hg}) through the same glass/reveal test, so every pane draws its own
-coloured shaft. The air holds dust (0.026\,m$^{-1}$) and candle smoke (up to 0.16\,m$^{-1}$ while the sun is below about
-24\textdegree), made uneven by two octaves of drifting value noise so the rays break into wisps; each step looks back
+coloured shaft. The air holds dust (0.026\,m$^{-1}$) and lingering incense and candle smoke (up to 0.16\,m$^{-1}$ while the sun is below
+about 24\textdegree; a stated scene choice), made uneven by two octaves of drifting value noise so the rays break into wisps; each step looks back
 within 0.02\,rad, so shaft edges soften with distance. The glass also scatters about 38\% of the beam in every direction,
 modelled as 4$\times$8 Lambertian window patches whose glow is added in the air. \textbf{Candles} burn for evening prayer
 (16:45--21:30) and are put out over 45\,min on a logarithmic curve before the moon shines in: point lights of 1.5\,cd (step) and
@@ -248,7 +246,8 @@ colour.
 \subsection{Real time, verification, and why the light is computed}
 
 The WebGL2 viewer re-implements the scene in one fragment shader, checked headless with ModernGL~\cite{tools}. The four stills of Fig.~\ref{fig:four}
-take 42\,s on one A100 slice; the 60-fps 24-hour film about two hours. We generate the appearance but not the light because, in the base project, refining each physical frame with SDXL
+take 42\,s on one A100 slice; the 60-fps 24-hour film about two hours. Its music version uses ``Gregorian Chant''
+by Kevin MacLeod (CC\,BY\,3.0)~\cite{music}, as presentation material only. We generate the appearance but not the light because, in the base project, refining each physical frame with SDXL
 img2img + our ControlNet eroded the projected glass pattern monotonically with strength (pattern retained: 87\% at 0.22,
 71\% at 0.32, 25\% at 0.60), while the architecture stayed pinned.
 
@@ -257,12 +256,13 @@ img2img + our ControlNet eroded the projected glass pattern monotonically with s
 
 \textbf{Time is the medium.} The piece is not one image but a day: the same glass writes a warm pattern at noon, long
 golden rays at dawn and dusk and a faint blue one at midnight, so the window becomes an instrument read by the sky. \textbf{A window that throws light.}
-Of four generated church windows the team chose the Madonna in golden rays: its radiating gold carries the idea of light
+Of four generated church windows the team chose the Virgin Mary in golden rays: its radiating gold carries the idea of light
 entering the room, and its jewel tones make the coloured pools legible on pale stone. \textbf{A warm room for a cool
 window.} The faded fresco, the gold-starred ultramarine vault and the crimson altar frontal give a warm counterpoint to
 the blue-dominant glass; a glazier's blue border and the carved frame make the window read as made, not pasted.
-\textbf{Atmosphere with a cause.} Visible rays need something in the air, so instead of decorative god-rays the candles
-of evening prayer supply warm light and smoke, and they are out at night so the moonbeam is not drowned. \textbf{Editing.} A red sanctuary lamp and a two-cross altar frontal were rejected.
+\textbf{Atmosphere with a cause.} Visible rays need something in the air, so instead of decorative god-rays incense and candle
+smoke linger in the air at dawn and dusk; the candles of evening prayer add warm light and are out at night, so the
+moonbeam is not drowned. \textbf{Editing.} A red sanctuary lamp and a two-cross altar frontal were rejected.
 
 % ===========================================================================
 \section{How to Reproduce Experiments}
@@ -270,13 +270,13 @@ of evening prayer supply warm light and smoke, and they are out at night so the 
 Code and data: \url{https://github.com/kemelbaymariyam/living-light} (\code{README\_KAIST.md}, ``Reproduce''); the team
 ControlNet's weights, training code and per-image data manifests are the submodule \code{controlnet/}, pinned to the
 release used~\cite{teamcn} (\code{CONTROLNET.md}). Environment:
-Python 3.10, PyTorch 2.6 (CUDA 12.4), diffusers, transformers, OpenCV~\cite{opencv}, NumPy~\cite{numpy},
+Python 3.10 or 3.12, PyTorch 2.6 (CUDA 12.4), diffusers, transformers, OpenCV~\cite{opencv}, NumPy~\cite{numpy},
 SciPy~\cite{scipy}, scikit-image~\cite{skimage} (\code{requirements.txt}); one GPU with about 20\,GiB. The final window
 and paintings are committed, so the results reproduce without any generative model (A); \code{sdxl\_window.py}
-regenerates them with SDXL and the team ControlNet from this repository alone (B).\footnote{The committed window was made by the team's earlier sampler with the same prompts and settings; \code{sdxl\_window.py} re-implements it, so a seed gives a new painting of the same design.}
+regenerates them with SDXL and the team ControlNet from this repository alone (B). (with the same settings; a seed gives a new painting of the same design)
 \begin{lstlisting}
 pip install -r requirements.txt;  git submodule update --init controlnet     # team ControlNet, pinned release
-# A. results: final window -> outputs/; stills of Fig. 1 (45 s); 24-hour film (2 h); live viewer: viewer2/index.html
+# A. results: final window -> outputs/; stills of Fig. 1 (42 s); 24-hour film (2 h); live viewer: viewer2/index.html
 python tools/window/restore_glass_asset.py;  python src/v2/render2.py --design church_s3 --times 8.5 12.5 18.5 0.5 --width 1920
 python src/v2/cycle2.py --design church_s3 --date fullmoon --seconds 24 --fps 60 --width 1920 --hud none --crf 14 --start 8 --ev-smooth 8
 # B. window from text -> own edges -> x2, x4 detail with the team ControlNet -> glass; paintings (tools/window/README.md)
@@ -293,9 +293,9 @@ the chapel holds (one window, carved frame, altar, step candlesticks, wall sconc
 and the look of the light. Claude Code implemented it (SDF geometry, renderer and viewer, generation scripts) and proposed
 exact values (below), which the team accepted or rejected after reviewing code and renders (e.g.\ a red
 sanctuary lamp it suggested was removed); it drafted the SDXL prompts, the team picked among the images, and it helped
-write this documentation. No image, texture, mesh or layout was produced by an LLM.
+write this documentation. No image, texture or mesh was produced by an LLM.
 
-{\small\textbf{Layout} (\code{src/v2/scene2.py}; proposed by Claude Code, confirmed by the team): room 11.2\,m deep
+{\small\textbf{Layout}, proposed by Claude Code and confirmed by the team (\code{src/v2/scene2.py}): room 11.2\,m deep
 $\times$ 6.4\,m wide, vault apex 6.4\,m; window 2.115$\times$4.70\,m round arch, centred, sill 0.70\,m, frame band 0.34\,m;
 step 1.70\,m deep, 0.32\,m high; altar 1.50$\times$0.62$\times$0.92\,m, 0.95\,m from the window wall; candlesticks at
 $\pm$1.80\,m, 0.55\,m from the wall; a sconce on each of six pilasters, 2.05\,m high; camera eye (0.80, 1.58, 9.60)\,m

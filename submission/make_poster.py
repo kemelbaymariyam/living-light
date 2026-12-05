@@ -142,9 +142,9 @@ def build():
                   ParagraphStyle("rh", fontName="Sans-B", fontSize=30, leading=34, spaceAfter=4)),
         Paragraph(reftxt, rs),
         Paragraph("<b>Acknowledgements</b>", ParagraphStyle("ah", fontName="Sans-B", fontSize=30, leading=34, spaceBefore=8, spaceAfter=2)),
-        Paragraph("; ".join(TEAM["acknowledgements"]) + ". The team decided the scene design; Claude Code [%d] implemented it "
-                  "and proposed exact values, which the team accepted or rejected. Images only from SDXL [%d] + our "
-                  "ControlNet [%d]." % (IDX["claude"], IDX["sdxl"], IDX["teamcn"]), rs),
+        Paragraph(TEAM.get("poster_acknowledgements", "; ".join(TEAM["acknowledgements"])) + ". Claude Code [%d] implemented "
+                  "the team's scene design. Music: \u201cGregorian Chant\u201d, Kevin MacLeod, CC BY 3.0 [%d]."
+                  % (IDX["claude"], IDX["music"]), rs),
     ], "references")
 
     # ------------------------------------------------------------ column 2: method

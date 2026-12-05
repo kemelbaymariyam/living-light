@@ -12,7 +12,7 @@ The chapel, light transport, sun/moon model and viewer are the original project'
 | **Evening prayer, candles lit (18:30)** | **Full-moon night (00:30)** |
 | ![evening](reports/kaist/feb01_1830_evening.jpg) | ![moon](reports/kaist/feb01_0030_fullmoon.jpg) |
 
-**Film (24 h in 24 s from 08:00, 1920 × 1080, 60 fps, H.264):** [cinematic exposure](media/church_s3_feb01_24h_cinematic.mp4) · [with clock](media/church_s3_feb01_24h_cinematic_clock.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed.mp4) · [contact sheet](reports/kaist/film_contact_sheet.jpg)
+**Film (24 h in 24 s from 08:00, 1920 × 1080, 60 fps, H.264):** [cinematic exposure](media/church_s3_feb01_24h_cinematic.mp4) · [with clock](media/church_s3_feb01_24h_cinematic_clock.mp4) · [fixed exposure](media/church_s3_feb01_24h_fixed.mp4) · with music: [cinematic](media/church_s3_feb01_24h_cinematic_music.mp4), [with clock](media/church_s3_feb01_24h_cinematic_clock_music.mp4), [fixed](media/church_s3_feb01_24h_fixed_music.mp4) · [contact sheet](reports/kaist/film_contact_sheet.jpg)
 
 ## Open the demo
 
@@ -50,7 +50,7 @@ Claude Code (an LLM coding assistant) implemented it:
 - the renderer and viewer changes;
 - the generation and asset scripts.
 
-It proposed options and exact parameters, and the team accepted or rejected each one; for example, a red sanctuary lamp it suggested was removed. It also drafted the SDXL text prompts, and the team picked among the generated images. No image, mesh or layout was produced by an LLM.
+It proposed options and exact parameters, and the team accepted or rejected each one; for example, a red sanctuary lamp it suggested was removed. It also drafted the SDXL text prompts, and the team picked among the generated images. No image, texture or mesh was produced by an LLM; the layout's exact numbers were proposed by Claude Code and confirmed by the team.
 
 ## Summary of changes
 
@@ -274,7 +274,7 @@ python tools/viewer_headless.py out/ 12.5 --date winter        # December solsti
 
 ## Reproduce
 
-Setup: Python 3.10 and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python` and `pillow`.
+Setup: Python 3.10 or 3.12 and one GPU with about 20 GB of memory. The renderer needs only `torch`, `numpy`, `scipy`, `opencv-python` and `pillow`.
 
 ```bash
 pip install -r requirements.txt
@@ -346,6 +346,7 @@ Before the windows were made from text, the window was guided by the Canny edges
 ## Credits
 
 - **Living Light** (chapel, PyTorch renderer, sun/moon model, WebGL viewer): the original project by GitHub user kemelbaymariyam.
+- **Music** (the `_music` films only): "Gregorian Chant" by Kevin MacLeod (incompetech.com), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KevinMacLeod_-_Gregorian_Chant.ogg); a 24 s excerpt, loudness-normalised, with fades. The TA confirmed that licensed music with attribution is allowed as presentation material.
 - **Team ControlNet** (trained by our team; architecture, data, training and evaluation in [CONTROLNET.md](CONTROLNET.md)): <https://github.com/selim-hk/sdxl-line-sketch-controlnet>, original release (checkpoint `step-003459`, commit `f198951`), trained on Open Images (CC BY 2.0).
 - **KAIST version** (window from text, glass asset, painted chapel, furnishings, carved frame, light shafts, candles, night vision, fixes above): this branch.
 
